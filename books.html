@@ -226,19 +226,19 @@
         }
 
         .hero {
-    background: linear-gradient(-45deg, #FF6A00, #FF8008, #EE0979, #FF6A00);
-    background-size: 300% 300%;
-    animation: heroGradientShift 10s ease infinite;
-    color: #FFF;
-    padding: 2.5rem 1.5rem;
-    text-align: center;
-}
+            background: linear-gradient(-45deg, #FF6A00, #FF8008, #EE0979, #FF6A00);
+            background-size: 300% 300%;
+            animation: heroGradientShift 10s ease infinite;
+            color: #FFF;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+        }
 
-@keyframes heroGradientShift {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
+        @keyframes heroGradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
 
         .hero h2 { font-size: 1.9rem; font-weight: 700; margin-bottom: 0.5rem; }
         .hero p { font-size: 1rem; max-width: 650px; margin: 0 auto; opacity: 0.95; }
@@ -338,7 +338,6 @@
             margin-bottom: 2px;
         }
 
-        /* প্রিন্ট দাম (কাটা) ও অফার দাম ডিজাইন */
         .ecom-price-box {
             margin: 8px 0 10px;
             display: flex;
@@ -367,14 +366,6 @@
             font-weight: 700;
             padding: 2px 6px;
             border-radius: 4px;
-        }
-
-        .ecom-price-main {
-            font-size: 1.12rem;
-            font-weight: 700;
-            color: var(--primary-orange);
-            margin: 6px 0 10px;
-            display: block;
         }
 
         .ecom-green-btn {
@@ -439,7 +430,7 @@
             max-width: 820px;
             max-height: 90vh;
             overflow-y: auto;
-            padding: 2rem;
+            padding: 1.8rem;
             position: relative;
             box-shadow: 0 20px 40px rgba(0,0,0,0.2);
         }
@@ -455,14 +446,14 @@
             cursor: pointer;
         }
 
-        .form-group { margin-bottom: 1.2rem; }
-        .form-group label { display: block; font-weight: 600; margin-bottom: 0.5rem; }
+        .form-group { margin-bottom: 0.9rem; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.92rem; }
         .form-control {
             width: 100%;
-            padding: 0.8rem 1rem;
-            border: 1px solid var(--border-color);
+            padding: 0.72rem 0.9rem;
+            border: 1.5px solid var(--border-color);
             border-radius: var(--radius-md);
-            font-size: 1rem;
+            font-size: 0.95rem;
         }
 
         .type-selector {
@@ -494,30 +485,141 @@
             margin-top: 1rem;
         }
 
-        .radio-options { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.2rem; }
-        .radio-card {
-            border: 1px solid var(--border-color);
-            padding: 0.8rem 1rem;
-            border-radius: var(--radius-md);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-        }
-        .radio-card input { accent-color: var(--primary-orange); }
-
         .btn-primary {
             display: block;
             width: 100%;
-            background: var(--primary-orange);
+            background: #16A34A;
             color: #FFF;
             border: none;
             padding: 0.9rem;
-            font-size: 1.05rem;
-            font-weight: 600;
+            font-size: 1.02rem;
+            font-weight: 700;
             border-radius: var(--radius-md);
             cursor: pointer;
             text-align: center;
+            transition: opacity 0.2s, background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #15803D;
+        }
+
+        .btn-primary:disabled {
+            background: #94A3B8 !important;
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        /* সহজ ই-কমার্স স্টাইল পেমেন্ট ও ডেলিভারি বক্স */
+        .delivery-only-banner {
+            background: #FFF7ED;
+            border: 1.5px solid #FDBA74;
+            padding: 8px 12px;
+            border-radius: 8px;
+            color: #9A3412;
+            font-weight: 600;
+            font-size: 0.88rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .pincode-status-box {
+            margin-top: 5px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 6px;
+            background: #F1F5F9;
+            color: #475569;
+        }
+
+        .upi-easy-panel {
+            display: none;
+            margin-top: 10px;
+            background: #F0FDF4;
+            border: 1.5px solid #22C55E;
+            padding: 12px 14px;
+            border-radius: 12px;
+            color: #14532D;
+        }
+
+        .upi-pay-now-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            background: linear-gradient(90deg, #5B21B6, #7C3AED);
+            color: #FFFFFF;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 11px 14px;
+            border-radius: 10px;
+            margin: 8px 0 10px;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
+        }
+
+        .upi-pay-now-btn:hover {
+            background: linear-gradient(90deg, #4C1D95, #6D28D9);
+        }
+
+        .upi-confirm-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            background: #FFFFFF;
+            border: 1.5px solid #86EFAC;
+            padding: 9px 11px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #166534;
+        }
+
+        .upi-confirm-check input {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            accent-color: #16A34A;
+            cursor: pointer;
+        }
+
+        .outside-cod-warn {
+            display: none;
+            margin-top: 6px;
+            font-size: 0.82rem;
+            color: #B91C1C;
+            background: #FEF2F2;
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: 1px solid #FECACA;
+        }
+
+        .bill-summary-box {
+            background: #FFF7ED;
+            border: 1.5px dashed #F97316;
+            padding: 11px 13px;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .bill-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            color: #475569;
+            margin-bottom: 4px;
+        }
+
+        .bill-total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.05rem;
+            color: #9A3412;
+            border-top: 1px solid #FED7AA;
+            padding-top: 6px;
+            margin-top: 4px;
         }
 
         #imageLightboxModal { z-index: 2000; background: rgba(0, 0, 0, 0.88); cursor: pointer; }
@@ -528,7 +630,6 @@
 
         footer { background: #0F172A; color: #CBD5E1; padding: 2rem 1.5rem; margin-top: 3rem; text-align: center; }
 
-        /* --- Google AdSense বক্স ডিজাইন --- */
         .books-ad-container {
             grid-column: 1 / -1;
             background: #FFFFFF;
@@ -552,49 +653,39 @@
             letter-spacing: 1px;
             margin-bottom: 6px;
         }
-        /* ভাসমান বইয়ের আইকন ব্যাকগ্রাউন্ড অ্যানিমেশন */
-.floating-books-bg {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: -1;
-    overflow: hidden;
-    background: linear-gradient(135deg, #FFFBF7 0%, #F8FAFC 50%, #FFF3E8 100%);
-}
 
-.floating-books-bg i {
-    position: absolute;
-    bottom: -60px;
-    color: rgba(255, 106, 0, 0.08); /* হালকা কমলা আভা */
-    animation: floatUpBooks 16s linear infinite;
-}
+        .floating-books-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+            background: linear-gradient(135deg, #FFFBF7 0%, #F8FAFC 50%, #FFF3E8 100%);
+        }
 
-.floating-books-bg i:nth-child(1) { left: 10%; font-size: 2.2rem; animation-duration: 14s; animation-delay: 0s; }
-.floating-books-bg i:nth-child(2) { left: 25%; font-size: 1.6rem; animation-duration: 18s; animation-delay: 3s; }
-.floating-books-bg i:nth-child(3) { left: 45%; font-size: 2.6rem; animation-duration: 15s; animation-delay: 6s; }
-.floating-books-bg i:nth-child(4) { left: 65%; font-size: 1.8rem; animation-duration: 20s; animation-delay: 2s; }
-.floating-books-bg i:nth-child(5) { left: 82%; font-size: 2.4rem; animation-duration: 16s; animation-delay: 5s; }
-.floating-books-bg i:nth-child(6) { left: 92%; font-size: 1.5rem; animation-duration: 19s; animation-delay: 8s; }
+        .floating-books-bg i {
+            position: absolute;
+            bottom: -60px;
+            color: rgba(255, 106, 0, 0.08);
+            animation: floatUpBooks 16s linear infinite;
+        }
 
-@keyframes floatUpBooks {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-    }
-    20% {
-        opacity: 1;
-    }
-    80% {
-        opacity: 1;
-    }
-    100% {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
-}
+        .floating-books-bg i:nth-child(1) { left: 10%; font-size: 2.2rem; animation-duration: 14s; animation-delay: 0s; }
+        .floating-books-bg i:nth-child(2) { left: 25%; font-size: 1.6rem; animation-duration: 18s; animation-delay: 3s; }
+        .floating-books-bg i:nth-child(3) { left: 45%; font-size: 2.6rem; animation-duration: 15s; animation-delay: 6s; }
+        .floating-books-bg i:nth-child(4) { left: 65%; font-size: 1.8rem; animation-duration: 20s; animation-delay: 2s; }
+        .floating-books-bg i:nth-child(5) { left: 82%; font-size: 2.4rem; animation-duration: 16s; animation-delay: 5s; }
+        .floating-books-bg i:nth-child(6) { left: 92%; font-size: 1.5rem; animation-duration: 19s; animation-delay: 8s; }
+
+        @keyframes floatUpBooks {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
     </style>
 </head>
 <body>
@@ -618,7 +709,7 @@
                 <a href="index.html" class="btn-outline-nav">
                     <i class="fa-solid fa-arrow-left"></i> হোম পেজে ফিরুন
                 </a>
-                <a href="https://wa.me/919732322525" target="_blank" class="btn-primary" style="padding: 0.45rem 1rem; text-decoration: none; font-size: 0.88rem; width: auto;">
+                <a href="https://wa.me/919732322525" target="_blank" class="btn-primary" style="padding: 0.45rem 1rem; text-decoration: none; font-size: 0.88rem; width: auto; background: var(--primary-orange);">
                     <i class="fa-brands fa-whatsapp"></i> সরাসরি যোগাযোগ
                 </a>
             </div>
@@ -627,7 +718,7 @@
 
     <section class="hero">
         <h2><i class="fa-solid fa-book-open"></i> পড়ার বই ও ধর্মগ্রন্থ কালেকশন</h2>
-        <p>প্রশ্নবিচিত্রা, প্রশ্ন সাথী (ক্লাস ৫ - ১০), স্কুল-কলেজের সহায়িকা বই এবং গীতাপ্রেস ধর্মগ্রন্থ বিশেষ ছাড়ে অর্ডার করুন।</p>
+        <p>প্রশ্নবিচিত্রা, প্রশ্ন সাথী (ক্লাস ৫ - ১০), স্কুল-কলেজের সহায়িকা বই এবং গীতাপ্রেস ধর্মগ্রন্থ বিশেষ ছাড়ে হোম ডেলিভারি অর্ডার করুন।</p>
     </section>
 
     <main class="container">
@@ -911,51 +1002,100 @@
         </div>
     </main>
 
-    <!-- পড়ার বই অর্ডার মোডাল -->
+    <!-- পড়ার বই অর্ডার মোডাল (সহজ ই-কমার্স স্টাইল) -->
     <div class="modal-overlay" id="predefinedBookModal">
-        <div class="modal-box" style="max-width: 500px;">
+        <div class="modal-box" style="max-width: 520px;">
             <button class="close-btn" onclick="closeModal('predefinedBookModal')">&times;</button>
-            <h3 style="color: var(--primary-orange); margin-bottom: 0.5rem;"><i class="fa-solid fa-book"></i> বই অর্ডার কনফার্মেশন</h3>
-            <div style="background: #FFF8F4; border: 1.5px solid #FFD4B8; border-radius: 12px; padding: 12px; margin-bottom: 1.2rem;">
-                <div id="selBookTitle" style="font-size: 1.1rem; font-weight: 700; color: var(--text-main);"></div>
-                <div id="selBookPub" style="font-size: 0.88rem; color: var(--text-muted); margin-top: 2px;"></div>
-                <div id="selBookAuthor" style="font-size: 0.88rem; color: var(--text-muted);"></div>
-                <div id="selBookPrice" style="margin-top: 8px; display: flex; align-items: baseline; gap: 8px;"></div>
+            <h3 style="color: var(--primary-orange); margin-bottom: 0.5rem;"><i class="fa-solid fa-book"></i> বই অর্ডার ও পেমেন্ট</h3>
+            <div style="background: #FFF8F4; border: 1.5px solid #FFD4B8; border-radius: 12px; padding: 12px; margin-bottom: 0.9rem;">
+                <div id="selBookTitle" style="font-size: 1.08rem; font-weight: 700; color: var(--text-main);"></div>
+                <div id="selBookPub" style="font-size: 0.86rem; color: var(--text-muted); margin-top: 2px;"></div>
+                <div id="selBookAuthor" style="font-size: 0.86rem; color: var(--text-muted);"></div>
+                <div id="selBookPrice" style="margin-top: 6px; display: flex; align-items: baseline; gap: 8px;"></div>
+            </div>
+
+            <div class="delivery-only-banner">
+                <i class="fa-solid fa-truck-fast"></i> শুধুমাত্র হোম ডেলিভারি উপলব্ধ (দোকান থেকে নেওয়ার সুবিধা নেই)
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div class="form-group">
+                    <label for="preBookQty">সংখ্যা (Copy) *</label>
+                    <input type="number" id="preBookQty" class="form-control" value="1" min="1" max="50" oninput="updatePreBookBill()">
+                </div>
+                <div class="form-group">
+                    <label for="preBookPincode">এলাকার পিনকোড *</label>
+                    <input type="text" id="preBookPincode" class="form-control" maxlength="6" placeholder="যেমন: 731224" oninput="checkPreBookPincode()">
+                </div>
+            </div>
+            <div id="preBookPinStatus" class="pincode-status-box" style="margin-bottom: 0.9rem;">
+                ℹ️ ৬ সংখ্যার পিনকোড দিন: রামপুরহাট টাউন (731224)-এ COD ও UPI দুটিই চালু; টাউনের বাইরে সম্পূর্ণ টাকা UPI পেমেন্ট প্রযোজ্য।
+            </div>
+
+            <div class="form-group">
+                <label for="preBookArea">ডেলিভারি এলাকা *</label>
+                <select id="preBookArea" class="form-control" onchange="handlePreBookAreaChange()">
+                    <option value="rampurhat">রামপুরহাট টাউনের মধ্যে (₹৪০০+ অর্ডারে ফ্রি ডেলিভারি, নতুবা ₹৪০)</option>
+                    <option value="outside">রামপুরহাট টাউনের বাইরে (DTDC কুরিয়ার চার্জ ₹৬০)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>আপনার নাম *</label>
+                <input type="text" id="bookBuyerName" class="form-control" placeholder="সম্পূর্ণ নাম লিখুন">
             </div>
             <div class="form-group">
-                <label>ডেলিভারির ধরন বেছে নিন:</label>
-                <div class="radio-options" style="margin-bottom: 0;">
-                    <label class="radio-card" onclick="toggleBookDeliveryView('home')">
-                        <input type="radio" name="preBookDelivery" value="হোম ডেলিভারি" checked onchange="toggleBookDeliveryView('home')">
-                        <span><i class="fa-solid fa-truck-fast"></i> হোম ডেলিভারি</span>
+                <label>সম্পূর্ণ হোম ডেলিভারি ঠিকানা ও মোবাইল নম্বর *</label>
+                <textarea id="bookBuyerAddress" class="form-control" rows="2" placeholder="বাড়ি নং, পাড়া/ওয়ার্ড/গ্রাম, পোস্ট অফিস, ল্যান্ডমার্ক ও মোবাইল নম্বর লিখুন"></textarea>
+            </div>
+
+            <div class="bill-summary-box">
+                <div class="bill-row">
+                    <span>বইয়ের মোট দাম:</span>
+                    <strong id="preBookSubTotal">₹০</strong>
+                </div>
+                <div class="bill-row">
+                    <span>হোম ডেলিভারি / কুরিয়ার চার্জ:</span>
+                    <strong id="preBookDelCharge" style="color: #C2410C;">₹৪০</strong>
+                </div>
+                <div class="bill-total-row">
+                    <strong>সর্বমোট প্রদেয়:</strong>
+                    <strong id="preBookGrandTotal">₹০</strong>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="preBookPayment">পেমেন্ট পদ্ধতি নির্বাচন করুন *</label>
+                <select id="preBookPayment" class="form-control" onchange="togglePreBookUpi()">
+                    <option value="COD">ক্যাশ অন ডেলিভারি (COD - শুধুমাত্র রামপুরহাট টাউনে)</option>
+                    <option value="UPI">সম্পূর্ণ টাকা (১০০%) UPI পেমেন্ট (tech.digitalhouse@ybl)</option>
+                </select>
+                <div id="preBookOutsideWarn" class="outside-cod-warn">
+                    ⚠️ রামপুরহাট টাউনের বাইরে ক্যাশ অন ডেলিভারি (COD) বন্ধ। নিচের বাটনে ক্লিক করে সম্পূর্ণ টাকা পেমেন্ট করুন।
+                </div>
+
+                <!-- ঝামেলাহীন সরাসরি UPI পেমেন্ট প্যানেল -->
+                <div id="preBookUpiBox" class="upi-easy-panel">
+                    <div style="font-weight: 700; font-size: 0.92rem;">
+                        <i class="fa-solid fa-bolt"></i> ধাপ ১: নিচের বাটনে ক্লিক করে সম্পূর্ণ টাকা পেমেন্ট করুন
+                    </div>
+                    <a id="preBookUpiLink" href="#" class="upi-pay-now-btn">
+                        <i class="fa-solid fa-indian-rupee-sign"></i> <span id="preBookUpiBtnText">Pay ₹০ Now (GPay / PhonePe / Paytm)</span>
+                    </a>
+                    <label class="upi-confirm-check">
+                        <input type="checkbox" id="preBookPaidCheck" onchange="validatePreBookOrderBtn()">
+                        <span>ধাপ ২: আমি সম্পূর্ণ টাকা পেমেন্ট করেছি (হোয়াটসঅ্যাপে পেমেন্টের স্ক্রিনশট পাঠিয়ে দেব)</span>
                     </label>
-                    <label class="radio-card" onclick="toggleBookDeliveryView('shop')">
-                        <input type="radio" name="preBookDelivery" value="অফিস পিক-আপ" onchange="toggleBookDeliveryView('shop')">
-                        <span><i class="fa-solid fa-store"></i> দোকান থেকে পিক-আপ (Deb Digital Shop)</span>
-                    </label>
                 </div>
             </div>
-            <div id="bookHomeAddressBox">
-                <div class="form-group">
-                    <label>আপনার নাম *</label>
-                    <input type="text" id="bookBuyerName" class="form-control" placeholder="সম্পূর্ণ নাম লিখুন">
-                </div>
-                <div class="form-group">
-                    <label>ডেলিভারি ঠিকানা ও মোবাইল নম্বর *</label>
-                    <textarea id="bookBuyerAddress" class="form-control" rows="2" placeholder="গ্রাম/পাড়া, পোস্ট অফিস, থানা, পিন কোড এবং মোবাইল নম্বর লিখুন"></textarea>
-                </div>
-            </div>
-            <div id="bookShopAddressBox" style="display: none; background: #F1F5F9; padding: 12px; border-radius: 10px; margin-bottom: 1.2rem; font-size: 0.9rem;">
-                <strong><i class="fa-solid fa-location-dot" style="color: var(--primary-orange);"></i> পিক-আপ ঠিকানা:</strong><br>
-                Deb Digital Shop, রামপুরহাট, বীরভূম, পশ্চিমবঙ্গ।
-            </div>
-            <button class="btn-primary" onclick="sendPredefinedBookToWA()">
-                <i class="fa-brands fa-whatsapp"></i> হোয়াটসঅ্যাপে বই অর্ডার পাঠান
+
+            <button id="preBookWaSubmitBtn" class="btn-primary" onclick="sendPredefinedBookToWA()">
+                <i class="fa-brands fa-whatsapp"></i> হোয়াটসঅ্যাপে অর্ডার পাঠান
             </button>
         </div>
     </div>
 
-    <!-- প্রশ্নবিচিত্রা মোডাল -->
+    <!-- প্রশ্নবিচিত্রা মোডাল (সহজ ই-কমার্স স্টাইল) -->
     <div class="modal-overlay" id="prashnaBichitraModal">
         <div class="modal-box">
             <button class="close-btn" onclick="closeModal('prashnaBichitraModal')">&times;</button>
@@ -982,28 +1122,88 @@
 
             <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid var(--border-color);">
 
+            <div class="delivery-only-banner">
+                <i class="fa-solid fa-truck-fast"></i> শুধুমাত্র হোম ডেলিভারি উপলব্ধ (দোকান থেকে নেওয়ার সুবিধা নেই)
+            </div>
+
             <div class="form-group">
                 <label>নির্বাচিত বই, লেখক ও দাম:</label>
                 <input type="text" id="selectedPrashnaDisplay" class="form-control" readonly style="background:#F1F5F9; font-weight:700; color:var(--primary-orange);">
             </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div class="form-group">
+                    <label for="prashnaQty">সংখ্যা (Copy) *</label>
+                    <input type="number" id="prashnaQty" class="form-control" value="1" min="1" max="50" oninput="updatePrashnaBill()">
+                </div>
+                <div class="form-group">
+                    <label for="prashnaPincode">এলাকার পিনকোড *</label>
+                    <input type="text" id="prashnaPincode" class="form-control" maxlength="6" placeholder="যেমন: 731224" oninput="checkPrashnaPincode()">
+                </div>
+            </div>
+            <div id="prashnaPinStatus" class="pincode-status-box" style="margin-bottom: 0.9rem;">
+                ℹ️ ৬ সংখ্যার পিনকোড দিন: রামপুরহাট টাউন (731224)-এ COD ও UPI দুটিই চালু; টাউনের বাইরে সম্পূর্ণ টাকা UPI পেমেন্ট প্রযোজ্য।
+            </div>
+
+            <div class="form-group">
+                <label for="prashnaArea">ডেলিভারি এলাকা *</label>
+                <select id="prashnaArea" class="form-control" onchange="handlePrashnaAreaChange()">
+                    <option value="rampurhat">রামপুরহাট টাউনের মধ্যে (₹৪০০+ অর্ডারে ফ্রি ডেলিভারি, নতুবা ₹৪০)</option>
+                    <option value="outside">রামপুরহাট টাউনের বাইরে (DTDC কুরিয়ার চার্জ ₹৬০)</option>
+                </select>
+            </div>
+
             <div class="form-group">
                 <label>ছাত্র/ছাত্রীর নাম ও অতিরিক্ত নোট (ঐচ্ছিক):</label>
                 <input type="text" id="prashnaExtraNote" class="form-control" placeholder="যেমন: ১ম / ২য় / ৩য় পর্যায়ক্রমিক মূল্যায়ন বা নাম লিখুন">
             </div>
+
             <div class="form-group">
-                <label>ডেলিভারির ধরন বেছে নিন:</label>
-                <div class="radio-options">
-                    <label class="radio-card">
-                        <input type="radio" name="prashnaDelivery" value="হোম ডেলিভারি" checked>
-                        <span><i class="fa-solid fa-truck-fast"></i> হোম ডেলিভারি</span>
-                    </label>
-                    <label class="radio-card">
-                        <input type="radio" name="prashnaDelivery" value="অফিস পিক-আপ">
-                        <span><i class="fa-solid fa-store"></i> দোকান থেকে পিক-আপ (Deb Digital Shop)</span>
+                <label>ক্রেতার নাম ও সম্পূর্ণ ডেলিভারি ঠিকানা (মোবাইল নম্বর সহ) *</label>
+                <textarea id="prashnaAddress" class="form-control" rows="2" placeholder="নাম, বাড়ি নং, পাড়া/ওয়ার্ড/গ্রাম, পোস্ট অফিস ও মোবাইল নম্বর লিখুন"></textarea>
+            </div>
+
+            <div class="bill-summary-box">
+                <div class="bill-row">
+                    <span>বইয়ের মোট দাম:</span>
+                    <strong id="prashnaSubTotal">₹০</strong>
+                </div>
+                <div class="bill-row">
+                    <span>হোম ডেলিভারি / কুরিয়ার চার্জ:</span>
+                    <strong id="prashnaDelCharge" style="color: #C2410C;">₹৪০</strong>
+                </div>
+                <div class="bill-total-row">
+                    <strong>সর্বমোট প্রদেয়:</strong>
+                    <strong id="prashnaGrandTotal">₹০</strong>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="prashnaPayment">পেমেন্ট পদ্ধতি নির্বাচন করুন *</label>
+                <select id="prashnaPayment" class="form-control" onchange="togglePrashnaUpi()">
+                    <option value="COD">ক্যাশ অন ডেলিভারি (COD - শুধুমাত্র রামপুরহাট টাউনে)</option>
+                    <option value="UPI">সম্পূর্ণ টাকা (১০০%) UPI পেমেন্ট (tech.digitalhouse@ybl)</option>
+                </select>
+                <div id="prashnaOutsideWarn" class="outside-cod-warn">
+                    ⚠️ রামপুরহাট টাউনের বাইরে ক্যাশ অন ডেলিভারি (COD) বন্ধ। নিচের বাটনে ক্লিক করে সম্পূর্ণ টাকা পেমেন্ট করুন।
+                </div>
+
+                <!-- ঝামেলাহীন সরাসরি UPI পেমেন্ট প্যানেল -->
+                <div id="prashnaUpiBox" class="upi-easy-panel">
+                    <div style="font-weight: 700; font-size: 0.92rem;">
+                        <i class="fa-solid fa-bolt"></i> ধাপ ১: নিচের বাটনে ক্লিক করে সম্পূর্ণ টাকা পেমেন্ট করুন
+                    </div>
+                    <a id="prashnaUpiLink" href="#" class="upi-pay-now-btn">
+                        <i class="fa-solid fa-indian-rupee-sign"></i> <span id="prashnaUpiBtnText">Pay ₹০ Now (GPay / PhonePe / Paytm)</span>
+                    </a>
+                    <label class="upi-confirm-check">
+                        <input type="checkbox" id="prashnaPaidCheck" onchange="validatePrashnaOrderBtn()">
+                        <span>ধাপ ২: আমি সম্পূর্ণ টাকা পেমেন্ট করেছি (হোয়াটসঅ্যাপে পেমেন্টের স্ক্রিনশট পাঠিয়ে দেব)</span>
                     </label>
                 </div>
             </div>
-            <button class="btn-primary" onclick="submitPrashnaToWhatsApp()">
+
+            <button id="prashnaWaSubmitBtn" class="btn-primary" onclick="submitPrashnaToWhatsApp()">
                 <i class="fa-brands fa-whatsapp"></i> হোয়াটসঅ্যাপে অর্ডার পাঠান
             </button>
         </div>
@@ -1025,6 +1225,24 @@
     <script>
         function closeModal(id) { document.getElementById(id).style.display = 'none'; }
 
+        // রামপুরহাটের বাইরে DTDC কুরিয়ার চার্জ
+        const OUTSIDE_COURIER_CHARGE = 60;
+
+        function parsePriceNumber(priceStr) {
+            if (!priceStr) return 0;
+            const bnDigits = { '০': '0', '১': '1', '২': '2', '৩': '3', '৪': '4', '৫': '5', '৬': '6', '৭': '7', '৮': '8', '৯': '9' };
+            const normalized = priceStr.toString().replace(/[০-৯]/g, d => bnDigits[d]).replace(/[^0-9.]/g, '');
+            return parseFloat(normalized) || 0;
+        }
+
+        function buildUpiDeepLink(amount, noteText) {
+            const pa = 'tech.digitalhouse@ybl';
+            const pn = encodeURIComponent('Sub Prints Deb Digital Shop');
+            const tn = encodeURIComponent(noteText.slice(0, 45));
+            const am = Number(amount).toFixed(2);
+            return `upi://pay?pa=${pa}&pn=${pn}&am=${am}&cu=INR&tn=${tn}`;
+        }
+
         function openImageLightbox(e, src, title) {
             if (e) e.stopPropagation();
             document.getElementById('lightboxImage').src = src;
@@ -1033,7 +1251,6 @@
         }
         function closeLightbox() { document.getElementById('imageLightboxModal').style.display = 'none'; }
 
-        // বইয়ের নাম, লেখক/প্রকাশনী, দাম ও সরাসরি লিঙ্ক সহ শেয়ার/কপি ফাংশন
         function copyBookLink(e, bookId, fallbackName) {
             e.stopPropagation();
             const baseUrl = window.location.href.split('#')[0].split('?')[0];
@@ -1087,7 +1304,6 @@
             }
         }
 
-        // URL-এ ?book=book-ramayana থাকলে অটোমেটিক সেই বইয়ের অর্ডার বক্স খুলে যাবে
         window.addEventListener('DOMContentLoaded', () => {
             const params = new URLSearchParams(window.location.search);
             const targetBook = params.get('book');
@@ -1100,9 +1316,13 @@
             }
         });
 
-        let currentBookData = { title: '', pub: '', author: '', printPrice: '', offerPrice: '' };
+        /* === সাধারণ বই অর্ডার মোডাল লজিক === */
+        let currentBookData = { title: '', pub: '', author: '', printPrice: '', offerPrice: '', numericPrice: 0, finalPayable: 0 };
+
         function openPredefinedBookModal(title, pub, author, printPrice, offerPrice) {
-            currentBookData = { title, pub, author, printPrice, offerPrice };
+            const numPrice = parsePriceNumber(offerPrice);
+            currentBookData = { title, pub, author, printPrice, offerPrice, numericPrice: numPrice, finalPayable: numPrice };
+
             document.getElementById('selBookTitle').innerText = title;
             document.getElementById('selBookPub').innerText = `প্রকাশনী: ${pub}`;
             document.getElementById('selBookAuthor').innerText = author;
@@ -1110,36 +1330,172 @@
                 <span style="font-size: 0.92rem; color: #94A3B8; text-decoration: line-through;">প্রিন্ট দাম: ${printPrice}</span>
                 <span style="font-size: 1.15rem; font-weight: 700; color: var(--primary-orange);">অফার দাম: ${offerPrice}</span>
             `;
-            document.getElementsByName('preBookDelivery')[0].checked = true;
-            toggleBookDeliveryView('home');
+
+            document.getElementById('preBookQty').value = 1;
+            document.getElementById('preBookPaidCheck').checked = false;
+            handlePreBookAreaChange();
+            updatePreBookBill();
             document.getElementById('predefinedBookModal').style.display = 'flex';
         }
 
-        function toggleBookDeliveryView(mode) {
-            document.getElementById('bookHomeAddressBox').style.display = (mode === 'home') ? 'block' : 'none';
-            document.getElementById('bookShopAddressBox').style.display = (mode === 'shop') ? 'block' : 'none';
+        function checkPreBookPincode() {
+            const pinInput = document.getElementById('preBookPincode');
+            const areaSelect = document.getElementById('preBookArea');
+            const statusBox = document.getElementById('preBookPinStatus');
+
+            const pin = pinInput.value.replace(/\D/g, '');
+            pinInput.value = pin;
+
+            if (pin.length === 6) {
+                if (pin === '731224') {
+                    areaSelect.value = 'rampurhat';
+                    statusBox.style.background = '#DCFCE7';
+                    statusBox.style.color = '#166534';
+                    statusBox.innerText = '✅ রামপুরহাট টাউন (731224) শনাক্ত হয়েছে — COD ও UPI দুটিই উপলব্ধ।';
+                } else {
+                    areaSelect.value = 'outside';
+                    statusBox.style.background = '#FEF2F2';
+                    statusBox.style.color = '#B91C1C';
+                    statusBox.innerText = '🚚 রামপুরহাটের বাইরের পিনকোড — সম্পূর্ণ টাকা (১০০%) UPI পেমেন্ট প্রযোজ্য।';
+                }
+                handlePreBookAreaChange();
+            } else {
+                statusBox.style.background = '#F1F5F9';
+                statusBox.style.color = '#475569';
+                statusBox.innerText = 'ℹ️ ৬ সংখ্যার পিনকোড দিন: রামপুরহাট টাউন (731224)-এ COD ও UPI দুটিই চালু; টাউনের বাইরে সম্পূর্ণ টাকা UPI পেমেন্ট প্রযোজ্য।';
+            }
+        }
+
+        function handlePreBookAreaChange() {
+            const area = document.getElementById('preBookArea').value;
+            const paySelect = document.getElementById('preBookPayment');
+            const codOpt = paySelect.querySelector('option[value="COD"]');
+            const warnBox = document.getElementById('preBookOutsideWarn');
+
+            if (area === 'outside') {
+                codOpt.disabled = true;
+                codOpt.hidden = true;
+                paySelect.value = 'UPI';
+                warnBox.style.display = 'block';
+            } else {
+                codOpt.disabled = false;
+                codOpt.hidden = false;
+                warnBox.style.display = 'none';
+            }
+            updatePreBookBill();
+            togglePreBookUpi();
+        }
+
+        function togglePreBookUpi() {
+            const mode = document.getElementById('preBookPayment').value;
+            document.getElementById('preBookUpiBox').style.display = (mode === 'UPI') ? 'block' : 'none';
+            validatePreBookOrderBtn();
+        }
+
+        function validatePreBookOrderBtn() {
+            const mode = document.getElementById('preBookPayment').value;
+            const isPaid = document.getElementById('preBookPaidCheck').checked;
+            const submitBtn = document.getElementById('preBookWaSubmitBtn');
+
+            if (mode === 'UPI') {
+                if (!isPaid) {
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fa-solid fa-lock"></i> আগে পেমেন্ট করে উপরের বক্সে টিক দিন';
+                } else {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fa-brands fa-whatsapp"></i> হোয়াটসঅ্যাপে অর্ডার ও স্ক্রিনশট পাঠান';
+                }
+            } else {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fa-brands fa-whatsapp"></i> হোয়াটসঅ্যাপে অর্ডার পাঠান';
+            }
+        }
+
+        function updatePreBookBill() {
+            const qty = Math.max(1, parseInt(document.getElementById('preBookQty').value) || 1);
+            const area = document.getElementById('preBookArea').value;
+            const subTotal = qty * currentBookData.numericPrice;
+
+            let delCharge = 0;
+            let delText = '';
+
+            if (area === 'rampurhat') {
+                if (subTotal >= 400) {
+                    delCharge = 0;
+                    delText = 'ফ্রি হোম ডেলিভারি (₹৪০০+ অর্ডার)';
+                } else {
+                    delCharge = 40;
+                    delText = '₹৪০ (রামপুরহাট টাউন হোম ডেলিভারি)';
+                }
+            } else {
+                delCharge = OUTSIDE_COURIER_CHARGE;
+                delText = `₹${OUTSIDE_COURIER_CHARGE} (DTDC কুরিয়ার চার্জ)`;
+            }
+
+            const totalAmount = subTotal + delCharge;
+            currentBookData.finalPayable = totalAmount;
+
+            document.getElementById('preBookSubTotal').innerText = `₹${subTotal}`;
+            document.getElementById('preBookDelCharge').innerText = delText;
+            document.getElementById('preBookGrandTotal').innerText = `₹${totalAmount}`;
+
+            document.getElementById('preBookUpiBtnText').innerText = `Pay ₹${totalAmount} Now (GPay / PhonePe / Paytm)`;
+            document.getElementById('preBookUpiLink').href = buildUpiDeepLink(totalAmount, `Book: ${currentBookData.title}`);
         }
 
         function sendPredefinedBookToWA() {
-            const deliveryType = document.querySelector('input[name="preBookDelivery"]:checked').value;
-            let addressSection = '';
-            if (deliveryType === 'হোম ডেলিভারি') {
-                const buyerName = document.getElementById('bookBuyerName').value.trim();
-                const buyerAddr = document.getElementById('bookBuyerAddress').value.trim();
-                if (!buyerName || !buyerAddr) {
-                    alert('হোম ডেলিভারির জন্য অনুগ্রহ করে আপনার নাম এবং সম্পূর্ণ ঠিকানা লিখুন।');
-                    return;
-                }
-                addressSection = `• গ্রাহকের নাম: ${buyerName}%0A• ডেলিভারি ঠিকানা: ${buyerAddr}%0A`;
-            } else {
-                addressSection = `• পিক-আপ লোকেশন: Deb Digital Shop (রামপুরহাট, বীরভূম)%0A`;
+            const qty = Math.max(1, parseInt(document.getElementById('preBookQty').value) || 1);
+            const pincode = document.getElementById('preBookPincode').value.trim();
+            const area = document.getElementById('preBookArea').value;
+            const payMode = document.getElementById('preBookPayment').value;
+            const isPaid = document.getElementById('preBookPaidCheck').checked;
+            const buyerName = document.getElementById('bookBuyerName').value.trim();
+            const buyerAddr = document.getElementById('bookBuyerAddress').value.trim();
+            const grandTotal = document.getElementById('preBookGrandTotal').innerText;
+
+            if (pincode.length !== 6) {
+                alert('অনুগ্রহ করে সঠিক ৬ সংখ্যার পিনকোড দিন।');
+                document.getElementById('preBookPincode').focus();
+                return;
+            }
+            if (!buyerName || !buyerAddr) {
+                alert('হোম ডেলিভারির জন্য অনুগ্রহ করে আপনার নাম এবং সম্পূর্ণ ঠিকানা লিখুন।');
+                return;
             }
 
-            const waMessage = `*নতুন পড়ার বই অর্ডার (Sub Prints)*%0A--------------------------------%0A• বইয়ের নাম: ${currentBookData.title}%0A• প্রকাশনী: ${currentBookData.pub}%0A• ${currentBookData.author}%0A• প্রিন্ট দাম (MRP): ${currentBookData.printPrice}%0A• অফার দাম: ${currentBookData.offerPrice}%0A• ডেলিভারি মাধ্যম: ${deliveryType}%0A${addressSection}--------------------------------%0Aআমি এই বইটি অর্ডার করতে চাই।`;
+            const isRampurhat = (pincode === '731224' && area === 'rampurhat');
+            const effectiveMode = isRampurhat ? payMode : 'UPI';
+
+            if (effectiveMode === 'UPI' && !isPaid) {
+                alert('অনুগ্রহ করে আগে উপরের বাটনে ক্লিক করে পেমেন্ট সম্পন্ন করুন এবং টিক চিহ্ন দিন।');
+                return;
+            }
+
+            const areaLabel = isRampurhat ? 'রামপুরহাট টাউনের মধ্যে (হোম ডেলিভারি)' : 'রামপুরহাট টাউনের বাইরে (DTDC কুরিয়ার)';
+            const finalPayment = (effectiveMode === 'COD')
+                ? 'ক্যাশ অন ডেলিভারি (COD)'
+                : `সম্পূর্ণ টাকা (১০০%) UPI পেমেন্ট করা হয়েছে (স্ক্রিনশট সংযুক্ত)`;
+
+            const waMessage = `*নতুন পড়ার বই অর্ডার — Sub Prints*%0A--------------------------------%0A` +
+                              `• বইয়ের নাম: ${currentBookData.title}%0A` +
+                              `• প্রকাশনী: ${currentBookData.pub}%0A` +
+                              `• সংখ্যা: ${qty} কপি%0A` +
+                              `• অফার দাম (প্রতি কপি): ${currentBookData.offerPrice}%0A` +
+                              `• সর্বমোট বিল: ${grandTotal}%0A` +
+                              `--------------------------------%0A` +
+                              `• ডেলিভারি এলাকা: ${areaLabel}%0A` +
+                              `• পিনকোড: ${pincode}%0A` +
+                              `• পেমেন্ট স্ট্যাটাস: ${finalPayment}%0A` +
+                              `--------------------------------%0A` +
+                              `• গ্রাহকের নাম: ${buyerName}%0A` +
+                              `• ডেলিভারি ঠিকানা: ${buyerAddr}%0A` +
+                              `--------------------------------%0Aআমি এই বইটি হোম ডেলিভারিতে অর্ডার কনফার্ম করছি।`;
+
             window.open(`https://wa.me/919732322525?text=${waMessage}`, '_blank');
             closeModal('predefinedBookModal');
         }
 
+        /* === প্রশ্নবিচিত্রা ও প্রশ্ন সাথী মোডাল লজিক === */
         const defaultBookImg = 'https://lh3.googleusercontent.com/d/1xS-M6sX6LDOItOPJ8TcU2uMfVZnaag-M';
         const prashnaPublishersData = {
             'chhaya': {
@@ -1196,6 +1552,7 @@
         let selectedPrashnaBookObj = null;
 
         function openPrashnaBichitraFlow() {
+            document.getElementById('prashnaPaidCheck').checked = false;
             document.getElementById('prashnaBichitraModal').style.display = 'flex';
             selectPrashnaPublisher('chhaya');
         }
@@ -1220,6 +1577,8 @@
                 img: firstBook.img1
             };
             renderPrashnaGrid();
+            handlePrashnaAreaChange();
+            updatePrashnaBill();
         }
 
         function renderPrashnaGrid() {
@@ -1227,7 +1586,7 @@
             grid.innerHTML = '';
             const pubData = prashnaPublishersData[currentPrashnaPubKey];
 
-            pubData.books.forEach((item, index) => {
+            pubData.books.forEach((item) => {
                 const isSelected = (selectedPrashnaBookObj && selectedPrashnaBookObj.name === item.name);
                 const cardDiv = document.createElement('div');
                 cardDiv.className = `ecom-card ${isSelected ? 'selected' : ''}`;
@@ -1241,6 +1600,7 @@
                         img: item.img1
                     };
                     renderPrashnaGrid();
+                    updatePrashnaBill();
                 };
 
                 const badgeClass = (item.badge === 'জনপ্রিয়') ? 'badge-bestseller' : 'badge-trending';
@@ -1272,11 +1632,161 @@
             }
         }
 
+        function checkPrashnaPincode() {
+            const pinInput = document.getElementById('prashnaPincode');
+            const areaSelect = document.getElementById('prashnaArea');
+            const statusBox = document.getElementById('prashnaPinStatus');
+
+            const pin = pinInput.value.replace(/\D/g, '');
+            pinInput.value = pin;
+
+            if (pin.length === 6) {
+                if (pin === '731224') {
+                    areaSelect.value = 'rampurhat';
+                    statusBox.style.background = '#DCFCE7';
+                    statusBox.style.color = '#166534';
+                    statusBox.innerText = '✅ রামপুরহাট টাউন (731224) শনাক্ত হয়েছে — COD ও UPI দুটিই উপলব্ধ।';
+                } else {
+                    areaSelect.value = 'outside';
+                    statusBox.style.background = '#FEF2F2';
+                    statusBox.style.color = '#B91C1C';
+                    statusBox.innerText = '🚚 রামপুরহাটের বাইরের পিনকোড — সম্পূর্ণ টাকা (১০০%) UPI পেমেন্ট প্রযোজ্য।';
+                }
+                handlePrashnaAreaChange();
+            } else {
+                statusBox.style.background = '#F1F5F9';
+                statusBox.style.color = '#475569';
+                statusBox.innerText = 'ℹ️ ৬ সংখ্যার পিনকোড দিন: রামপুরহাট টাউন (731224)-এ COD ও UPI দুটিই চালু; টাউনের বাইরে সম্পূর্ণ টাকা UPI পেমেন্ট প্রযোজ্য।';
+            }
+        }
+
+        function handlePrashnaAreaChange() {
+            const area = document.getElementById('prashnaArea').value;
+            const paySelect = document.getElementById('prashnaPayment');
+            const codOpt = paySelect.querySelector('option[value="COD"]');
+            const warnBox = document.getElementById('prashnaOutsideWarn');
+
+            if (area === 'outside') {
+                codOpt.disabled = true;
+                codOpt.hidden = true;
+                paySelect.value = 'UPI';
+                warnBox.style.display = 'block';
+            } else {
+                codOpt.disabled = false;
+                codOpt.hidden = false;
+                warnBox.style.display = 'none';
+            }
+            updatePrashnaBill();
+            togglePrashnaUpi();
+        }
+
+        function togglePrashnaUpi() {
+            const mode = document.getElementById('prashnaPayment').value;
+            document.getElementById('prashnaUpiBox').style.display = (mode === 'UPI') ? 'block' : 'none';
+            validatePrashnaOrderBtn();
+        }
+
+        function validatePrashnaOrderBtn() {
+            const mode = document.getElementById('prashnaPayment').value;
+            const isPaid = document.getElementById('prashnaPaidCheck').checked;
+            const submitBtn = document.getElementById('prashnaWaSubmitBtn');
+
+            if (mode === 'UPI') {
+                if (!isPaid) {
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fa-solid fa-lock"></i> আগে পেমেন্ট করে উপরের বক্সে টিক দিন';
+                } else {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fa-brands fa-whatsapp"></i> হোয়াটসঅ্যাপে অর্ডার ও স্ক্রিনশট পাঠান';
+                }
+            } else {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fa-brands fa-whatsapp"></i> হোয়াটসঅ্যাপে অর্ডার পাঠান';
+            }
+        }
+
+        function updatePrashnaBill() {
+            if (!selectedPrashnaBookObj) return;
+            const qty = Math.max(1, parseInt(document.getElementById('prashnaQty').value) || 1);
+            const area = document.getElementById('prashnaArea').value;
+            const unitPrice = parsePriceNumber(selectedPrashnaBookObj.offerPrice);
+            const subTotal = qty * unitPrice;
+
+            let delCharge = 0;
+            let delText = '';
+
+            if (area === 'rampurhat') {
+                if (subTotal >= 400) {
+                    delCharge = 0;
+                    delText = 'ফ্রি হোম ডেলিভারি (₹৪০০+ অর্ডার)';
+                } else {
+                    delCharge = 40;
+                    delText = '₹৪০ (রামপুরহাট টাউন হোম ডেলিভারি)';
+                }
+            } else {
+                delCharge = OUTSIDE_COURIER_CHARGE;
+                delText = `₹${OUTSIDE_COURIER_CHARGE} (DTDC কুরিয়ার চার্জ)`;
+            }
+
+            const totalAmount = subTotal + delCharge;
+
+            document.getElementById('prashnaSubTotal').innerText = `₹${subTotal}`;
+            document.getElementById('prashnaDelCharge').innerText = delText;
+            document.getElementById('prashnaGrandTotal').innerText = `₹${totalAmount}`;
+
+            document.getElementById('prashnaUpiBtnText').innerText = `Pay ₹${totalAmount} Now (GPay / PhonePe / Paytm)`;
+            document.getElementById('prashnaUpiLink').href = buildUpiDeepLink(totalAmount, `Book: ${selectedPrashnaBookObj.name}`);
+        }
+
         function submitPrashnaToWhatsApp() {
             if (!selectedPrashnaBookObj) return;
-            const delivery = document.querySelector('input[name="prashnaDelivery"]:checked').value;
+            const qty = Math.max(1, parseInt(document.getElementById('prashnaQty').value) || 1);
+            const pincode = document.getElementById('prashnaPincode').value.trim();
+            const area = document.getElementById('prashnaArea').value;
+            const payMode = document.getElementById('prashnaPayment').value;
+            const isPaid = document.getElementById('prashnaPaidCheck').checked;
             const extraNote = document.getElementById('prashnaExtraNote').value.trim() || 'কোনো বাড়তি নোট নেই';
-            const message = `*প্রশ্নবিচিত্রা / সহায়িকা অর্ডার (Sub Prints)*%0A--------------------------------%0A• বইয়ের নাম: ${selectedPrashnaBookObj.name}%0A• প্রকাশনী: ${selectedPrashnaBookObj.pubName}%0A• ${selectedPrashnaBookObj.author}%0A• প্রিন্ট দাম (MRP): ${selectedPrashnaBookObj.printPrice}%0A• অফার দাম: ${selectedPrashnaBookObj.offerPrice}%0A• বইয়ের ছবির লিঙ্ক: ${encodeURIComponent(selectedPrashnaBookObj.img)}%0A• নোট/বিবরণ: ${extraNote}%0A• ডেলিভারি মাধ্যম: ${delivery}%0A--------------------------------%0Aআমি এই বইটি অর্ডার করতে চাই।`;
+            const address = document.getElementById('prashnaAddress').value.trim();
+            const grandTotal = document.getElementById('prashnaGrandTotal').innerText;
+
+            if (pincode.length !== 6) {
+                alert('অনুগ্রহ করে সঠিক ৬ সংখ্যার পিনকোড দিন।');
+                document.getElementById('prashnaPincode').focus();
+                return;
+            }
+            if (!address) {
+                alert('হোম ডেলিভারির জন্য অনুগ্রহ করে ক্রেতার নাম ও সম্পূর্ণ ঠিকানা লিখুন।');
+                document.getElementById('prashnaAddress').focus();
+                return;
+            }
+
+            const isRampurhat = (pincode === '731224' && area === 'rampurhat');
+            const effectiveMode = isRampurhat ? payMode : 'UPI';
+
+            if (effectiveMode === 'UPI' && !isPaid) {
+                alert('অনুগ্রহ করে আগে উপরের বাটনে ক্লিক করে পেমেন্ট সম্পন্ন করুন এবং টিক চিহ্ন দিন।');
+                return;
+            }
+
+            const areaLabel = isRampurhat ? 'রামপুরহাট টাউনের মধ্যে (হোম ডেলিভারি)' : 'রামপুরহাট টাউনের বাইরে (DTDC কুরিয়ার)';
+            const finalPayment = (effectiveMode === 'COD')
+                ? 'ক্যাশ অন ডেলিভারি (COD)'
+                : `সম্পূর্ণ টাকা (১০০%) UPI পেমেন্ট করা হয়েছে (স্ক্রিনশট সংযুক্ত)`;
+
+            const message = `*প্রশ্নবিচিত্রা / সহায়িকা অর্ডার — Sub Prints*%0A--------------------------------%0A` +
+                            `• বইয়ের নাম: ${selectedPrashnaBookObj.name}%0A` +
+                            `• প্রকাশনী: ${selectedPrashnaBookObj.pubName}%0A` +
+                            `• সংখ্যা: ${qty} কপি%0A` +
+                            `• অফার দাম (প্রতি কপি): ${selectedPrashnaBookObj.offerPrice}%0A` +
+                            `• সর্বমোট বিল: ${grandTotal}%0A` +
+                            `--------------------------------%0A` +
+                            `• ডেলিভারি এলাকা: ${areaLabel}%0A` +
+                            `• পিনকোড: ${pincode}%0A` +
+                            `• পেমেন্ট স্ট্যাটাস: ${finalPayment}%0A` +
+                            `• নোট/বিবরণ: ${extraNote}%0A` +
+                            `• ক্রেতার নাম ও ঠিকানা: ${address}%0A` +
+                            `--------------------------------%0Aআমি এই বইটি হোম ডেলিভারিতে অর্ডার কনফার্ম করছি।`;
+
             window.open(`https://wa.me/919732322525?text=${message}`, '_blank');
             closeModal('prashnaBichitraModal');
         }
@@ -1284,7 +1794,7 @@
         // প্রতি ৩টি বইয়ের কার্ডের পর অটোমেটিক AdSense বক্স বসানোর ফাংশন
         window.addEventListener('DOMContentLoaded', () => {
             const bookCards = document.querySelectorAll('.books-page-grid .ecom-card');
-            const interval = 3; // কতগুলো বইয়ের পর অ্যাড দেখাবে (চাইলে 2 বা 4 করতে পারেন)
+            const interval = 3;
 
             bookCards.forEach((card, index) => {
                 if ((index + 1) % interval === 0) {
