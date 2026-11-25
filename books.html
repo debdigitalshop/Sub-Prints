@@ -491,23 +491,17 @@
             background: #16A34A;
             color: #FFF;
             border: none;
-            padding: 0.9rem;
+            padding: 0.92rem;
             font-size: 1.02rem;
             font-weight: 700;
             border-radius: var(--radius-md);
             cursor: pointer;
             text-align: center;
-            transition: opacity 0.2s, background 0.2s;
+            transition: background 0.2s;
         }
 
         .btn-primary:hover {
             background: #15803D;
-        }
-
-        .btn-primary:disabled {
-            background: #94A3B8 !important;
-            cursor: not-allowed;
-            opacity: 0.8;
         }
 
         /* সহজ ই-কমার্স স্টাইল পেমেন্ট ও ডেলিভারি বক্স */
@@ -555,7 +549,7 @@
             font-size: 1rem;
             padding: 11px 14px;
             border-radius: 10px;
-            margin: 8px 0 10px;
+            margin: 8px 0;
             box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
         }
 
@@ -563,26 +557,14 @@
             background: linear-gradient(90deg, #4C1D95, #6D28D9);
         }
 
-        .upi-confirm-check {
-            display: flex;
-            align-items: flex-start;
-            gap: 9px;
+        .upi-note-box {
             background: #FFFFFF;
-            border: 1.5px solid #86EFAC;
-            padding: 9px 11px;
+            border: 1px dashed #22C55E;
+            padding: 8px 10px;
             border-radius: 8px;
-            cursor: pointer;
-            font-size: 0.88rem;
-            font-weight: 600;
+            font-size: 0.83rem;
             color: #166534;
-        }
-
-        .upi-confirm-check input {
-            width: 18px;
-            height: 18px;
-            margin-top: 2px;
-            accent-color: #16A34A;
-            cursor: pointer;
+            line-height: 1.45;
         }
 
         .outside-cod-warn {
@@ -1002,7 +984,7 @@
         </div>
     </main>
 
-    <!-- পড়ার বই অর্ডার মোডাল (সহজ ই-কমার্স স্টাইল) -->
+    <!-- পড়ার বই অর্ডার মোডাল -->
     <div class="modal-overlay" id="predefinedBookModal">
         <div class="modal-box" style="max-width: 520px;">
             <button class="close-btn" onclick="closeModal('predefinedBookModal')">&times;</button>
@@ -1074,28 +1056,27 @@
                     ⚠️ রামপুরহাট টাউনের বাইরে ক্যাশ অন ডেলিভারি (COD) বন্ধ। নিচের বাটনে ক্লিক করে সম্পূর্ণ টাকা পেমেন্ট করুন।
                 </div>
 
-                <!-- ঝামেলাহীন সরাসরি UPI পেমেন্ট প্যানেল -->
+                <!-- সহজ সরাসরি UPI পেমেন্ট প্যানেল (কোনো স্ক্রিনশট আপলোড বা লক ছাড়া) -->
                 <div id="preBookUpiBox" class="upi-easy-panel">
                     <div style="font-weight: 700; font-size: 0.92rem;">
-                        <i class="fa-solid fa-bolt"></i> ধাপ ১: নিচের বাটনে ক্লিক করে সম্পূর্ণ টাকা পেমেন্ট করুন
+                        <i class="fa-solid fa-bolt"></i> সরাসরি UPI অ্যাপে পেমেন্ট করতে নিচের বাটনে ক্লিক করুন:
                     </div>
                     <a id="preBookUpiLink" href="#" class="upi-pay-now-btn">
                         <i class="fa-solid fa-indian-rupee-sign"></i> <span id="preBookUpiBtnText">Pay ₹০ Now (GPay / PhonePe / Paytm)</span>
                     </a>
-                    <label class="upi-confirm-check">
-                        <input type="checkbox" id="preBookPaidCheck" onchange="validatePreBookOrderBtn()">
-                        <span>ধাপ ২: আমি সম্পূর্ণ টাকা পেমেন্ট করেছি (হোয়াটসঅ্যাপে পেমেন্টের স্ক্রিনশট পাঠিয়ে দেব)</span>
-                    </label>
+                    <div class="upi-note-box">
+                        <strong>নোট:</strong> পেমেন্ট করার পর হোয়াটসঅ্যাপ চ্যাটে পেমেন্টের স্ক্রিনশটটি পাঠিয়ে দেবেন। পেমেন্ট যাচাই করার পরেই বই ডিসপ্যাচ করা হবে।
+                    </div>
                 </div>
             </div>
 
-            <button id="preBookWaSubmitBtn" class="btn-primary" onclick="sendPredefinedBookToWA()">
+            <button class="btn-primary" onclick="sendPredefinedBookToWA()">
                 <i class="fa-brands fa-whatsapp"></i> হোয়াটসঅ্যাপে অর্ডার পাঠান
             </button>
         </div>
     </div>
 
-    <!-- প্রশ্নবিচিত্রা মোডাল (সহজ ই-কমার্স স্টাইল) -->
+    <!-- প্রশ্নবিচিত্রা মোডাল -->
     <div class="modal-overlay" id="prashnaBichitraModal">
         <div class="modal-box">
             <button class="close-btn" onclick="closeModal('prashnaBichitraModal')">&times;</button>
@@ -1188,22 +1169,21 @@
                     ⚠️ রামপুরহাট টাউনের বাইরে ক্যাশ অন ডেলিভারি (COD) বন্ধ। নিচের বাটনে ক্লিক করে সম্পূর্ণ টাকা পেমেন্ট করুন।
                 </div>
 
-                <!-- ঝামেলাহীন সরাসরি UPI পেমেন্ট প্যানেল -->
+                <!-- সহজ সরাসরি UPI পেমেন্ট প্যানেল (কোনো স্ক্রিনশট আপলোড বা লক ছাড়া) -->
                 <div id="prashnaUpiBox" class="upi-easy-panel">
                     <div style="font-weight: 700; font-size: 0.92rem;">
-                        <i class="fa-solid fa-bolt"></i> ধাপ ১: নিচের বাটনে ক্লিক করে সম্পূর্ণ টাকা পেমেন্ট করুন
+                        <i class="fa-solid fa-bolt"></i> সরাসরি UPI অ্যাপে পেমেন্ট করতে নিচের বাটনে ক্লিক করুন:
                     </div>
                     <a id="prashnaUpiLink" href="#" class="upi-pay-now-btn">
                         <i class="fa-solid fa-indian-rupee-sign"></i> <span id="prashnaUpiBtnText">Pay ₹০ Now (GPay / PhonePe / Paytm)</span>
                     </a>
-                    <label class="upi-confirm-check">
-                        <input type="checkbox" id="prashnaPaidCheck" onchange="validatePrashnaOrderBtn()">
-                        <span>ধাপ ২: আমি সম্পূর্ণ টাকা পেমেন্ট করেছি (হোয়াটসঅ্যাপে পেমেন্টের স্ক্রিনশট পাঠিয়ে দেব)</span>
-                    </label>
+                    <div class="upi-note-box">
+                        <strong>নোট:</strong> পেমেন্ট করার পর হোয়াটসঅ্যাপ চ্যাটে পেমেন্টের স্ক্রিনশটটি পাঠিয়ে দেবেন। পেমেন্ট যাচাই করার পরেই বই ডিসপ্যাচ করা হবে।
+                    </div>
                 </div>
             </div>
 
-            <button id="prashnaWaSubmitBtn" class="btn-primary" onclick="submitPrashnaToWhatsApp()">
+            <button class="btn-primary" onclick="submitPrashnaToWhatsApp()">
                 <i class="fa-brands fa-whatsapp"></i> হোয়াটসঅ্যাপে অর্ডার পাঠান
             </button>
         </div>
@@ -1332,7 +1312,6 @@
             `;
 
             document.getElementById('preBookQty').value = 1;
-            document.getElementById('preBookPaidCheck').checked = false;
             handlePreBookAreaChange();
             updatePreBookBill();
             document.getElementById('predefinedBookModal').style.display = 'flex';
@@ -1389,26 +1368,6 @@
         function togglePreBookUpi() {
             const mode = document.getElementById('preBookPayment').value;
             document.getElementById('preBookUpiBox').style.display = (mode === 'UPI') ? 'block' : 'none';
-            validatePreBookOrderBtn();
-        }
-
-        function validatePreBookOrderBtn() {
-            const mode = document.getElementById('preBookPayment').value;
-            const isPaid = document.getElementById('preBookPaidCheck').checked;
-            const submitBtn = document.getElementById('preBookWaSubmitBtn');
-
-            if (mode === 'UPI') {
-                if (!isPaid) {
-                    submitBtn.disabled = true;
-                    submitBtn.innerHTML = '<i class="fa-solid fa-lock"></i> আগে পেমেন্ট করে উপরের বক্সে টিক দিন';
-                } else {
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = '<i class="fa-brands fa-whatsapp"></i> হোয়াটসঅ্যাপে অর্ডার ও স্ক্রিনশট পাঠান';
-                }
-            } else {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = '<i class="fa-brands fa-whatsapp"></i> হোয়াটসঅ্যাপে অর্ডার পাঠান';
-            }
         }
 
         function updatePreBookBill() {
@@ -1448,7 +1407,6 @@
             const pincode = document.getElementById('preBookPincode').value.trim();
             const area = document.getElementById('preBookArea').value;
             const payMode = document.getElementById('preBookPayment').value;
-            const isPaid = document.getElementById('preBookPaidCheck').checked;
             const buyerName = document.getElementById('bookBuyerName').value.trim();
             const buyerAddr = document.getElementById('bookBuyerAddress').value.trim();
             const grandTotal = document.getElementById('preBookGrandTotal').innerText;
@@ -1466,15 +1424,10 @@
             const isRampurhat = (pincode === '731224' && area === 'rampurhat');
             const effectiveMode = isRampurhat ? payMode : 'UPI';
 
-            if (effectiveMode === 'UPI' && !isPaid) {
-                alert('অনুগ্রহ করে আগে উপরের বাটনে ক্লিক করে পেমেন্ট সম্পন্ন করুন এবং টিক চিহ্ন দিন।');
-                return;
-            }
-
             const areaLabel = isRampurhat ? 'রামপুরহাট টাউনের মধ্যে (হোম ডেলিভারি)' : 'রামপুরহাট টাউনের বাইরে (DTDC কুরিয়ার)';
             const finalPayment = (effectiveMode === 'COD')
                 ? 'ক্যাশ অন ডেলিভারি (COD)'
-                : `সম্পূর্ণ টাকা (১০০%) UPI পেমেন্ট করা হয়েছে (স্ক্রিনশট সংযুক্ত)`;
+                : `সম্পূর্ণ টাকা (১০০%) UPI পেমেন্ট (tech.digitalhouse@ybl)`;
 
             const waMessage = `*নতুন পড়ার বই অর্ডার — Sub Prints*%0A--------------------------------%0A` +
                               `• বইয়ের নাম: ${currentBookData.title}%0A` +
@@ -1485,11 +1438,11 @@
                               `--------------------------------%0A` +
                               `• ডেলিভারি এলাকা: ${areaLabel}%0A` +
                               `• পিনকোড: ${pincode}%0A` +
-                              `• পেমেন্ট স্ট্যাটাস: ${finalPayment}%0A` +
+                              `• পেমেন্ট পদ্ধতি: ${finalPayment}%0A` +
                               `--------------------------------%0A` +
                               `• গ্রাহকের নাম: ${buyerName}%0A` +
                               `• ডেলিভারি ঠিকানা: ${buyerAddr}%0A` +
-                              `--------------------------------%0Aআমি এই বইটি হোম ডেলিভারিতে অর্ডার কনফার্ম করছি।`;
+                              `--------------------------------%0Aআমি এই বইটি হোম ডেলিভারিতে অর্ডার করতে চাই।`;
 
             window.open(`https://wa.me/919732322525?text=${waMessage}`, '_blank');
             closeModal('predefinedBookModal');
@@ -1552,7 +1505,6 @@
         let selectedPrashnaBookObj = null;
 
         function openPrashnaBichitraFlow() {
-            document.getElementById('prashnaPaidCheck').checked = false;
             document.getElementById('prashnaBichitraModal').style.display = 'flex';
             selectPrashnaPublisher('chhaya');
         }
@@ -1683,26 +1635,6 @@
         function togglePrashnaUpi() {
             const mode = document.getElementById('prashnaPayment').value;
             document.getElementById('prashnaUpiBox').style.display = (mode === 'UPI') ? 'block' : 'none';
-            validatePrashnaOrderBtn();
-        }
-
-        function validatePrashnaOrderBtn() {
-            const mode = document.getElementById('prashnaPayment').value;
-            const isPaid = document.getElementById('prashnaPaidCheck').checked;
-            const submitBtn = document.getElementById('prashnaWaSubmitBtn');
-
-            if (mode === 'UPI') {
-                if (!isPaid) {
-                    submitBtn.disabled = true;
-                    submitBtn.innerHTML = '<i class="fa-solid fa-lock"></i> আগে পেমেন্ট করে উপরের বক্সে টিক দিন';
-                } else {
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = '<i class="fa-brands fa-whatsapp"></i> হোয়াটসঅ্যাপে অর্ডার ও স্ক্রিনশট পাঠান';
-                }
-            } else {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = '<i class="fa-brands fa-whatsapp"></i> হোয়াটসঅ্যাপে অর্ডার পাঠান';
-            }
         }
 
         function updatePrashnaBill() {
@@ -1744,7 +1676,6 @@
             const pincode = document.getElementById('prashnaPincode').value.trim();
             const area = document.getElementById('prashnaArea').value;
             const payMode = document.getElementById('prashnaPayment').value;
-            const isPaid = document.getElementById('prashnaPaidCheck').checked;
             const extraNote = document.getElementById('prashnaExtraNote').value.trim() || 'কোনো বাড়তি নোট নেই';
             const address = document.getElementById('prashnaAddress').value.trim();
             const grandTotal = document.getElementById('prashnaGrandTotal').innerText;
@@ -1763,15 +1694,10 @@
             const isRampurhat = (pincode === '731224' && area === 'rampurhat');
             const effectiveMode = isRampurhat ? payMode : 'UPI';
 
-            if (effectiveMode === 'UPI' && !isPaid) {
-                alert('অনুগ্রহ করে আগে উপরের বাটনে ক্লিক করে পেমেন্ট সম্পন্ন করুন এবং টিক চিহ্ন দিন।');
-                return;
-            }
-
             const areaLabel = isRampurhat ? 'রামপুরহাট টাউনের মধ্যে (হোম ডেলিভারি)' : 'রামপুরহাট টাউনের বাইরে (DTDC কুরিয়ার)';
             const finalPayment = (effectiveMode === 'COD')
                 ? 'ক্যাশ অন ডেলিভারি (COD)'
-                : `সম্পূর্ণ টাকা (১০০%) UPI পেমেন্ট করা হয়েছে (স্ক্রিনশট সংযুক্ত)`;
+                : `সম্পূর্ণ টাকা (১০০%) UPI পেমেন্ট (tech.digitalhouse@ybl)`;
 
             const message = `*প্রশ্নবিচিত্রা / সহায়িকা অর্ডার — Sub Prints*%0A--------------------------------%0A` +
                             `• বইয়ের নাম: ${selectedPrashnaBookObj.name}%0A` +
@@ -1782,10 +1708,10 @@
                             `--------------------------------%0A` +
                             `• ডেলিভারি এলাকা: ${areaLabel}%0A` +
                             `• পিনকোড: ${pincode}%0A` +
-                            `• পেমেন্ট স্ট্যাটাস: ${finalPayment}%0A` +
+                            `• পেমেন্ট পদ্ধতি: ${finalPayment}%0A` +
                             `• নোট/বিবরণ: ${extraNote}%0A` +
                             `• ক্রেতার নাম ও ঠিকানা: ${address}%0A` +
-                            `--------------------------------%0Aআমি এই বইটি হোম ডেলিভারিতে অর্ডার কনফার্ম করছি।`;
+                            `--------------------------------%0Aআমি এই বইটি হোম ডেলিভারিতে অর্ডার করতে চাই।`;
 
             window.open(`https://wa.me/919732322525?text=${message}`, '_blank');
             closeModal('prashnaBichitraModal');
