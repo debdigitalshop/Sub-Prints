@@ -215,6 +215,21 @@
                 <a href="https://wa.me/919732322525" target="_blank" class="btn-primary" style="padding: 0.5rem 1.2rem; text-decoration: none; font-size: 0.9rem; width: auto;">
                     <i class="fa-brands fa-whatsapp"></i> সরাসরি যোগাযোগ
                 </a>
+                <a href="our-work.html" style="
+                display: inline-block;
+                background-color: #0d6efd;
+                color: #ffffff;
+                padding: 8px 16px;
+                font-size: 14px;
+                font-weight: bold;
+                text-decoration: none;
+                border-radius: 6px;
+                margin: 4px;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                transition: background 0.3s ease;
+            " onmouseover="this.style.backgroundColor='#0b5ed7'" onmouseout="this.style.backgroundColor='#0d6efd'">
+                আমাদের কাজ দেখুন
+            </a>
             </div>
         </div>
     </header>
@@ -242,7 +257,7 @@
             </div>
 
             <div class="panjika-quote-box">
-                <span class="panjika-quote-badge">✨ আজকের সুভাষিত</span>
+                <span class="panjika-quote-badge">✨ আজকের বার্তা</span>
                 <span id="dailyQuoteDisplay" style="font-weight: 500; color: #334155;">লোড হচ্ছে...</span>
             </div>
         </div>
@@ -467,124 +482,6 @@
         </section>
 
     </main>
-<!-- পড়ার বই অর্ডার মোডাল (Predefined Book Modal) -->
-<div class="modal-overlay" id="predefinedBookModal">
-    <div class="modal-box" style="max-width: 500px;">
-        <button class="close-btn" onclick="closeModal('predefinedBookModal')">&times;</button>
-        <h3 style="color: var(--primary-orange); margin-bottom: 0.5rem;"><i class="fa-solid fa-book"></i> বই অর্ডার কনফার্মেশন</h3>
-        
-        <div style="background: #FFF8F4; border: 1.5px solid #FFD4B8; border-radius: 12px; padding: 12px; margin-bottom: 1.2rem;">
-            <div id="selBookTitle" style="font-size: 1.1rem; font-weight: 700; color: var(--text-main);"></div>
-            <div id="selBookPub" style="font-size: 0.88rem; color: var(--text-muted); margin-top: 2px;"></div>
-            <div id="selBookAuthor" style="font-size: 0.88rem; color: var(--text-muted);"></div>
-            <div id="selBookPrice" style="font-size: 1.05rem; font-weight: 700; color: var(--primary-orange); margin-top: 6px;"></div>
-        </div>
-
-        <div class="form-group" style="margin-bottom: 1rem;">
-            <label>ডেলিভারির ধরন বেছে নিন:</label>
-            <div class="radio-options" style="margin-bottom: 0;">
-                <label class="radio-card" onclick="toggleBookDeliveryView('home')">
-                    <input type="radio" name="preBookDelivery" value="হোম ডেলিভারি" checked onchange="toggleBookDeliveryView('home')">
-                    <span><i class="fa-solid fa-truck-fast"></i> হোম ডেলিভারি</span>
-                </label>
-                <label class="radio-card" onclick="toggleBookDeliveryView('shop')">
-                    <input type="radio" name="preBookDelivery" value="অফিস পিক-আপ" onchange="toggleBookDeliveryView('shop')">
-                    <span><i class="fa-solid fa-store"></i> দোকান থেকে পিক-আপ (Deb Digital Shop)</span>
-                </label>
-            </div>
-        </div>
-
-        <!-- হোম ডেলিভারির ঠিকানা বক্স -->
-        <div id="bookHomeAddressBox">
-            <div class="form-group" style="margin-bottom: 0.9rem;">
-                <label>আপনার নাম *</label>
-                <input type="text" id="bookBuyerName" class="form-control" placeholder="সম্পূর্ণ নাম লিখুন">
-            </div>
-            <div class="form-group" style="margin-bottom: 1.2rem;">
-                <label>ডেলিভারি ঠিকানা ও মোবাইল নম্বর *</label>
-                <textarea id="bookBuyerAddress" class="form-control" rows="2" placeholder="গ্রাম/পাড়া, পোস্ট অফিস, থানা, পিন কোড এবং মোবাইল নম্বর লিখুন"></textarea>
-            </div>
-        </div>
-
-        <!-- দোকান থেকে পিক-আপ ঠিকানা বক্স -->
-        <div id="bookShopAddressBox" style="display: none; background: #F1F5F9; padding: 12px; border-radius: 10px; margin-bottom: 1.2rem; font-size: 0.9rem; color: var(--text-main);">
-            <strong><i class="fa-solid fa-location-dot" style="color: var(--primary-orange);"></i> পিক-আপ ঠিকানা:</strong><br>
-            Deb Digital Shop, রামপুরহাট, বীরভূম, পশ্চিমবঙ্গ।<br>
-            <a href="https://www.google.com/search?kgmid=%2Fg%2F11ggs40k92&hl=en-IN&q=Deb%20Digital%20Shop" target="_blank" style="color: var(--primary-orange); font-weight: 600; text-decoration: none; display: inline-block; margin-top: 4px;">গুগল ম্যাপে লোকেশন দেখুন &rarr;</a>
-        </div>
-
-        <button class="btn-primary" onclick="sendPredefinedBookToWA()">
-            <i class="fa-brands fa-whatsapp"></i> হোয়াটসঅ্যাপে বই অর্ডার পাঠান
-        </button>
-    </div>
-</div>
-    <!-- ==================== আপডেটেড প্রশ্নবিচিত্রা মোডাল (প্রকাশনী ও ক্লাস ৫-১০) ==================== -->
-    <div class="modal-overlay" id="prashnaBichitraModal">
-        <div class="modal-box">
-            <button class="close-btn" onclick="closeModal('prashnaBichitraModal')">&times;</button>
-            <h3 style="color: var(--primary-orange); margin-bottom: 0.3rem;"><i class="fa-solid fa-book-open"></i> প্রশ্নবিচিত্রা ও প্রশ্ন সাথী (Class 5 - 10)</h3>
-            <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1rem;">প্রথমে নিচের ৪টি প্রকাশনীর মধ্যে যেকোনো একটি নির্বাচন করুন:</p>
-
-            <!-- ৪টি প্রকাশনী বাছাই করার বাটন -->
-            <div class="type-selector" style="margin-bottom: 1.2rem;">
-                <div class="type-option active" id="pubBtn-chhaya" onclick="selectPrashnaPublisher('chhaya')">
-                    <i class="fa-solid fa-book"></i> ছায়া প্রকাশনী<br>
-                    <small style="font-weight:400; color:var(--text-muted);">(প্রশ্ন সাথী: ক্লাস ৫ - ১০)</small>
-                </div>
-                <div class="type-option" id="pubBtn-parul" onclick="selectPrashnaPublisher('parul')">
-                    <i class="fa-solid fa-book"></i> পারুল প্রকাশনী<br>
-                    <small style="font-weight:400; color:var(--text-muted);">(ক্লাস ৫ - ১০)</small>
-                </div>
-                <div class="type-option" id="pubBtn-raymartin" onclick="selectPrashnaPublisher('raymartin')">
-                    <i class="fa-solid fa-book"></i> রায় ও মার্টিন প্রকাশনী<br>
-                    <small style="font-weight:400; color:var(--text-muted);">(প্রশ্ন বিচিত্রা: ক্লাস ৫ - ১০)</small>
-                </div>
-                <div class="type-option" id="pubBtn-tulsi" onclick="selectPrashnaPublisher('tulsi')">
-                    <i class="fa-solid fa-book"></i> তুলসী প্রকাশনী<br>
-                    <small style="font-weight:400; color:var(--text-muted);">(ক্লাস ৫ - ১০)</small>
-                </div>
-            </div>
-
-            <div id="activePubHeading" style="font-weight: 700; color: var(--text-main); margin-bottom: 8px; font-size: 1.05rem;">
-                ছায়া প্রকাশনী : প্রশ্ন সাথী (ক্লাস ৫ থেকে ১০)
-            </div>
-
-            <!-- বইয়ের কার্ড গ্রিড (স্কেলিটন লোডার সহ) -->
-            <div class="catalog-grid" id="prashnaBichitraGrid"></div>
-
-            <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid var(--border-color);">
-
-            <!-- অর্ডার ফর্ম -->
-            <div class="form-group">
-                <label>নির্বাচিত বই, লেখক ও দাম:</label>
-                <input type="text" id="selectedPrashnaDisplay" class="form-control" readonly style="background:#F1F5F9; font-weight:700; color:var(--primary-orange);">
-            </div>
-
-            <div class="form-group">
-                <label>ছাত্র/ছাত্রীর নাম ও অতিরিক্ত নোট (ঐচ্ছিক):</label>
-                <input type="text" id="prashnaExtraNote" class="form-control" placeholder="যেমন: ১ম / ২য় / ৩য় পর্যায়ক্রমিক মূল্যায়ন বা নাম লিখুন">
-            </div>
-
-            <div class="form-group">
-                <label>ডেলিভারির ধরন বেছে নিন:</label>
-                <div class="radio-options">
-                    <label class="radio-card">
-                        <input type="radio" name="prashnaDelivery" value="হোম ডেলিভারি" checked>
-                        <span><i class="fa-solid fa-truck-fast"></i> হোম ডেলিভারি</span>
-                    </label>
-                    <label class="radio-card">
-                        <input type="radio" name="prashnaDelivery" value="অফিস পিক-আপ">
-                        <span><i class="fa-solid fa-store"></i> দোকান থেকে পিক-আপ (Deb Digital Shop)</span>
-                    </label>
-                </div>
-            </div>
-
-            <button class="btn-primary" onclick="submitPrashnaToWhatsApp()">
-                <i class="fa-brands fa-whatsapp"></i> হোয়াটসঅ্যাপে অর্ডার পাঠান
-            </button>
-        </div>
-    </div>
-
     <!-- স্টুডেন্ট স্লাইডার ডিটেইলস পপ-আপ মোডাল -->
     <div class="modal-overlay" id="studentOrderModal">
         <div class="modal-box" style="max-width: 480px;">

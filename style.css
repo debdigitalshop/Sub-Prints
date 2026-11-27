@@ -1,4 +1,20 @@
 :root {
+    @font-face {
+        font-family: 'Li Liakat Tajmahal Unicode';
+        src: url('Li Liakat Tajmahal Unicode.ttf') format('truetype'),
+             url('Li Liakat Tajmahal Unicode.ttf') format('truetype');
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+    }
+    @font-face {
+        font-family: 'Li Liakat 15 August Unicode';
+        src: url('Li Liakat 15 August Unicode.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'Li Liakat Sourav Unicode';
+        src: url('Li Liakat Sourav Unicode.ttf') format('truetype');
+    }
     --primary-orange: #FF6A00;
     --primary-deep: #EE0979;
     --accent-saffron: #FF8008;
@@ -273,13 +289,15 @@ header {
 }
 
 .hero h2 {
-    font-size: 2.2rem;
-    font-weight: 700;
+    font-family: 'Li Liakat 15 August Unicode', 'Hind Siliguri', sans-serif !important;
+    font-size: 2.4rem;
+    font-weight: normal;
     margin-bottom: 0.8rem;
 }
 
 .hero p {
-    font-size: 1.1rem;
+    font-family: 'Li Liakat 15 August Unicode', 'Hind Siliguri', sans-serif !important;
+    font-size: 1.15rem;
     max-width: 650px;
     margin: 0 auto;
     opacity: 0.95;
@@ -438,7 +456,9 @@ header {
 }
 
 .section-title h3 {
-    font-size: 1.8rem;
+    font-family: 'Li Liakat Sourav Unicode', 'Hind Siliguri', sans-serif !important;
+    font-size: 2rem;
+    font-weight: normal;
     color: var(--text-main);
     position: relative;
     display: inline-block;
@@ -1202,4 +1222,23 @@ footer {
 @keyframes panjikaSlowSpin {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
+}
+/* আজকের বাংলা দিনপঞ্জি ও সুভাষিত ফন্ট */
+.subprints-panjika-card span,
+#autoBanglaDateBadge,
+#dailyQuoteDisplay {
+    font-family: 'Li Liakat Tajmahal Unicode', 'Hind Siliguri', sans-serif !important;
+    font-weight: normal !important;
+}
+
+.panjika-title-group span:last-child {
+    font-size: 1.25rem !important;
+}
+
+#autoBanglaDateBadge {
+    font-size: 0.98rem !important;
+}
+
+#dailyQuoteDisplay {
+    font-size: 1.12rem !important;
 }

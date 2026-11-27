@@ -121,6 +121,16 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1658969397946689" crossorigin="anonymous"></script>
 
     <style>
+        @font-face {
+    font-family: 'Li Kashful Unicode';
+    src: url('Li Kashful Unicode.ttf') format('truetype');
+}
+
+.navbar a {
+    font-family: 'Li Kashful Unicode', 'Hind Siliguri', sans-serif !important;
+    font-size: 1rem !important;
+    font-weight: normal !important;
+}
         :root {
             --primary-orange: #FF6A00;
             --bg-light: #F8FAFC;
@@ -206,19 +216,21 @@
         }
 
         .btn-outline-nav {
-            background: #FFF5EE;
-            color: var(--primary-orange);
-            border: 1.5px solid #FFD4B8;
-            padding: 0.45rem 0.95rem;
-            border-radius: var(--radius-md);
-            font-size: 0.88rem;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
+    background: #FFF5EE;
+    color: var(--primary-orange);
+    border: 1.5px solid #FFD4B8;
+    padding: 0.45rem 0.95rem;
+    border-radius: var(--radius-md);
+    font-family: 'Li Kashful Unicode', 'Hind Siliguri', sans-serif !important;
+    font-size: 1rem;
+    font-weight: normal;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
 
         .btn-outline-nav:hover {
             background: var(--primary-orange);
@@ -240,7 +252,12 @@
             100% { background-position: 0% 50%; }
         }
 
-        .hero h2 { font-size: 1.9rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .hero h2 {
+    font-family: 'Li Kashful Unicode', 'Hind Siliguri', sans-serif !important;
+    font-size: 2.1rem;
+    font-weight: normal;
+    margin-bottom: 0.5rem;
+}
         .hero p { font-size: 1rem; max-width: 650px; margin: 0 auto; opacity: 0.95; }
 
         .container {
@@ -912,76 +929,74 @@
                 </div>
             </div>
 
-            <!-- বই ৮ -->
-            <div class="ecom-card" id="book-math10" onclick="openPredefinedBookModal('গণিত প্রকাশ সমাধান (Class 10)', 'ছায়া প্রকাশনী', 'লেখক: কেশব চন্দ্র নাগ', '₹৪১০', '₹৩৫০')">
+            <!-- নতুন বই: চিন্তানায়ক বিবেকানন্দ -->
+            <div class="ecom-card" id="book-chintanayak-vivekananda" onclick="openPredefinedBookModal('চিন্তানায়ক বিবেকানন্দ', 'রামকৃষ্ণ মিশন ইনস্টিটিউট অফ কালচার', 'সম্পাদনা: স্বামী লোকেশ্বরানন্দ', '₹৫০০', '₹৪৫০')">
                 <div class="ecom-img-box">
                     <span class="ecom-badge badge-trending">নতুন কালেকশন</span>
-                    <img src="https://lh3.googleusercontent.com/d/1xS-M6sX6LDOItOPJ8TcU2uMfVZnaag-M" alt="গণিত সহায়িকা দশম শ্রেণি" onload="this.classList.add('img-loaded')" onclick="openImageLightbox(event, this.src, 'গণিত সহায়িকা (Class 10) - ছায়া প্রকাশনী | প্রিন্ট দাম: ₹৪১০ | অফার দাম: ₹৩৫০')">
+                    <img src="https://lh3.googleusercontent.com/d/1tIQfO1HZwHELRqYgikds00DWVb0Bp27V" alt="চিন্তানায়ক বিবেকানন্দ" onload="this.classList.add('img-loaded')" onclick="openImageLightbox(event, this.src, 'চিন্তানায়ক বিবেকানন্দ | প্রিন্ট দাম: ₹৫০০ | অফার দাম: ₹৪৫০')">
                 </div>
                 <div class="ecom-body">
                     <div>
-                        <div class="ecom-title">গণিত সহায়িকা (Class 10)</div>
-                        <div class="ecom-meta">প্রকাশনী: ছায়া প্রকাশনী</div>
-                        <div class="ecom-meta">লেখক: কেশব চন্দ্র নাগ</div>
+                        <div class="ecom-title">চিন্তানায়ক বিবেকানন্দ</div>
+                        <div class="ecom-meta">প্রকাশনী: রামকৃষ্ণ মিশন ইনস্টিটিউট অফ কালচার</div>
+                        <div class="ecom-meta">সম্পাদনা: স্বামী লোকেশ্বরানন্দ</div>
                         <div class="ecom-price-box">
-                            <span class="ecom-print-price">প্রিন্ট: ₹৪১০</span>
-                            <span class="ecom-offer-price">অফার: ₹৩৫০</span>
+                            <span class="ecom-print-price">প্রিন্ট: ₹৫০০</span>
+                            <span class="ecom-offer-price">অফার: ₹৪৫০</span>
                         </div>
                     </div>
                     <div>
                         <button type="button" class="ecom-green-btn"><i class="fa-brands fa-whatsapp"></i> অর্ডার করুন</button>
-                        <button type="button" class="share-link-btn" onclick="copyBookLink(event, 'book-math10', 'গণিত সহায়িকা Class 10')"><i class="fa-solid fa-share-nodes"></i> বইয়ের ডিটেলস ও লিঙ্ক কপি</button>
+                        <button type="button" class="share-link-btn" onclick="copyBookLink(event, 'book-chintanayak-vivekananda', 'চিন্তানায়ক বিবেকানন্দ')"><i class="fa-solid fa-share-nodes"></i> বইয়ের ডিটেলস ও লিঙ্ক কপি</button>
                     </div>
                 </div>
             </div>
 
-            <!-- বই ৯ -->
-            <div class="ecom-card" id="book-polsc12" onclick="openPredefinedBookModal('উচ্চমাধ্যমিক রাষ্ট্রবিজ্ঞান (Class 12)', 'নিউ বুক এজেন্সি', 'লেখক: ড. অনাদি কুমার মহাপাত্র', '₹৪০০', '₹৩৪০')">
-                <div class="ecom-img-box">
-                    <span class="ecom-badge badge-bestseller">জনপ্রিয়</span>
-                    <img src="https://lh3.googleusercontent.com/d/1xS-M6sX6LDOItOPJ8TcU2uMfVZnaag-M" alt="উচ্চমাধ্যমিক রাষ্ট্রবিজ্ঞান" onload="this.classList.add('img-loaded')" onclick="openImageLightbox(event, this.src, 'উচ্চমাধ্যমিক রাষ্ট্রবিজ্ঞান (Class 12) | প্রিন্ট দাম: ₹৪০০ | অফার দাম: ₹৩৪০')">
-                </div>
-                <div class="ecom-body">
-                    <div>
-                        <div class="ecom-title">রাষ্ট্রবিজ্ঞান (Class 12)</div>
-                        <div class="ecom-meta">প্রকাশনী: নিউ বুক এজেন্সি</div>
-                        <div class="ecom-meta">লেখক: ড. অনাদি কুমার মহাপাত্র</div>
-                        <div class="ecom-price-box">
-                            <span class="ecom-print-price">প্রিন্ট: ₹৪০০</span>
-                            <span class="ecom-offer-price">অফার: ₹৩৪০</span>
-                        </div>
-                    </div>
-                    <div>
-                        <button type="button" class="ecom-green-btn"><i class="fa-brands fa-whatsapp"></i> অর্ডার করুন</button>
-                        <button type="button" class="share-link-btn" onclick="copyBookLink(event, 'book-polsc12', 'রাষ্ট্রবিজ্ঞান Class 12')"><i class="fa-solid fa-share-nodes"></i> বইয়ের ডিটেলস ও লিঙ্ক কপি</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- বই ১০ -->
-            <div class="ecom-card" id="book-ba-history" onclick="openPredefinedBookModal('কলেজ ইতিহাস অনার্স ও পাস (BA)', 'বুকস ওয়ে প্রকাশনী', 'লেখক: ড. গোপালকৃষ্ণ পাহাড়ী', '₹৪৬০', '₹৩৯০')">
+            <!-- নতুন বই: সংক্ষিপ্ত মহাভারত (প্রথম খণ্ড) -->
+            <div class="ecom-card" id="book-sankshipta-mahabharat-1" onclick="openPredefinedBookModal('সংক্ষিপ্ত মহাভারত (প্রথম খণ্ড)', 'গীতাপ্রেস, গোরক্ষপুর', 'কোড: ১৫৭৪ | আদিপর্ব থেকে দ্রোণপর্ব (সচিত্র)', '₹২৮০', '₹২৮০')">
                 <div class="ecom-img-box">
                     <span class="ecom-badge badge-trending">নতুন কালেকশন</span>
-                    <img src="https://lh3.googleusercontent.com/d/1xS-M6sX6LDOItOPJ8TcU2uMfVZnaag-M" alt="কলেজ ইতিহাস বই" onload="this.classList.add('img-loaded')" onclick="openImageLightbox(event, this.src, 'কলেজ ইতিহাস অনার্স ও পাস (BA) - বুকস ওয়ে | প্রিন্ট দাম: ₹৪৬০ | অফার দাম: ₹৩৯০')">
+                    <img src="https://lh3.googleusercontent.com/d/1-UFmuaxzeQVVGdkpjZg2n0GLxegaNUcU" alt="সংক্ষিপ্ত মহাভারত (প্রথম খণ্ড)" onload="this.classList.add('img-loaded')" onclick="openImageLightbox(event, this.src, 'সংক্ষিপ্ত মহাভারত (প্রথম খণ্ড) | প্রিন্ট দাম: ₹২৮০ | অফার দাম: ₹২৮০')">
                 </div>
                 <div class="ecom-body">
                     <div>
-                        <div class="ecom-title">কলেজ ইতিহাস গাইড (BA)</div>
-                        <div class="ecom-meta">প্রকাশনী: বুকস ওয়ে</div>
-                        <div class="ecom-meta">লেখক: ড. গোপালকৃষ্ণ পাহাড়ী</div>
+                        <div class="ecom-title">সংক্ষিপ্ত মহাভারত (প্রথম খণ্ড)</div>
+                        <div class="ecom-meta">প্রকাশনী: গীতাপ্রেস, গোরক্ষপুর (কোড: ১৫৭৪)</div>
+                        <div class="ecom-meta">*AI প্রযুক্তিতে তৈরি প্রতীকী ছবি</div>
                         <div class="ecom-price-box">
-                            <span class="ecom-print-price">প্রিন্ট: ₹৪৬০</span>
-                            <span class="ecom-offer-price">অফার: ₹৩৯০</span>
+                            <span class="ecom-print-price">প্রিন্ট: ₹২৮০</span>
+                            <span class="ecom-offer-price">অফার: ₹২৮০</span>
                         </div>
                     </div>
                     <div>
                         <button type="button" class="ecom-green-btn"><i class="fa-brands fa-whatsapp"></i> অর্ডার করুন</button>
-                        <button type="button" class="share-link-btn" onclick="copyBookLink(event, 'book-ba-history', 'কলেজ ইতিহাস গাইড BA')"><i class="fa-solid fa-share-nodes"></i> বইয়ের ডিটেলস ও লিঙ্ক কপি</button>
+                        <button type="button" class="share-link-btn" onclick="copyBookLink(event, 'book-sankshipta-mahabharat-1', 'সংক্ষিপ্ত মহাভারত (প্রথম খণ্ড)')"><i class="fa-solid fa-share-nodes"></i> বইয়ের ডিটেলস ও লিঙ্ক কপি</button>
                     </div>
                 </div>
             </div>
 
-        </div>
+            <!-- নতুন বই: আদি ও আসল কোকা পণ্ডিতের ইন্দ্রজাল -->
+            <div class="ecom-card" id="book-adi-asal-indrajal" onclick="openPredefinedBookModal('আদি ও আসল কোকা পণ্ডিতের ইন্দ্রজাল', 'শ্রীবশিষ্ঠ সম্পাদিত', 'সম্পূর্ণ বাংলা সংস্করণ', '₹৬৫০', '₹৬৫০')">
+                <div class="ecom-img-box">
+                    <span class="ecom-badge badge-trending">নতুন কালেকশন</span>
+                    <img src="https://lh3.googleusercontent.com/d/1zKghQGUyqZWdopNv4dJEuaMbrB8qobK9" alt="আদি ও আসল কোকা পণ্ডিতের ইন্দ্রজাল" onload="this.classList.add('img-loaded')" onclick="openImageLightbox(event, this.src, 'আদি ও আসল কোকা পণ্ডিতের ইন্দ্রজাল | প্রিন্ট দাম: ₹৬৫০ | অফার দাম: ₹৬৫০')">
+                </div>
+                <div class="ecom-body">
+                    <div>
+                        <div class="ecom-title">আদি ও আসল কোকা পণ্ডিতের ইন্দ্রজাল</div>
+                        <div class="ecom-meta">সম্পাদনা: শ্রীবশিষ্ঠ</div>
+                        <div class="ecom-meta">*AI প্রযুক্তিতে তৈরি প্রতীকী ছবি</div>
+                        <div class="ecom-price-box">
+                            <span class="ecom-print-price">প্রিন্ট: ₹৬৫০</span>
+                            <span class="ecom-offer-price">অফার: ₹৬৫০</span>
+                        </div>
+                    </div>
+                    <div>
+                        <button type="button" class="ecom-green-btn"><i class="fa-brands fa-whatsapp"></i> অর্ডার করুন</button>
+                        <button type="button" class="share-link-btn" onclick="copyBookLink(event, 'book-adi-asal-indrajal', 'আদি ও আসল কোকা পণ্ডিতের ইন্দ্রজাল')"><i class="fa-solid fa-share-nodes"></i> বইয়ের ডিটেলস ও লিঙ্ক কপি</button>
+                    </div>
+                </div>
+            </div>
     </main>
 
     <!-- পড়ার বই অর্ডার মোডাল -->
