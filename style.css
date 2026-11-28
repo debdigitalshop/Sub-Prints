@@ -1,20 +1,20 @@
+@font-face {
+    font-family: 'Li Liakat Tajmahal Unicode';
+    src: url('Li Liakat Tajmahal Unicode.ttf') format('truetype'),
+         url('Li Liakat Tajmahal Unicode.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Li Liakat 15 August Unicode';
+    src: url('Li Liakat 15 August Unicode.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Li Liakat Sourav Unicode';
+    src: url('Li Liakat Sourav Unicode.ttf') format('truetype');
+}
 :root {
-    @font-face {
-        font-family: 'Li Liakat Tajmahal Unicode';
-        src: url('Li Liakat Tajmahal Unicode.ttf') format('truetype'),
-             url('Li Liakat Tajmahal Unicode.ttf') format('truetype');
-        font-weight: normal;
-        font-style: normal;
-        font-display: swap;
-    }
-    @font-face {
-        font-family: 'Li Liakat 15 August Unicode';
-        src: url('Li Liakat 15 August Unicode.ttf') format('truetype');
-    }
-    @font-face {
-        font-family: 'Li Liakat Sourav Unicode';
-        src: url('Li Liakat Sourav Unicode.ttf') format('truetype');
-    }
     --primary-orange: #FF6A00;
     --primary-deep: #EE0979;
     --accent-saffron: #FF8008;
