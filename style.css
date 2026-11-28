@@ -1,19 +1,27 @@
 @font-face {
     font-family: 'Li Liakat Tajmahal Unicode';
-    src: url('Li Liakat Tajmahal Unicode.ttf') format('truetype'),
-         url('Li Liakat Tajmahal Unicode.ttf') format('truetype');
+    src: url('Li Liakat Tajmahal Unicode.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
 }
+
 @font-face {
     font-family: 'Li Liakat 15 August Unicode';
     src: url('Li Liakat 15 August Unicode.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
 }
+
 @font-face {
     font-family: 'Li Liakat Sourav Unicode';
     src: url('Li Liakat Sourav Unicode.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
 }
+
 :root {
     --primary-orange: #FF6A00;
     --primary-deep: #EE0979;
@@ -1086,6 +1094,7 @@ footer {
     margin-top: 1.5rem;
     color: #64748B;
 }
+
 /* === ইউনিক অ্যানিমেটেড বাংলা দিনপঞ্জি ও সুভাষিত উইজেট === */
 .subprints-panjika-wrapper {
     max-width: 1150px;
@@ -1223,6 +1232,7 @@ footer {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
 }
+
 /* আজকের বাংলা দিনপঞ্জি ও সুভাষিত ফন্ট */
 .subprints-panjika-card span,
 #autoBanglaDateBadge,
