@@ -11,6 +11,7 @@
             padding: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             user-select: none; /* লেখা ও ছবি কপি আটকানোর জন্য */
+            -webkit-user-select: none;
         }
         body {
             background-color: #fff8f2;
@@ -58,11 +59,23 @@
         .work-card:hover {
             transform: translateY(-4px);
         }
-        .work-card img {
+        .img-box {
             width: 100%;
             height: 250px;
+            overflow: hidden;
+            cursor: zoom-in;
+            position: relative;
+            background: #f5f5f5;
+        }
+        .img-box img {
+            width: 100%;
+            height: 100%;
             object-fit: cover;
             pointer-events: none; /* ছবি ড্র্যাগ বা সেভ আটকানোর জন্য */
+            transition: transform 0.3s ease;
+        }
+        .work-card:hover .img-box img {
+            transform: scale(1.03);
         }
         .card-body {
             padding: 15px;
@@ -95,53 +108,138 @@
             background: #ff6600;
             color: #ffffff;
         }
+
+        /* ছবি বড় করে দেখার Lightbox স্টাইল */
+        .lightbox-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 15px;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            background: #ff6600;
+            color: #fff;
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+            z-index: 10001;
+        }
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 10001;
+        }
+        .lightbox-nav:hover {
+            background: #ff6600;
+        }
+        .lb-prev { left: 12px; }
+        .lb-next { right: 12px; }
+        .lightbox-overlay img {
+            max-width: 94%;
+            max-height: 78vh;
+            object-fit: contain;
+            border-radius: 8px;
+            pointer-events: none;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+        }
+        .lightbox-caption {
+            color: #ffffff;
+            margin-top: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: center;
+        }
+        .lightbox-counter {
+            color: #ffb380;
+            font-size: 13px;
+            margin-top: 4px;
+        }
     </style>
 </head>
 <body oncontextmenu="return false;">
 
     <div style="max-width: 1200px; margin: 0 auto;">
-        <a href="index.html" class="back-btn">← মূল পাতায় ফিরে যান</a>
+        <a href="index.html" class="back-btn">← মূল পাতায় ফিরে যান</a>
     </div>
 
     <header>
         <h1>আমাদের কাজের নমুনা</h1>
-        <p>আমাদের তৈরি কিছু সেরা ডিজাইন ও প্রিন্টিংয়ের কাজ</p>
+        <p>আমাদের তৈরি কিছু সেরা ডিজাইন ও প্রিন্টিংয়ের কাজ</p>
     </header>
 
     <div class="gallery-grid">
-        <!-- কাজের কার্ড ১ -->
         <div class="work-card" data-id="work_1">
-            <img src="https://via.placeholder.com/400x250/ff6600/ffffff?text=Wedding+Card+Design" alt="বিয়ের কার্ডের ডিজাইন">
+            <div class="img-box">
+                <img src="https://lh3.googleusercontent.com/d/14eHQBOmAZdhkIVNoUW8LDaPNHENDN1TK" alt="বিয়ের কার্ড প্রিণ্ট সিলভার কালি">
+            </div>
             <div class="card-body">
-                <div class="work-title">বিয়ের কার্ডের ডিজাইন</div>
+                <div class="work-title">বিয়ের কার্ড প্রিণ্ট সিলভার কালি</div>
                 <button class="like-btn" onclick="toggleLike('work_1', this)">❤️ <span class="like-count">12</span></button>
             </div>
         </div>
 
-        <!-- কাজের কার্ড ২ -->
         <div class="work-card" data-id="work_2">
-            <img src="https://via.placeholder.com/400x250/ff8533/ffffff?text=Menu+Card+Print" alt="মেনু কার্ড প্রিন্ট">
+            <div class="img-box">
+                <img src="https://lh3.googleusercontent.com/d/1cRZtUHlR7GWOCxQIAcQHvAHh1iwL_UXT" alt="বিয়ের কার্ড প্রিণ্ট লাল কালি">
+            </div>
             <div class="card-body">
-                <div class="work-title">রেস্টুরেন্ট মেনু কার্ড</div>
+                <div class="work-title">বিয়ের কার্ড প্রিণ্ট লাল কালি</div>
                 <button class="like-btn" onclick="toggleLike('work_2', this)">❤️ <span class="like-count">19</span></button>
             </div>
         </div>
 
-        <!-- কাজের কার্ড ৩ -->
         <div class="work-card" data-id="work_3">
-            <img src="https://via.placeholder.com/400x250/e65c00/ffffff?text=Flex+Banner+Design" alt="ফ্লেক্স ব্যানার ডিজাইন">
+            <div class="img-box">
+                <img src="https://lh3.googleusercontent.com/d/1NbY46HkrNxzLv-7fg8T_H7tBEh7w-p0h" alt="১/৮ সাইজ হ্যাণ্ড বিল প্রিণ্ট">
+            </div>
             <div class="card-body">
-                <div class="work-title">ফ্লেক্স ও ব্যানার ডিজাইন</div>
+                <div class="work-title">১/৮ সাইজ হ্যাণ্ড বিল প্রিণ্ট</div>
                 <button class="like-btn" onclick="toggleLike('work_3', this)">❤️ <span class="like-count">24</span></button>
             </div>
         </div>
     </div>
 
+    <!-- ফুলস্ক্রিন ইমেজ ভিউয়ার (Lightbox) -->
+    <div class="lightbox-overlay" id="imageLightbox" onclick="closeLightbox(event)">
+        <button type="button" class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <button type="button" class="lightbox-nav lb-prev" onclick="changeSlide(-1, event)">&#10094;</button>
+        <img id="lightboxImg" src="" alt="বড় নমুনা">
+        <button type="button" class="lightbox-nav lb-next" onclick="changeSlide(1, event)">&#10095;</button>
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+        <div class="lightbox-counter" id="lightboxCounter"></div>
+    </div>
+
     <script>
-        // পেজ লোড হলে আগের লাইক অবস্থা দেখানো
+        let galleryItems = [];
+        let currentSlideIndex = 0;
+        let touchStartX = 0;
+
         window.onload = function() {
             const cards = document.querySelectorAll('.work-card');
-            cards.forEach(card => {
+            galleryItems = [];
+
+            cards.forEach((card, index) => {
                 const id = card.getAttribute('data-id');
                 const btn = card.querySelector('.like-btn');
                 const savedCount = localStorage.getItem('count_' + id);
@@ -153,10 +251,23 @@
                 if (isLiked) {
                     btn.classList.add('liked');
                 }
+
+                // প্রতিটি ছবির জন্য ক্লিক করলে বড় হওয়ার ইভেন্ট যুক্ত করা
+                const imgEl = card.querySelector('img');
+                const titleEl = card.querySelector('.work-title');
+                const clickArea = card.querySelector('.img-box') || imgEl;
+
+                if (imgEl && clickArea) {
+                    const titleText = titleEl ? titleEl.innerText : (imgEl.alt || '');
+                    galleryItems.push({ src: imgEl.src, title: titleText });
+
+                    clickArea.addEventListener('click', function() {
+                        openLightbox(index);
+                    });
+                }
             });
         };
 
-        // লাইক বাটন ক্লিক ফাংশন
         function toggleLike(id, btn) {
             const countSpan = btn.querySelector('.like-count');
             let count = parseInt(countSpan.innerText);
@@ -176,6 +287,45 @@
             localStorage.setItem('count_' + id, count);
             countSpan.innerText = count;
         }
+
+        function openLightbox(index) {
+            currentSlideIndex = index;
+            updateLightbox();
+            document.getElementById('imageLightbox').style.display = 'flex';
+        }
+
+        function updateLightbox() {
+            if (!galleryItems.length) return;
+            const item = galleryItems[currentSlideIndex];
+            document.getElementById('lightboxImg').src = item.src;
+            document.getElementById('lightboxCaption').innerText = item.title;
+            document.getElementById('lightboxCounter').innerText = `ছবি ${currentSlideIndex + 1} / ${galleryItems.length}`;
+        }
+
+        function changeSlide(step, e) {
+            if (e) e.stopPropagation();
+            currentSlideIndex = (currentSlideIndex + step + galleryItems.length) % galleryItems.length;
+            updateLightbox();
+        }
+
+        function closeLightbox(e) {
+            if (!e || e.target.id === 'imageLightbox' || e.target.classList.contains('lightbox-close')) {
+                document.getElementById('imageLightbox').style.display = 'none';
+            }
+        }
+
+        // মোবাইলে আঙুল দিয়ে পাশে সরালে ছবি বদলানোর সুবিধা
+        const lbBox = document.getElementById('imageLightbox');
+        lbBox.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        lbBox.addEventListener('touchend', e => {
+            const diff = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(diff) > 40) {
+                changeSlide(diff < 0 ? 1 : -1);
+            }
+        }, { passive: true });
     </script>
 </body>
 </html>
