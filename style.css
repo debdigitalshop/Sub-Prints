@@ -1,4 +1,11 @@
 @font-face {
+    font-family: 'Lipishree Unicode';
+    src: url('Lipishree Unicode.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
     font-family: 'Li Liakat Tajmahal Unicode';
     src: url('Li Liakat Tajmahal Unicode.ttf') format('truetype');
     font-weight: normal;
@@ -1233,10 +1240,10 @@ footer {
     100% { transform: rotate(360deg); }
 }
 
-/* আজকের বাংলা দিনপঞ্জি ও সুভাষিত ফন্ট */
-.subprints-panjika-card span,
-#autoBanglaDateBadge,
-#dailyQuoteDisplay {
+/* ১. উপরের আজকের বাংলা দিনপঞ্জি ও তারিখের ফন্ট */
+.panjika-title-group span,
+.panjika-date-pill,
+#autoBanglaDateBadge {
     font-family: 'Li Liakat Tajmahal Unicode', 'Hind Siliguri', sans-serif !important;
     font-weight: normal !important;
 }
@@ -1247,6 +1254,13 @@ footer {
 
 #autoBanglaDateBadge {
     font-size: 0.98rem !important;
+}
+
+/* ২. নিচের আজকের বার্তা / সুভাষিত অংশের ফন্ট */
+.panjika-quote-badge,
+#dailyQuoteDisplay {
+    font-family: 'Lipishree Unicode', 'Hind Siliguri', sans-serif !important;
+    font-weight: normal !important;
 }
 
 #dailyQuoteDisplay {
