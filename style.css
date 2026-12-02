@@ -1,3 +1,11 @@
+/* FL Ashar Alu Unicode কাস্টম ফন্ট (.ttf) */
+@font-face {
+    font-family: 'FL Hazrat Khalid Bin Owalid R.';
+    src: url('FL Hazrat Khalid Bin Owalid R..ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
 @font-face {
     font-family: 'Lipishree Unicode';
     src: url('Lipishree Unicode.ttf') format('truetype');
@@ -1265,4 +1273,24 @@ footer {
 
 #dailyQuoteDisplay {
     font-size: 1.12rem !important;
+}
+/* স্টুডেন্ট ও বাইন্ডিং স্লাইডারের সব লেখায় FL Ashar Alu Unicode ফন্ট */
+.student-slider .ecom-card,
+.student-slider .ecom-title,
+.student-slider .ecom-meta,
+.student-slider .ecom-price-main,
+.student-slider .ecom-badge,
+.student-slider .ecom-green-btn {
+    font-family: 'FL Hazrat Khalid Bin Owalid R.', 'Hind Siliguri', sans-serif !important;
+    font-weight: 400 !important;
+    font-synthesis: none !important;
+}
+
+.student-slider .ecom-title {
+    color: #334155 !important;
+    font-size: 1.05rem !important;
+}
+
+.student-slider .ecom-meta {
+    color: #64748B !important;
 }

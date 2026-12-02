@@ -14,16 +14,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>টিউশন মাস্টার তালিকা | Sub Prints</title>
   <style>
+    /* F Hazrat Abu Bakar R. Unicode কাস্টম ফন্ট */
+    @font-face {
+      font-family: 'F Hazrat Abu Bakar R. Unicode';
+      src: url('abu-bakar.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'F Hazrat Abu Bakar R. Unicode', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-synthesis: none;
     }
     body {
       background-color: #f4f6f9;
       color: #1e293b;
       padding-bottom: 40px;
+      font-weight: 400;
     }
 
     /* ================= স্ক্যালিটান লোডার (Shimmer Animation) ================= */
@@ -105,13 +116,13 @@
     }
     .brand-title {
       font-size: 19px;
-      font-weight: 800;
+      font-weight: 400;
       color: #ff6b00;
       line-height: 1.1;
     }
     .brand-sub {
       font-size: 10px;
-      font-weight: 700;
+      font-weight: 400;
       color: #64748b;
       letter-spacing: 0.5px;
     }
@@ -119,8 +130,8 @@
       background: #1e293b;
       color: #ffffff;
       text-decoration: none;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 400;
       padding: 8px 13px;
       border-radius: 8px;
     }
@@ -141,20 +152,21 @@
     .badge {
       background: #fff0e6;
       color: #ff6b00;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 400;
       padding: 4px 12px;
       border-radius: 20px;
       display: inline-block;
       margin-bottom: 6px;
     }
     .page-banner h1 {
-      font-size: 20px;
+      font-size: 22px;
+      font-weight: 400;
       color: #0f172a;
       margin-bottom: 6px;
     }
     .page-banner p {
-      font-size: 13px;
+      font-size: 14px;
       color: #64748b;
       line-height: 1.5;
     }
@@ -171,8 +183,8 @@
       border: 1px solid #cbd5e1;
       padding: 7px 13px;
       border-radius: 20px;
-      font-size: 12.5px;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 400;
       cursor: pointer;
       transition: 0.2s;
     }
@@ -188,8 +200,8 @@
       border-radius: 10px;
       padding: 9px 12px;
       text-align: center;
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 400;
       color: #475569;
       margin-bottom: 14px;
       min-height: 36px;
@@ -199,14 +211,14 @@
     }
     .slot-status span {
       color: #ff6b00;
-      font-weight: 700;
+      font-weight: 400;
       margin: 0 3px;
     }
     .area-group-title {
       background: #1e293b;
       color: #ffffff;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 400;
       padding: 9px 14px;
       border-radius: 10px;
       margin: 18px 0 10px 0;
@@ -217,7 +229,7 @@
     .area-group-title span {
       background: #ff6b00;
       color: #ffffff;
-      font-size: 11px;
+      font-size: 12px;
       padding: 3px 8px;
       border-radius: 12px;
     }
@@ -227,7 +239,7 @@
       gap: 11px;
     }
 
-    /* পূর্ণ হওয়া টিচার কার্ড */
+    /* পূর্ণ হওয়া টিচার কার্ড */
     .teacher-card {
       background: #ffffff;
       border-radius: 14px;
@@ -247,7 +259,7 @@
       margin-bottom: 10px;
     }
 
-    /* ছবির কন্টেইনার (ছবি লোড হওয়ার আগে শিমার দেখাবে) */
+    /* ছবির কন্টেইনার (ছবি লোড হওয়ার আগে শিমার দেখাবে) */
     .avatar-wrap {
       width: 58px;
       height: 58px;
@@ -282,40 +294,48 @@
     .slot-badge-filled {
       background: #fff0e6;
       color: #ff6b00;
-      font-size: 10.5px;
-      font-weight: 800;
+      font-size: 11.5px;
+      font-weight: 400;
       padding: 2px 7px;
       border-radius: 5px;
     }
     .area-tag {
       background: #f1f5f9;
       color: #1e293b;
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 400;
       padding: 2px 8px;
       border-radius: 6px;
       white-space: nowrap;
     }
+    /* শুধুমাত্র মাস্টারমশাইদের নাম বোল্ড থাকবে */
     .teacher-name {
-      font-size: 16px;
-      font-weight: 700;
+      font-size: 18px;
+      font-weight: 700 !important;
+      font-synthesis: weight !important;
       color: #0f172a;
       line-height: 1.25;
     }
     .teacher-degree {
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 400;
       color: #ff6b00;
       margin-top: 2px;
     }
     .teacher-details {
-      font-size: 13px;
+      font-size: 14px;
+      font-weight: 400;
       color: #334155;
       line-height: 1.6;
       background: #f8fafc;
       padding: 9px 11px;
       border-radius: 8px;
       margin-bottom: 11px;
+    }
+    .teacher-details strong {
+      font-weight: 700 !important;
+      font-synthesis: weight !important;
+      color: #0f172a;
     }
     .wa-direct-btn {
       display: flex;
@@ -326,8 +346,8 @@
       background: #25D366;
       color: #ffffff;
       text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: 400;
       padding: 10px;
       border-radius: 9px;
       box-shadow: 0 2px 8px rgba(37, 211, 102, 0.25);
@@ -349,14 +369,14 @@
       text-align: left;
     }
     .empty-slot-num {
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: 400;
       color: #334155;
     }
     .empty-slot-sub {
-      font-size: 11.5px;
+      font-size: 12.5px;
       color: #16a34a;
-      font-weight: 600;
+      font-weight: 400;
       margin-top: 2px;
     }
     .book-this-slot-btn {
@@ -364,8 +384,8 @@
       color: #ff6b00;
       border: 1px solid #ff6b00;
       text-decoration: none;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 400;
       padding: 7px 12px;
       border-radius: 8px;
       white-space: nowrap;
@@ -390,9 +410,9 @@
   <div class="container">
     <!-- পেজ শিরোনাম -->
     <div class="page-banner">
-      <span class="badge">🎓 প্রতি এলাকায় ১০টি করে নির্ধারিত স্লট</span>
+      <span class="badge">🎓 প্রতি এলাকায় ১০টি করে নির্ধারিত স্লট</span>
       <h1>টিউশন মাস্টার ডিরেক্টরি</h1>
-      <p>নিজের এলাকা বেছে নিন এবং পছন্দের বিষয়ের মাস্টারমশাইয়ের সাথে সরাসরি WhatsApp-এ যোগাযোগ করুন।</p>
+      <p>নিজের এলাকা বেছে নিন এবং পছন্দের বিষয়ের মাস্টারমশাইয়ের সাথে সরাসরি WhatsApp-এ যোগাযোগ করুন।</p>
 
       <!-- এলাকা ফিল্টার বাটন -->
       <div class="area-filters">
@@ -556,7 +576,7 @@
 
     function createSlotCard(area, item) {
       if (item.name && item.name.trim() !== "") {
-        const msg = encodeURIComponent(`নমস্কার ${item.name} স্যার, Sub Prints ওয়েবসাইটে আপনার বিজ্ঞাপন দেখে টিউশনের ব্যাপারে যোগাযোগ করছি।`);
+        const msg = encodeURIComponent(`নমস্কার ${item.name} স্যার, Sub Prints ওয়েবসাইটে আপনার বিজ্ঞাপন দেখে টিউশনের ব্যাপারে যোগাযোগ করছি।`);
         const waLink = `https://wa.me/${formatWhatsApp(item.whatsapp)}?text=${msg}`;
         const imgSrc = getDirectImageUrl(item.photo);
 
@@ -583,7 +603,7 @@
             </div>
             <div class="teacher-details">
               📚 <strong>ক্লাস:</strong> ${item.classes}<br>
-              📝 <strong>বিষয়:</strong> ${item.subjects}
+              📝 <strong>বিষয়:</strong> ${item.subjects}
             </div>
             <a href="${waLink}" target="_blank" class="wa-direct-btn">
               💬 স্যারের সাথে WhatsApp-এ কথা বলুন
@@ -653,7 +673,7 @@
       }, 320);
     }
 
-    // পেজ ওপেন হলে স্ক্যালিটান লোডার দেখিয়ে স্মুথভাবে কার্ড লোড করবে
+    // পেজ ওপেন হলে স্ক্যালিটান লোডার দেখিয়ে স্মুথভাবে কার্ড লোড করবে
     window.addEventListener("DOMContentLoaded", () => {
       setTimeout(() => {
         renderTeachers("সব");

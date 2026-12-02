@@ -86,8 +86,8 @@ function openStudentItemModal(type) {
 
     const titleEl = document.getElementById('studentModalTitle');
 
-    if (type === 'sticker') {
-        titleEl.innerHTML = '<i class="fa-solid fa-note-sticky"></i> বই-খাতার নেম স্টিকার অর্ডার';
+    if (type === 'binding') {
+        titleEl.innerHTML = '<i class="fa-solid fa-book"></i> বুক ও স্পাইরাল বাইন্ডিং অর্ডার';
         document.getElementById('stkFormFields').style.display = 'block';
     } else if (type === 'project') {
         titleEl.innerHTML = '<i class="fa-solid fa-file-signature"></i> প্রজেক্ট ফ্রন্ট পেজ অর্ডার';
@@ -111,21 +111,21 @@ function submitStudentOrderToWA() {
     const extraNote = document.getElementById('studentExtraNote').value.trim() || 'কোনো বাড়তি নোট নেই';
     let detailsMsg = '';
 
-    if (currentStudentItemType === 'sticker') {
-        const name = document.getElementById('stkStudentName').value.trim();
-        const school = document.getElementById('stkSchoolName').value.trim();
-        const cls = document.getElementById('stkClass').value.trim();
-        const roll = document.getElementById('stkRollSec').value.trim();
+    if (currentStudentItemType === 'binding') {
+        const bindType = document.getElementById('bindingTypeSelect').value;
+        const name = document.getElementById('bindCustomerName').value.trim();
+        const qty = document.getElementById('bindQuantity').value || '1';
+        const phone = document.getElementById('bindPhone').value.trim();
 
-        if (!name || !school || !cls) {
-            alert('অনুগ্রহ করে নাম, স্কুলের নাম এবং ক্লাস পূরণ করুন।');
+        if (!name) {
+            alert('অনুগ্রহ করে আপনার নাম লিখুন।');
+            document.getElementById('bindCustomerName').focus();
             return;
         }
-        detailsMsg = `• সার্ভিস: বই-খাতার নেম স্টিকার (₹৯৯)%0A` +
-                     `• ছাত্র/ছাত্রীর নাম: ${name}%0A` +
-                     `• স্কুলের নাম: ${school}%0A` +
-                     `• ক্লাস: ${cls}%0A` +
-                     `• রোল ও সেকশন: ${roll || 'দেওয়া হয়নি'}%0A`;
+        detailsMsg = `• সার্ভিস: ${bindType}%0A` +
+                     `• গ্রাহকের নাম: ${name}%0A` +
+                     `• পরিমাণ: ${qty} টি%0A` +
+                     `• মোবাইল নম্বর: ${phone || 'দেওয়া হয়নি'}%0A`;
 
     } else if (currentStudentItemType === 'project') {
         const name = document.getElementById('projStudentName').value.trim();
@@ -166,10 +166,10 @@ function submitStudentOrderToWA() {
                      `• অন্যান্য তথ্য: ${info || 'হোয়াটসঅ্যাপে জানাচ্ছি'}%0A`;
     }
 
-    const finalMessage = `*নতুন স্টুডেন্ট অর্ডার (Sub Prints)*%0A` +
+    const finalMessage = `*নতুন বাইন্ডিং / স্টুডেন্ট অর্ডার (Sub Prints)*%0A` +
                          `--------------------------------%0A` +
                          detailsMsg +
-                         `• নোট/পরিমাণ: ${extraNote}%0A` +
+                         `• নোট/বিবরণ: ${extraNote}%0A` +
                          `• ডেলিভারি মাধ্যম: ${delivery}%0A` +
                          `--------------------------------%0A` +
                          `আমি অর্ডারটি কনফার্ম করতে চাই।`;
@@ -392,20 +392,12 @@ const WEDDING_OUTSIDE_COURIER = 60;
 const weddingCatalogs = {
     'small': {
         'হিন্দু': [
-            { id: 'HS01', name: 'ডিজিটাল হিন্দু কার্ড ০১', code: 'SR-H01', price: '₹২৫ / পিস', img1: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format&fit=crop&q=80' },
-            { id: 'HS02', name: 'ডিজিটাল হিন্দু কার্ড ০২', code: 'SR-H02', price: '₹২৫ / পিস', img1: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?w=600&auto=format&fit=crop&q=80' },
-            { id: 'HS03', name: 'ডিজিটাল হিন্দু কার্ড ০৩', code: 'SR-H03', price: '₹৩০ / পিস', img1: 'https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&auto=format&fit=crop&q=80' },
-            { id: 'HS04', name: 'ডিজিটাল হিন্দু কার্ড ০৪', code: 'SR-H04', price: '₹৩০ / পিস', img1: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=600&auto=format&fit=crop&q=80' },
-            { id: 'HS05', name: 'ডিজিটাল হিন্দু কার্ড ০৫', code: 'SR-H05', price: '₹৩৫ / পিস', img1: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&auto=format&fit=crop&q=80' },
-            { id: 'HS06', name: 'ডিজিটাল হিন্দু কার্ড ০৬', code: 'SR-H06', price: '₹৩৫ / পিস', img1: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&auto=format&fit=crop&q=80' }
+            { id: 'HS01', name: 'ডিজিটাল হিন্দু কার্ড ০১', code: 'SR-H01', price: '₹৫ / পিস', img1: 'https://lh3.googleusercontent.com/d/1xh_upNBICMhMwY0NidPoYqK0piyHB-cP', img2: 'https://lh3.googleusercontent.com/d/1j8lHrUhqsxmcVpRb_5IBybJYU0kTKBUw', img3: 'https://lh3.googleusercontent.com/d/1cz_Gh6w4BP_r2rqIsSZM8hx6zKh3-Ygp' }
         ],
         'মুসলিম': [
             { id: 'MS01', name: 'তিরি ফোল্ড মুসলিম কার্ড ০১', code: 'SR-M01', price: '₹৫ / পিস', img1: 'https://lh3.googleusercontent.com/d/1p5ywjHh48f8cygru-A5SnamFZ7xF94lK', img2: 'https://lh3.googleusercontent.com/d/1bm3F1zU-qo4FuJVmTpipR9qvE5EPyyJ4', img3: 'https://lh3.googleusercontent.com/d/1JqE1f4JQdyNTn28LxuakP_7t7J9xDG8O' },
             { id: 'MS02', name: 'টু ফোল্ড মুসলিম কার্ড ০২', code: 'SR-M02', price: '₹১১ / পিস', img1: 'https://lh3.googleusercontent.com/d/1j9l7CoR7cQXEesALu1RZC8kwbJxxyhOV', img2: 'https://lh3.googleusercontent.com/d/1E9QRuTZoYSVJS9JNEQaAi51VhJ81kw7j', img3: 'https://lh3.googleusercontent.com/d/1aPGej2AigaSJZRfBFxDPYsQcnLUW93ju' },
-            { id: 'MS03', name: 'ডিজিটাল মুসলিম কার্ড ০৩', code: 'SR-M03', price: '₹৩০ / পিস', img1: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&auto=format&fit=crop&q=80' },
-            { id: 'MS04', name: 'ডিজিটাল মুসলিম কার্ড ০৪', code: 'SR-M04', price: '₹৩০ / পিস', img1: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=600&auto=format&fit=crop&q=80' },
-            { id: 'MS05', name: 'ডিজিটাল মুসলিম কার্ড ০৫', code: 'SR-M05', price: '₹৩৫ / পিস', img1: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format&fit=crop&q=80' },
-            { id: 'MS06', name: 'ডিজিটাল মুসলিম কার্ড ০৬', code: 'SR-M06', price: '₹৩৫ / পিস', img1: 'https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&auto=format&fit=crop&q=80' }
+            
         ]
     },
     'bulk': {
@@ -418,39 +410,18 @@ const weddingCatalogs = {
             { id: 'HB06', name: 'সিঙ্গেল হারমোনিয়াম কার্ড হলুদ ০৬', code: 'BK-H06', price: '₹১২ / পিস', img1: 'https://lh3.googleusercontent.com/d/1yhwIfwU0xD5dAGiqzQViSLaMlQsarN9v', img2: 'https://lh3.googleusercontent.com/d/1IO2CrFEfSdbrzmrDzlhoxj3ao0GmHBTG', img3: 'https://lh3.googleusercontent.com/d/1oTKcmYfO-9vu9zVChSty3rAL7iEiZ6EC' },
             { id: 'HB07', name: 'হারমোনিয়াম লাল কালার হিন্দু কার্ড ০৭', code: 'BK-H07', price: '₹২২ / পিস', img1: 'https://lh3.googleusercontent.com/d/14p_fycDkXkm9vbarIhGmD1sxqesi64WL', img2: 'https://lh3.googleusercontent.com/d/1cq_a3o2rdyrh4ZyLOHnFbvHe6TFqGs73', img3: 'https://lh3.googleusercontent.com/d/1sH2fPbbeSSrVysZxVkXPxY4oZ2v6nSpi' },
             { id: 'HB08', name: 'হলুদ কালার টু ফোল্ড কার্ড ০৮', code: 'BK-H08', price: '₹১১ / পিস', img1: 'https://lh3.googleusercontent.com/d/1n3I9UHaq3NmjqAhbx40ytTjap8Pgxog4', img2: 'https://lh3.googleusercontent.com/d/1cJ7yTK9t3PbUuHAbQiKKL0o4qVRpCuUm', img3: 'https://lh3.googleusercontent.com/d/1JTWDG6-EAAlZuVObjoukfuvvwA-qGEnf' },
-            { id: 'HB10', name: 'ঐতিহ্যবাহী হিন্দু কার্ড ১০', code: 'BK-H10', price: '₹২০ / পিস', img1: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?w=600&auto=format&fit=crop&q=80' },
-            { id: 'HB11', name: 'ঐতিহ্যবাহী হিন্দু কার্ড ১১', code: 'BK-H11', price: '₹২২ / পিস', img1: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format&fit=crop&q=80' },
-            { id: 'HB12', name: 'ঐতিহ্যবাহী হিন্দু কার্ড ১২', code: 'BK-H12', price: '₹২২ / পিস', img1: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&auto=format&fit=crop&q=80' },
-            { id: 'HB13', name: 'ঐতিহ্যবাহী হিন্দু কার্ড ১৩', code: 'BK-H13', price: '₹২৫ / পিস', img1: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=600&auto=format&fit=crop&q=80' },
-            { id: 'HB14', name: 'ঐতিহ্যবাহী হিন্দু কার্ড ১৪', code: 'BK-H14', price: '₹২৫ / পিস', img1: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format&fit=crop&q=80' },
-            { id: 'HB15', name: 'ঐতিহ্যবাহী হিন্দু কার্ড ১৫', code: 'BK-H15', price: '₹২৮ / পিস', img1: 'https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&auto=format&fit=crop&q=80' },
-            { id: 'HB16', name: 'ঐতিহ্যবাহী হিন্দু কার্ড ১৬', code: 'BK-H16', price: '₹২৮ / পিস', img1: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?w=600&auto=format&fit=crop&q=80' },
-            { id: 'HB17', name: 'ঐতিহ্যবাহী হিন্দু কার্ড ১৭', code: 'BK-H17', price: '₹৩০ / পিস', img1: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format&fit=crop&q=80' },
-            { id: 'HB18', name: 'ঐতিহ্যবাহী হিন্দু কার্ড ১৮', code: 'BK-H18', price: '₹৩০ / পিস', img1: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&auto=format&fit=crop&q=80' },
-            { id: 'HB19', name: 'ঐতিহ্যবাহী হিন্দু কার্ড ১৯', code: 'BK-H19', price: '₹৩৫ / পিস', img1: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=600&auto=format&fit=crop&q=80' },
-            { id: 'HB20', name: 'ঐতিহ্যবাহী হিন্দু কার্ড ২০', code: 'BK-H20', price: '₹৩৫ / পিস', img1: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format&fit=crop&q=80' }
+            { id: 'HB09', name: 'নতুন ডিজাইন হিন্দু ০৯', code: 'BK-H09', price: '₹২৫ / পিস', img1: 'https://lh3.googleusercontent.com/d/1rKqSoUmEJkdlnP4Ogzr50GRGtTZVd9pg', img2: 'https://lh3.googleusercontent.com/d/17ztB03qVqdHxnNGQXYDzZWPBuq0v6hOo', img3: 'https://lh3.googleusercontent.com/d/1tbgZ0rH_evpGb8Yc1Vndhjp8nk0NRvYS' },
+            { id: 'HB10', name: 'নতুন ডিজাইন হিন্দু ১০', code: 'BK-H10', price: '₹৫ / পিস', img1: 'https://lh3.googleusercontent.com/d/1xh_upNBICMhMwY0NidPoYqK0piyHB-cP', img2: 'https://lh3.googleusercontent.com/d/1j8lHrUhqsxmcVpRb_5IBybJYU0kTKBUw', img3: 'https://lh3.googleusercontent.com/d/1cz_Gh6w4BP_r2rqIsSZM8hx6zKh3-Ygp' },
+            
         ],
         'মুসলিম': [
             { id: 'MB01', name: 'রয়্যাল নিকা কার্ড ০১', code: 'BK-M01', price: '₹১২ / পিস', img1: 'https://lh3.googleusercontent.com/d/1PfaQLU2LwdNrzVvptQZ322nRCddVuNEO', img2: 'https://lh3.googleusercontent.com/d/1PCloYBHC-9whuy50uReB_wk5TlCoWArP', img3: 'https://lh3.googleusercontent.com/d/1ajzehuEhdAHxpS2F65WdwszT7mbo412T' },
             { id: 'MB02', name: 'রয়্যাল নিকা কার্ড ০২', code: 'BK-M02', price: '₹২৫ / পিস', img1: 'https://lh3.googleusercontent.com/d/16O606TVCCHqm5gNvjOsOpTtUw4u86PY-', img2: 'https://lh3.googleusercontent.com/d/16LGQLDC3JmejAs9naToDutv2jvmhXUNu', img3: 'https://lh3.googleusercontent.com/d/1Gby3a7AiM2TPBDr9MDI9zubwtzNmqGQQ' },
             { id: 'MB03', name: 'হারমোনিয়াম লাল কালার কার্ড ০৩', code: 'BK-M03', price: '₹২২ / পিস', img1: 'https://lh3.googleusercontent.com/d/14p_fycDkXkm9vbarIhGmD1sxqesi64WL', img2: 'https://lh3.googleusercontent.com/d/1sH2fPbbeSSrVysZxVkXPxY4oZ2v6nSpi', img3: 'https://lh3.googleusercontent.com/d/1cq_a3o2rdyrh4ZyLOHnFbvHe6TFqGs73' },
             { id: 'MB04', name: 'টু ফোল্ড রয়্যাল নিকা কার্ড ০৪', code: 'BK-M04', price: '₹১১ / পিস', img1: 'https://lh3.googleusercontent.com/d/1j9l7CoR7cQXEesALu1RZC8kwbJxxyhOV', img2: 'https://lh3.googleusercontent.com/d/1E9QRuTZoYSVJS9JNEQaAi51VhJ81kw7j', img3: 'https://lh3.googleusercontent.com/d/1aPGej2AigaSJZRfBFxDPYsQcnLUW93ju' },
-            { id: 'MB04', name: 'থিরি ফোল্ড নিকা কার্ড ০৫', code: 'BK-M0৫', price: '₹৫ / পিস', img1: 'https://lh3.googleusercontent.com/d/1p5ywjHh48f8cygru-A5SnamFZ7xF94lK', img2: 'https://lh3.googleusercontent.com/d/1bm3F1zU-qo4FuJVmTpipR9qvE5EPyyJ4', img3: 'https://lh3.googleusercontent.com/d/1JqE1f4JQdyNTn28LxuakP_7t7J9xDG8O' },
-            { id: 'MB06', name: 'রয়্যাল নিকা কার্ড ০৬', code: 'BK-M06', price: '₹১৮ / পিস', img1: 'https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&auto=format&fit=crop&q=80' },
-            { id: 'MB07', name: 'রয়্যাল নিকা কার্ড ০৭', code: 'BK-M07', price: '₹২০ / পিস', img1: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&auto=format&fit=crop&q=80' },
-            { id: 'MB08', name: 'রয়্যাল নিকা কার্ড ০৮', code: 'BK-M08', price: '₹২০ / পিস', img1: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&auto=format&fit=crop&q=80' },
-            { id: 'MB09', name: 'রয়্যাল নিকা কার্ড ০৯', code: 'BK-M09', price: '₹২২ / পিস', img1: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format&fit=crop&q=80' },
-            { id: 'MB10', name: 'রয়্যাল নিকা কার্ড ১০', code: 'BK-M10', price: '₹২২ / পিস', img1: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=600&auto=format&fit=crop&q=80' },
-            { id: 'MB11', name: 'রয়্যাল নিকা কার্ড ১১', code: 'BK-M11', price: '₹২৫ / পিস', img1: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&auto=format&fit=crop&q=80' },
-            { id: 'MB12', name: 'রয়্যাল নিকা কার্ড ১২', code: 'BK-M12', price: '₹২৫ / পিস', img1: 'https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=600&auto=format&fit=crop&q=80' },
-            { id: 'MB13', name: 'রয়্যাল নিকা কার্ড ১৩', code: 'BK-M13', price: '₹২৮ / পিস', img1: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&auto=format&fit=crop&q=80' },
-            { id: 'MB14', name: 'রয়্যাল নিকা কার্ড ১৪', code: 'BK-M14', price: '₹২৮ / পিস', img1: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?w=600&auto=format&fit=crop&q=80' },
-            { id: 'MB15', name: 'রয়্যাল নিকা কার্ড ১৫', code: 'BK-M15', price: '₹৩০ / পিস', img1: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=600&auto=format&fit=crop&q=80' },
-            { id: 'MB16', name: 'রয়্যাল নিকা কার্ড ১৬', code: 'BK-M16', price: '₹৩০ / পিস', img1: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&auto=format&fit=crop&q=80' },
-            { id: 'MB17', name: 'রয়্যাল নিকা কার্ড ১৭', code: 'BK-M17', price: '₹৩২ / পিস', img1: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&auto=format&fit=crop&q=80' },
-            { id: 'MB18', name: 'রয়্যাল নিকা কার্ড ১৮', code: 'BK-M18', price: '₹৩২ / পিস', img1: 'https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format&fit=crop&q=80' },
-            { id: 'MB19', name: 'রয়্যাল নিকা কার্ড ১৯', code: 'BK-M19', price: '₹৩৫ / পিস', img1: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&auto=format&fit=crop&q=80' },
-            { id: 'MB20', name: 'রয়্যাল নিকা কার্ড ২০', code: 'BK-M20', price: '₹৩৫ / পিস', img1: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?w=600&auto=format&fit=crop&q=80' }
+            { id: 'MB04', name: 'থিরি ফোল্ড নিকা কার্ড ০৫', code: 'BK-M05', price: '₹৫ / পিস', img1: 'https://lh3.googleusercontent.com/d/1p5ywjHh48f8cygru-A5SnamFZ7xF94lK', img2: 'https://lh3.googleusercontent.com/d/1bm3F1zU-qo4FuJVmTpipR9qvE5EPyyJ4', img3: 'https://lh3.googleusercontent.com/d/1JqE1f4JQdyNTn28LxuakP_7t7J9xDG8O' },
+            { id: 'HB09', name: 'লাল কালার টু ফোল্ড মুসলিম কার্ড ০৬', code: 'BK-M06', price: '₹২৫ / পিস', img1: 'https://lh3.googleusercontent.com/d/1rKqSoUmEJkdlnP4Ogzr50GRGtTZVd9pg', img2: 'https://lh3.googleusercontent.com/d/17ztB03qVqdHxnNGQXYDzZWPBuq0v6hOo', img3: 'https://lh3.googleusercontent.com/d/1tbgZ0rH_evpGb8Yc1Vndhjp8nk0NRvYS' }
+            
         ]
     }
 };
@@ -884,18 +855,7 @@ const annaprashanCatalogs = {
         { id: 'AD01', name: 'ডিজিট্যাল অন্নপ্রাশন সাইজ 9x6 ০১', code: 'AP-DG01', price: '₹১৫ / পিস', img1: 'https://lh3.googleusercontent.com/d/1FzQp4B64ehmlKM8_kIINHNQJ_M8nrmXo', img2: 'https://lh3.googleusercontent.com/d/13CikAaZ8Tgz-y_JnUPlbGAZcPsDxoHQO', img3: 'https://lh3.googleusercontent.com/d/1oTKcmYfO-9vu9zVChSty3rAL7iEiZ6EC' },
         { id: 'AD02', name: 'ডিজিট্যাল অন্নপ্রাশন সাইজ 9x6 ০২', code: 'AP-DG02', price: '₹১৫ / পিস', img1: 'https://lh3.googleusercontent.com/d/1nmvZ79D1OKyzxO4LyJHy0SH2b8ovPc7A', img2: 'https://lh3.googleusercontent.com/d/1NIU25r0jRkED6N7H2kBEn_QwHXf-ICpf', img3: 'https://lh3.googleusercontent.com/d/1oTKcmYfO-9vu9zVChSty3rAL7iEiZ6EC' },
         { id: 'AD03', name: 'ডিজিট্যাল অন্নপ্রাশন পোস্ট কার্ড সাইজ 4x6 ০৩', code: 'AP-DG03', price: '₹১২ / পিস', img1: 'https://lh3.googleusercontent.com/d/1byuFzUoDAJ4-1VPyHig6_lCf8A7508vJ', img2: 'https://lh3.googleusercontent.com/d/13CikAaZ8Tgz-y_JnUPlbGAZcPsDxoHQO', img3: 'https://lh3.googleusercontent.com/d/1oTKcmYfO-9vu9zVChSty3rAL7iEiZ6EC' },
-        { id: 'AD04', name: 'ডিজিট্যাল অন্নপ্রাশন ০৪', code: 'AP-DG04', price: '₹১৫ / পিস', img1: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=600&auto=format&fit=crop&q=80' },
-        { id: 'AD05', name: 'ডিজিট্যাল অন্নপ্রাশন ০৫', code: 'AP-DG05', price: '₹১৫ / পিস', img1: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&auto=format&fit=crop&q=80' },
-        { id: 'AD06', name: 'ডিজিট্যাল অন্নপ্রাশন ০৬', code: 'AP-DG06', price: '₹১৮ / পিস', img1: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=600&auto=format&fit=crop&q=80' },
-        { id: 'AD07', name: 'ডিজিট্যাল অন্নপ্রাশন ০৭', code: 'AP-DG07', price: '₹১৮ / পিস', img1: 'https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&auto=format&fit=crop&q=80' },
-        { id: 'AD08', name: 'ডিজিট্যাল অন্নপ্রাশন ০৮', code: 'AP-DG08', price: '₹১৮ / পিস', img1: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=600&auto=format&fit=crop&q=80' },
-        { id: 'AD09', name: 'ডিজিট্যাল অন্নপ্রাশন ০৯', code: 'AP-DG09', price: '₹২০ / পিস', img1: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&auto=format&fit=crop&q=80' },
-        { id: 'AD10', name: 'ডিজিট্যাল অন্নপ্রাশন ১০', code: 'AP-DG10', price: '₹২০ / পিস', img1: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=600&auto=format&fit=crop&q=80' },
-        { id: 'AD11', name: 'ডিজিট্যাল অন্নপ্রাশন ১১', code: 'AP-DG11', price: '₹২০ / পিস', img1: 'https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&auto=format&fit=crop&q=80' },
-        { id: 'AD12', name: 'ডিজিট্যাল অন্নপ্রাশন ১২', code: 'AP-DG12', price: '₹২২ / পিস', img1: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=600&auto=format&fit=crop&q=80' },
-        { id: 'AD13', name: 'ডিজিট্যাল অন্নপ্রাশন ১৩', code: 'AP-DG13', price: '₹২২ / পিস', img1: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&auto=format&fit=crop&q=80' },
-        { id: 'AD14', name: 'ডিজিট্যাল অন্নপ্রাশন ১৪', code: 'AP-DG14', price: '₹২৫ / পিস', img1: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=600&auto=format&fit=crop&q=80' },
-        { id: 'AD15', name: 'ডিজিট্যাল অন্নপ্রাশন ১৫', code: 'AP-DG15', price: '₹২৫ / পিস', img1: 'https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=600&auto=format&fit=crop&q=80', img2: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=600&auto=format&fit=crop&q=80', img3: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&auto=format&fit=crop&q=80' }
+        
     ]
 };
 
@@ -1143,65 +1103,52 @@ const menuCatalogsByOccasion = {
         { id: 'WMN08', name: 'সুমি : স্পেশাল বিয়ের মেনু কার্ড ০৮', code: 'W-MN08', img: 'https://lh3.googleusercontent.com/d/10NHm8HDjs_kYjjLVyZBvu1vFrXgfZFPe' },
         { id: 'WMN09', name: 'সুমি : স্পেশাল বিয়ের মেনু কার্ড ০৯', code: 'W-MN09', img: 'https://lh3.googleusercontent.com/d/17f-VMFOX5UQfE3eq2ti77D5BhjVbLcfj' },
         { id: 'WMN10', name: 'বিয়ের লাক্সারি হ্যাণ্ড মেনু কার্ড ১০', code: 'W-MN10', img: 'https://lh3.googleusercontent.com/d/1ErYXBQPgNRdXqlaSR55b3diMcIlPvTnQ' },
+        { id: 'WMN11', name: 'বিয়ের স্পেশাল হ্যাণ্ড মেনু ১১', code: 'W-MN11', img: 'https://lh3.googleusercontent.com/d/1_odbCvp0Qnr3J8akpchjrfU-Zc7Ad4jn' },
+        { id: 'WMN12', name: 'বিয়ের স্পেশাল হ্যাণ্ড মেনু ১২', code: 'W-MN12', img: 'https://lh3.googleusercontent.com/d/1Fyd7V-n-jL1mYxmOPvUkTNGlKA1GQTH3' },
+        { id: 'WMN13', name: 'বিয়ের স্পেশাল হ্যাণ্ড মেনু ১৩', code: 'W-MN13', img: 'https://lh3.googleusercontent.com/d/11EYhmw_Lr1yzz-dvoLydeP-OT8mTjzWB' },
+        { id: 'WMN14', name: 'বিয়ের স্পেশাল হ্যাণ্ড মেনু ১৪', code: 'W-MN14', img: 'https://lh3.googleusercontent.com/d/1thZm3sbobndWt8aTRTs1s4Jl8fjiOuQr' },
+        { id: 'WMN15', name: 'বিয়ের স্পেশাল হ্যাণ্ড মেনু ১৫', code: 'W-MN15', img: 'https://lh3.googleusercontent.com/d/1_b5AS0rms5jYGTt5qT-S-1Z5VXnRzEc_' },
+        { id: 'WMN16', name: 'বিয়ের স্পেশাল হ্যাণ্ড মেনু ১৬', code: 'W-MN16', img: 'https://lh3.googleusercontent.com/d/1M8D1LMU-x-eSIyKwxJzcXGWa5hbJVE2-' },
+        { id: 'WMN17', name: 'বিয়ের স্পেশাল হ্যাণ্ড মেনু ১৭', code: 'W-MN17', img: 'https://lh3.googleusercontent.com/d/12ccgBnqXfR6FogtnLcmZ5KL5WAQ1G2qf' },
+        { id: 'WMN18', name: 'বিয়ের স্পেশাল হ্যাণ্ড মেনু ১৮', code: 'W-MN18', img: 'https://lh3.googleusercontent.com/d/1Q0KIp8miVF96yFrVHVjAGDk7Q9HQieCH' },
+        { id: 'WMN19', name: 'বিয়ের স্পেশাল মুসলিম হ্যাণ্ড মেনু ১৯', code: 'W-MN19', img: 'https://lh3.googleusercontent.com/d/1dt0mstOJxCbV2XPPX9RdGLrW3_02es3D' },
+        { id: 'WMN20', name: 'বিয়ের স্পেশাল মুসলিম হ্যাণ্ড মেনু ২০', code: 'W-MN20', img: 'https://lh3.googleusercontent.com/d/1V5tU8GYWZ7m5bCCedIkmaqKyc8EuRfQs' },
+        { id: 'WMN21', name: 'বিয়ের স্পেশাল মুসলিম টেবিল মেনু ২১', code: 'W-MN21', img: 'https://lh3.googleusercontent.com/d/1eSYm7mf1ATV3gGWEa8RPvR_3_pYtMuJd' },
+        { id: 'WMN22', name: 'বিয়ের স্পেশাল মুসলিম হ্যাণ্ড মেনু ২২', code: 'W-MN22', img: 'https://lh3.googleusercontent.com/d/1DcB6T7anbGIn49E73ph8Hu3PSu-NGawX' },
+        { id: 'WMN23', name: 'বিয়ের স্পেশাল মুসলিম হ্যাণ্ড মেনু ২৩', code: 'W-MN23', img: 'https://lh3.googleusercontent.com/d/1rbQQSxMAMXiWSXbDzHcHoohkXA69NoXA' },
     ],
     'অন্নপ্রাশন মেনুকার্ড': [
         { id: 'AMN01', name: 'অন্নপ্রাশন ডিজিট্যাল মেনু ডিজাইন ০১', code: 'A-MN01', img: 'https://lh3.googleusercontent.com/d/19WGzQhbp2NxnAfggxv3PvTDV0_NDhoUt' },
         { id: 'AMN02', name: 'অন্নপ্রাশন ডিজিট্যাল মেনু ডিজাইন ০২', code: 'A-MN02', img: 'https://lh3.googleusercontent.com/d/1JFDnhSAoxT040RY1ZcKkrSX-TQLocWWg' },
         { id: 'AMN03', name: 'অন্নপ্রাশন থিম ডেকোরেশন ০৩', code: 'A-MN03', img: 'https://lh3.googleusercontent.com/d/1IeKnC7vUA-JmmQCB7jD9sCaxkhAclryb' },
         { id: 'AMN04', name: 'অন্নপ্রাশন কার্টুন প্রিন্ট ০৪', code: 'A-MN04', img: 'https://lh3.googleusercontent.com/d/1GRfO9CVxlHUIm5Gk3ufIrkdSIW-BQEmM' },
-        { id: 'AMN06', name: 'অন্নপ্রাশন রঙিন ভোজ ০৬', code: 'A-MN06', img: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&auto=format&fit=crop&q=80' },
-        { id: 'AMN07', name: 'অন্নপ্রাশন ফটো ফ্রেম মেনু ০৭', code: 'A-MN07', img: 'https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=600&auto=format&fit=crop&q=80' },
-        { id: 'AMN08', name: 'অন্নপ্রাশন সিঙ্গেল পেজ ০৮', code: 'A-MN08', img: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&auto=format&fit=crop&q=80' },
-        { id: 'AMN09', name: 'অন্নপ্রাশন প্রিমিয়াম ডাইকাট ০৯', code: 'A-MN09', img: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=600&auto=format&fit=crop&q=80' },
-        { id: 'AMN10', name: 'অন্নপ্রাশন উৎসব স্পেশাল ১০', code: 'A-MN10', img: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&auto=format&fit=crop&q=80' }
+        { id: 'AMN05', name: 'অন্নপ্রাশন স্পেশাল হ্যাণ্ড মেনু ০৫', code: 'A-MN05', img: 'https://lh3.googleusercontent.com/d/1NJe7JFPWkQ8ce1P_OTbRyeg4JD-bnrrv' },
+        { id: 'AMN06', name: 'অন্নপ্রাশন স্পেশাল হ্যাণ্ড মেনু ০৬', code: 'A-MN06', img: 'https://lh3.googleusercontent.com/d/1xYDxiUjDAnk4oTtrQAR6M4rF6QWs47Xt' },
+        { id: 'AMN07', name: 'অন্নপ্রাশন স্পেশাল হ্যাণ্ড মেনু ০৭', code: 'A-MN07', img: 'https://lh3.googleusercontent.com/d/1tfngGmhLAZYlt30AV6Z7Ae5t35SyaBag' },
+        { id: 'AMN08', name: 'অন্নপ্রাশন স্পেশাল হ্যাণ্ড মেনু ০৮', code: 'A-MN08', img: 'https://lh3.googleusercontent.com/d/1C2uahBhukrbBEga3O4MjfAI4xWY_NZuz' },
     ],
     'জন্মদিন মেনুকার্ড': [
         { id: 'BMN01', name: 'শুভ জন্মদিন টেবিল মেনুকার্ড ০১', code: 'B-MN01', img: 'https://lh3.googleusercontent.com/d/1gcby_KM48rxC2p6hSQ77Lyxnm40P2hHv' },
         { id: 'BMN02', name: 'জন্মদিনের হ্যাণ্ড মেনুকার্ড ডিজাইন ০২', code: 'B-MN02', img: 'https://lh3.googleusercontent.com/d/1x-sKEo8D6DM0cu95uBYhlpj56dlce-HH' },
         { id: 'BMN03', name: ' সুমি : স্পেশাল জন্মদিন মেনু কার্ড ০৩', code: 'B-MN03', img: 'https://lh3.googleusercontent.com/d/1p2cGPI8qxm_kT09g9uh33Hs1T48ZIoSw' },
-        { id: 'BMN04', name: 'কিডস বার্থডে মেনু ০৪', code: 'B-MN04', img: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&auto=format&fit=crop&q=80' },
-        { id: 'BMN05', name: 'বার্থডে ডিনার কার্ড ০৫', code: 'B-MN05', img: 'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&auto=format&fit=crop&q=80' },
-        { id: 'BMN06', name: 'চকলেট থিম বার্থডে ০৬', code: 'B-MN06', img: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?w=600&auto=format&fit=crop&q=80' },
-        { id: 'BMN07', name: 'ম্যাজিক শো বার্থডে ০৭', code: 'B-MN07', img: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&auto=format&fit=crop&q=80' },
-        { id: 'BMN08', name: 'কালারফুল পার্টি কার্ড ০৮', code: 'B-MN08', img: 'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&auto=format&fit=crop&q=80' },
-        { id: 'BMN09', name: 'মিউজিক্যাল বার্থডে ০৯', code: 'B-MN09', img: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?w=600&auto=format&fit=crop&q=80' },
-        { id: 'BMN10', name: 'গ্র্যান্ড বার্থডে ফিস্ট ১০', code: 'B-MN10', img: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&auto=format&fit=crop&q=80' }
     ],
     'উপনয়ন মেনুকার্ড': [
-        { id: 'UMN01', name: 'উপনয়ন পবিত্র শান্ত ০১', code: 'U-MN01', img: 'https://images.unsplash.com/photo-1545232979-fbf6c63b787d?w=600&auto=format&fit=crop&q=80' },
-        { id: 'UMN02', name: 'পৈতে স্পেশাল মেনু ০২', code: 'U-MN02', img: 'https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?w=600&auto=format&fit=crop&q=80' },
-        { id: 'UMN03', name: 'বৈদিক উপনয়ন ভোজ ০৩', code: 'U-MN03', img: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&auto=format&fit=crop&q=80' },
-        { id: 'UMN04', name: 'উপনয়ন হলুদ-গেরুয়া ০৪', code: 'U-MN04', img: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&auto=format&fit=crop&q=80' },
-        { id: 'UMN05', name: 'উপনয়ন প্রথাগত ০৫', code: 'U-MN05', img: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&auto=format&fit=crop&q=80' },
-        { id: 'UMN06', name: 'উপনয়ন ক্লাসিক কার্ড ০৬', code: 'U-MN06', img: 'https://images.unsplash.com/photo-1545232979-fbf6c63b787d?w=600&auto=format&fit=crop&q=80' },
-        { id: 'UMN07', name: 'উপনয়ন স্মরণিকা ০৭', code: 'U-MN07', img: 'https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?w=600&auto=format&fit=crop&q=80' },
-        { id: 'UMN08', name: 'উপনয়ন প্রিমিয়াম ফোল্ড ০৮', code: 'U-MN08', img: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&auto=format&fit=crop&q=80' },
-        { id: 'UMN09', name: 'উপনয়ন ভোজ কার্ড ০৯', code: 'U-MN09', img: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&auto=format&fit=crop&q=80' },
-        { id: 'UMN10', name: 'উপনয়ন শুভ দিন ১০', code: 'U-MN10', img: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&auto=format&fit=crop&q=80' }
+        { id: 'UMN01', name: 'উপনয়ন হ্যাণ্ড মেনু কার্ড ০১', code: 'U-MN01', img: 'https://lh3.googleusercontent.com/d/1X7QMNBpG4WmyIhg62Wgv71bDM2TVxBWz' },
+        { id: 'UMN02', name: 'পৈতে স্পেশাল হ্যাণ্ড মেনু ০২', code: 'U-MN02', img: 'https://lh3.googleusercontent.com/d/18tT17V_CrS6tygtNXBfflFJ5ot6R0xCc' },
+        { id: 'UMN03', name: 'বৈদিক উপনয়ন ভোজ ০৩', code: 'U-MN03', img: 'https://lh3.googleusercontent.com/d/1urHKpDKn1Zd8Xfj0q2J5M9FsQtZlZEax' },
+        { id: 'UMN04', name: 'উপনয়ন রেল স্টেশন ডিজাইন মেনু ০৪', code: 'U-MN04', img: 'https://lh3.googleusercontent.com/d/1Zaps199oV09ammQD_J03qlne-y2ajeN_' },
     ],
     'শ্রাদ্ধের মেনুকার্ড': [
-        { id: 'SMN01', name: 'শ্রাদ্ধ ও স্মরণানুষ্ঠান ০১', code: 'S-MN01', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&auto=format&fit=crop&q=80' },
-        { id: 'SMN02', name: 'শান্তিপূর্ণ স্মৃতি ভোজ ০২', code: 'S-MN02', img: 'https://images.unsplash.com/photo-1506784365847-bbad939e9335?w=600&auto=format&fit=crop&q=80' },
-        { id: 'SMN03', name: 'শ্রদ্ধাঞ্জলি মেনু কার্ড ০৩', code: 'S-MN03', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&auto=format&fit=crop&q=80' },
-        { id: 'SMN04', name: 'স্মৃতিচারণ ভোজ কার্ড ০৪', code: 'S-MN04', img: 'https://images.unsplash.com/photo-1506784365847-bbad939e9335?w=600&auto=format&fit=crop&q=80' },
-        { id: 'SMN05', name: 'শান্তিশোভন শ্রাদ্ধ মেনু ০৫', code: 'S-MN05', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&auto=format&fit=crop&q=80' },
-        { id: 'SMN06', name: 'শ্রাদ্ধ বাৎসরিক ভোজ ০৬', code: 'S-MN06', img: 'https://images.unsplash.com/photo-1506784365847-bbad939e9335?w=600&auto=format&fit=crop&q=80' },
-        { id: 'SMN07', name: 'স্মারক ভোজ মেনু ০৭', code: 'S-MN07', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&auto=format&fit=crop&q=80' },
-        { id: 'SMN08', name: 'নির্মল শান্তি মেনু ০৮', code: 'S-MN08', img: 'https://images.unsplash.com/photo-1506784365847-bbad939e9335?w=600&auto=format&fit=crop&q=80' },
-        { id: 'SMN09', name: 'পুণ্য স্মরণ মেনু ০৯', code: 'S-MN09', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&auto=format&fit=crop&q=80' },
-        { id: 'SMN10', name: 'শ্রদ্ধাবাসর ভোজ ১০', code: 'S-MN10', img: 'https://images.unsplash.com/photo-1506784365847-bbad939e9335?w=600&auto=format&fit=crop&q=80' }
+        { id: 'SMN01', name: 'শ্রাদ্ধ ও স্মরণানুষ্ঠান মেনু কার্ড ০১', code: 'S-MN01', img: 'https://lh3.googleusercontent.com/d/1UBwWkWZ9AMuOaQYKmvWMr2cz4lVcftV2' },
+        { id: 'SMN02', name: 'শান্তিপূর্ণ স্মৃতি ভোজ ০২', code: 'S-MN02', img: 'https://lh3.googleusercontent.com/d/17C6THklOh_YzQTuO-NSTRXzN6H8VPj5J' },
+        { id: 'SMN03', name: 'শ্রাদ্ধ ও শান্তি ভোজ ০৩', code: 'S-MN03', img: 'https://lh3.googleusercontent.com/d/1AHuX9p9GqA8CizN2IPCMye2sgqs0SW9f' },
+        { id: 'SMN04', name: 'শ্রাদ্ধ ও স্মরণ ভোজ মেনু কার্ড ০৪', code: 'S-MN04', img: 'https://lh3.googleusercontent.com/d/1m53bGOabuQV6WOtoDonoiXSWAnbBTujw' },
     ],
     'রেস্টুরেণ্ট মেনুকার্ড': [
-        { id: 'RMN01', name: 'রেস্টুরেন্ট ডাইনিং বুকলেট ০১', code: 'R-MN01', img: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&auto=format&fit=crop&q=80' },
-        { id: 'RMN02', name: 'ক্যাফে ও ফাস্টফুড সিঙ্গেল ০২', code: 'R-MN02', img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&auto=format&fit=crop&q=80' },
-        { id: 'RMN03', name: 'প্রিমিয়াম বার ও লাউঞ্জ ০৩', code: 'R-MN03', img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&auto=format&fit=crop&q=80' },
-        { id: 'RMN04', name: 'ফোল্ডিং ফুড মেনু ০৪', code: 'R-MN04', img: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&auto=format&fit=crop&q=80' },
-        { id: 'RMN05', name: 'টেবিল টপ কিউআর মেনু ০৫', code: 'R-MN05', img: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&auto=format&fit=crop&q=80' },
-        { id: 'RMN06', name: 'লেদার কভার রেস্টুরেন্ট ০৬', code: 'R-MN06', img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&auto=format&fit=crop&q=80' },
-        { id: 'RMN07', name: 'স্পেশাল বুফে মেনু ০৭', code: 'R-MN07', img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&auto=format&fit=crop&q=80' },
-        { id: 'RMN08', name: 'স্ট্রিট ফুড ও স্ন্যাক্স ০৮', code: 'R-MN08', img: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&auto=format&fit=crop&q=80' },
-        { id: 'RMN09', name: 'ফ্যামিলি রেস্তোরাঁ মেনু ০৯', code: 'R-MN09', img: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&auto=format&fit=crop&q=80' },
-        { id: 'RMN10', name: 'বেকারি ও ডেজার্ট কার্ড ১০', code: 'R-MN10', img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&auto=format&fit=crop&q=80' }
+        { id: 'RMN01', name: 'রেস্টুরেন্ট প্রিমিয়াম A4 সাইজ মেনু ০১', code: 'R-MN01', img: 'https://lh3.googleusercontent.com/d/1270R426oKrks4GSgDGpB8ZVIv5HPhRhH' },
+        { id: 'RMN02', name: 'রেস্টুরেন্ট প্রিমিয়াম A4 সাইজ মেনু ০২', code: 'R-MN02', img: 'https://lh3.googleusercontent.com/d/1k55LLQrESqL6j3m_4F_Hrlo5x4zJXeH6' },
+        { id: 'RMN03', name: 'রেস্টুরেন্ট প্রিমিয়াম A4 সাইজ মেনু ০৩', code: 'R-MN03', img: 'https://lh3.googleusercontent.com/d/1cjtVyNDibEpSdfdFmv9LN8y4cJN7JI_C' },
+        { id: 'RMN04', name: 'রেস্টুরেন্ট প্রিমিয়াম মেনু ০৪', code: 'R-MN04', img: 'https://lh3.googleusercontent.com/d/1omt_fsqSKhVG7pRmjjKj2xuDmBqE-W6z' },
     ]
 };
 
@@ -1512,21 +1459,17 @@ function submitStampToWhatsApp() {
 
 /* ---------------- ৮. বিল বুক প্রিন্ট (১৫টি স্যাম্পল স্লট + ছবির লিঙ্ক সহ) ---------------- */
 const billBookProducts = [
-    { id: 'bb1', name: 'ক্যাশমেমো প্রিণ্ট ০১', code: 'CM-01', img: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=600&auto=format&fit=crop&q=80' },
-    { id: 'bb2', name: 'প্যাড প্রিণ্ট ০২', code: 'PD-02', img: 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=600&auto=format&fit=crop&q=80' },
-    { id: 'bb3', name: 'জি.এস.টি বিল প্রিণ্ট ০৩', code: 'GST-03', img: 'https://images.unsplash.com/photo-1450133064473-71024230f91b?w=600&auto=format&fit=crop&q=80' },
-    { id: 'bb4', name: 'পুজোর রসিদ প্রিণ্ট ০৪', code: 'PR-04', img: 'https://images.unsplash.com/photo-1517842645767-c639042777db?w=600&auto=format&fit=crop&q=80' },
-    { id: 'bb5', name: 'চালান বই ০৫', code: 'CH-05', img: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=600&auto=format&fit=crop&q=80' },
-    { id: 'bb6', name: 'মানি রিসিট ০৬', code: 'MR-06', img: 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=600&auto=format&fit=crop&q=80' },
-    { id: 'bb7', name: 'অর্ডার স্লিপ বই ০৭', code: 'OS-07', img: 'https://images.unsplash.com/photo-1450133064473-71024230f91b?w=600&auto=format&fit=crop&q=80' },
-    { id: 'bb8', name: 'এস্টিমেট বই ০৮', code: 'ES-08', img: 'https://images.unsplash.com/photo-1517842645767-c639042777db?w=600&auto=format&fit=crop&q=80' },
-    { id: 'bb9', name: 'কোটেশন প্যাড ০৯', code: 'QP-09', img: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=600&auto=format&fit=crop&q=80' },
-    { id: 'bb10', name: 'ডেলিভারি চালান ১০', code: 'DC-10', img: 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=600&auto=format&fit=crop&q=80' },
-    { id: 'bb11', name: 'হোটেল বিল বুক ১১', code: 'HB-11', img: 'https://images.unsplash.com/photo-1450133064473-71024230f91b?w=600&auto=format&fit=crop&q=80' },
-    { id: 'bb12', name: 'ল্যাব রসিদ বই ১২', code: 'LR-12', img: 'https://images.unsplash.com/photo-1517842645767-c639042777db?w=600&auto=format&fit=crop&q=80' },
-    { id: 'bb13', name: 'প্রেসক্রিপশন প্যাড ১৩', code: 'PP-13', img: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=600&auto=format&fit=crop&q=80' },
-    { id: 'bb14', name: 'ক্লাব চাঁদার রসিদ ১৪', code: 'CR-14', img: 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=600&auto=format&fit=crop&q=80' },
-    { id: 'bb15', name: 'কাস্টম বিল বুক ১৫', code: 'CB-15', img: 'https://images.unsplash.com/photo-1450133064473-71024230f91b?w=600&auto=format&fit=crop&q=80' }
+    { id: 'CM01', name: 'ক্যাশমেমো ডিজাইন ০১', code: 'CM-01', size: '১/১০', img: 'https://lh3.googleusercontent.com/d/1ushSVVubh989roTc88cKSQwCVd-eue3y' },
+    { id: 'CM02', name: 'ক্যাশমেমো ডিজাইন ০২', code: 'CM-02', size: '১/৮ ', img: 'https://lh3.googleusercontent.com/d/1X_Qr8NqouYaVtyK7889-Tvyqelmh_Z8v' },
+    { id: 'CM03', name: 'ডিজিট্যাল প্যাড ০৩', code: 'CM-03', size: 'A4 সাইজ', img: 'https://lh3.googleusercontent.com/d/1fbiGAVBJqZCZ0rOqZIA5wfJNd9MIeBVw' },
+    { id: 'CM04', name: 'ডিজিট্যাল প্যাড  ০৪', code: 'CM-04', size: 'A4 সাইজ', img: 'https://lh3.googleusercontent.com/d/1fHM9Hl6lZS3hTXgzyUgH1WjE9c5Wh8Eu' },
+    { id: 'CM05', name: 'ডিজিট্যাল প্যাড  ০৫', code: 'CM-05', size: 'A4 সাইজ', img: 'https://lh3.googleusercontent.com/d/1jqx_G7_iWD7dFZfHibuU3u5c5_r94hc-' },
+    { id: 'CM06', name: 'জি.এস.টি. বিল ০৬', code: 'CM-06', size: '১/৪ ', img: 'https://lh3.googleusercontent.com/d/1am9BRhHTeKPPQdhxDqn4850_Zeth9zNr' },
+    { id: 'CM07', name: 'মাল্টিকালার প্যাড ০৭', code: 'CM-07', size: 'A4 সাইজ', img: 'https://lh3.googleusercontent.com/d/1AYp54nx9zKhOkUHTpSwAsWPMQAEJ-BHd' },
+    { id: 'CM08', name: 'অফসেট ১ কালার প্যাড ০৮', code: 'CM-08', size: 'A4 সাইজ', img: 'https://lh3.googleusercontent.com/d/1NNk3rXZrVkdLHD4FaFJctlvaSEWt6SVr' },
+    { id: 'CM09', name: 'ডাক্তার বাবুর প্যাড ০৯', code: 'CM-09', size: 'A4 সাইজ', img: 'https://lh3.googleusercontent.com/d/1khBacsIS84fytiR4gHn85VodF9Xof63X' },
+    { id: 'CM10', name: 'ট্যাক্স ইনভয়েস  ১০', code: 'CM-10', size: '১/৪ সাইজ', img: 'https://lh3.googleusercontent.com/d/1pLsZFLoRM_4hmHnIhR46OrDl0FbVyNtZ' },
+    { id: 'CM11', name: 'ক্যাশমেমো ডিজাইন ১১', code: 'CM-11', size: '১/৪', img: 'https://lh3.googleusercontent.com/d/1WajGM4bCVhUUDbnYRv-hfmRgUFIAVi8x' }
 ];
 let selectedBillBookDesign = '';
 let selectedBillBookSize = '';
@@ -1832,16 +1775,8 @@ function shareSpecificProduct(e, name, detail) {
         });
     }
 }
-/* ---------------- সব ক্যাটালগে আলাদা অর্ডার পপ-আপ (স্কেলিটন লোডার সহ) ও সঠিক ব্যাক বাটন কন্ট্রোল ---------------- */
+/* ---------------- সব ক্যাটাগরির জন্য অর্ডার পপ-আপ ও ধাপে ধাপে Back বাটন নেভিগেশন ---------------- */
 (function () {
-    const allModals = [
-        'quickDirectOrderModal',
-        'studentOrderModal', 'imageLightboxModal', 'adModal', 'weddingModalStep1',
-        'catalogModal', 'annaprashanStep1', 'annaCatalogModal', 'menuModalStep1',
-        'menuCatalogModal', 'visitingModal', 'flexModal', 'stampModal',
-        'billBookModal', 'handbillModal'
-    ];
-
     const catalogConfigs = [
         { modalId: 'catalogModal', gridId: 'catalogContainer', title: 'বিয়ের কার্ড অর্ডার কনফার্মেশন' },
         { modalId: 'annaCatalogModal', gridId: 'annaCatalogContainer', title: 'অন্নপ্রাশন কার্ড অর্ডার কনফার্মেশন' },
@@ -1849,33 +1784,49 @@ function shareSpecificProduct(e, name, detail) {
         { modalId: 'billBookModal', gridId: 'billBookProductGrid', title: 'বিল বুক অর্ডার কনফার্মেশন' }
     ];
 
-    let modalStack = [];
-    let ignorePopState = false;
+    // কোন ক্যাটালগ থেকে ব্যাক করলে কোন "কত পিস নেবেন" (Step 1) পেজে ফিরবে তার ম্যাপ
+    const parentStepMap = {
+        'catalogModal': 'weddingModalStep1',
+        'annaCatalogModal': 'annaprashanStep1',
+        'menuCatalogModal': 'menuModalStep1'
+    };
 
-    function pushModalHistory(id) {
-        if (!modalStack.includes(id)) {
-            modalStack.push(id);
+    const singleModals = [
+        'weddingModalStep1',
+        'annaprashanStep1',
+        'menuModalStep1',
+        'billBookModal',
+        'studentOrderModal',
+        'visitingModal',
+        'flexModal',
+        'stampModal',
+        'handbillModal'
+    ];
+
+    let navStack = [];
+    let isPopping = false;
+
+    function pushNavStep(stepId) {
+        if (isPopping) return;
+        if (navStack[navStack.length - 1] !== stepId) {
+            navStack.push(stepId);
             try {
-                history.pushState({ subPrintsModal: id }, '', window.location.href);
+                history.pushState({ subPrintsStep: stepId, depth: navStack.length }, '');
             } catch (e) {}
         }
     }
 
-    function removeModalFromStack(id, triggerHistoryBack) {
-        const idx = modalStack.indexOf(id);
-        if (idx !== -1) {
-            modalStack.splice(idx, 1);
-        }
-        if (triggerHistoryBack && !skipAdHistoryBypass && window.history.state && window.history.state.subPrintsModal) {
-            ignorePopState = true;
-            try {
-                history.back();
-            } catch (e) {}
-            setTimeout(() => { ignorePopState = false; }, 250);
-        }
+    function showEl(id) {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'flex';
     }
 
-    function setupUnifiedSystem() {
+    function hideEl(id) {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+    }
+
+    function setupUnifiedNavigation() {
         let popupOverlay = document.getElementById('quickDirectOrderModal');
         if (!popupOverlay) {
             popupOverlay = document.createElement('div');
@@ -1903,7 +1854,7 @@ function shareSpecificProduct(e, name, detail) {
         let activeFormBlock = null;
         let popupLoadTimer = null;
 
-        function closeQuickOrderPopup(fromBackButton) {
+        function closeQuickOrderUI() {
             if (popupLoadTimer) clearTimeout(popupLoadTimer);
             if (activeFormBlock) {
                 hiddenStorage.appendChild(activeFormBlock);
@@ -1911,12 +1862,25 @@ function shareSpecificProduct(e, name, detail) {
             }
             popupBody.innerHTML = '';
             popupOverlay.style.display = 'none';
-            removeModalFromStack('quickDirectOrderModal', !fromBackButton);
         }
 
-        document.getElementById('closeQuickOrderBtn').onclick = () => closeQuickOrderPopup(false);
+        // ক্রস (X) বাটনে বা বাইরে ক্লিক করলে ব্যাক হিস্ট্রি ট্রিগার করা যাতে স্ট্যাক ঠিক থাকে
+        document.getElementById('closeQuickOrderBtn').onclick = () => {
+            if (navStack[navStack.length - 1] === 'quickDirectOrderModal') {
+                history.back();
+            } else {
+                closeQuickOrderUI();
+            }
+        };
+
         popupOverlay.addEventListener('click', (e) => {
-            if (e.target === popupOverlay) closeQuickOrderPopup(false);
+            if (e.target === popupOverlay) {
+                if (navStack[navStack.length - 1] === 'quickDirectOrderModal') {
+                    history.back();
+                } else {
+                    closeQuickOrderUI();
+                }
+            }
         });
 
         catalogConfigs.forEach(({ modalId, gridId, title }) => {
@@ -1940,7 +1904,13 @@ function shareSpecificProduct(e, name, detail) {
             const waBtn = formBlock.querySelector('.btn-primary');
             if (waBtn) {
                 waBtn.addEventListener('click', () => {
-                    setTimeout(() => closeQuickOrderPopup(false), 300);
+                    setTimeout(() => {
+                        if (navStack[navStack.length - 1] === 'quickDirectOrderModal') {
+                            history.back();
+                        } else {
+                            closeQuickOrderUI();
+                        }
+                    }, 300);
                 });
             }
 
@@ -1972,70 +1942,117 @@ function shareSpecificProduct(e, name, detail) {
                         </div>
                     `;
                     popupOverlay.style.display = 'flex';
-                    pushModalHistory('quickDirectOrderModal');
+                    pushNavStep('quickDirectOrderModal');
 
                     popupLoadTimer = setTimeout(() => {
                         popupBody.innerHTML = '';
                         activeFormBlock = formBlock;
                         popupBody.appendChild(formBlock);
                         const pinInput = formBlock.querySelector('#wedBlankPincode');
-if (pinInput) {
-    pinInput.disabled = false;
-    pinInput.readOnly = false;
-    pinInput.style.pointerEvents = 'auto';
-    pinInput.setAttribute('inputmode', 'numeric');
-}
+                        if (pinInput) {
+                            pinInput.disabled = false;
+                            pinInput.readOnly = false;
+                            pinInput.style.pointerEvents = 'auto';
+                            pinInput.setAttribute('inputmode', 'numeric');
+                        }
                     }, 300);
                 }, 30);
             }, true);
         });
 
+        // সব মোডাল ওপেন হওয়া পর্যবেক্ষণ করা
+        const allObservedIds = [
+            ...singleModals,
+            'catalogModal',
+            'annaCatalogModal',
+            'menuCatalogModal',
+            'imageLightboxModal'
+        ];
+
         const observer = new MutationObserver((mutations) => {
+            if (isPopping) return;
             mutations.forEach((mutation) => {
-                if (mutation.attributeName === 'style') {
-                    const el = mutation.target;
-                    if (el.id === 'quickDirectOrderModal') return;
-                    if (el.style.display === 'flex') {
-                        pushModalHistory(el.id);
-                    } else if (el.style.display === 'none') {
-                        removeModalFromStack(el.id, !ignorePopState);
+                if (mutation.attributeName !== 'style') return;
+                const el = mutation.target;
+                const id = el.id;
+
+                if (el.style.display === 'flex') {
+                    // যদি ক্যাটালগ খোলে এবং তার আগের Step 1 হিস্ট্রিতে না থাকে, তবে সেটি আগে যুক্ত করা
+                    const parentStep = parentStepMap[id];
+                    if (parentStep && !navStack.includes(parentStep)) {
+                        pushNavStep(parentStep);
+                    }
+                    pushNavStep(id);
+                } else if (el.style.display === 'none') {
+                    // ইউজার যদি উপরে ডানদিকের X (ক্রস) বাটন চেপে নিজে বন্ধ করে
+                    if (id === 'imageLightboxModal' && navStack[navStack.length - 1] === 'imageLightboxModal') {
+                        history.back();
+                    } else if (singleModals.includes(id) && navStack[navStack.length - 1] === id) {
+                        history.back();
+                    } else if (parentStepMap[id] && navStack[navStack.length - 1] === id) {
+                        // ক্যাটালগের X বাটন চাপলে একদম হোমপেজে ফিরে যাওয়ার জন্য স্ট্যাক ক্লিয়ার করা
+                        const stepsToPop = navStack.length;
+                        navStack = [];
+                        isPopping = true;
+                        history.go(-stepsToPop);
+                        setTimeout(() => { isPopping = false; }, 250);
                     }
                 }
             });
         });
 
-        allModals.forEach(id => {
+        allObservedIds.forEach(id => {
             const el = document.getElementById(id);
-            if (el && id !== 'quickDirectOrderModal') {
-                observer.observe(el, { attributes: true });
+            if (el) {
+                observer.observe(el, { attributes: true, attributeFilter: ['style'] });
             }
         });
 
+        // মোবাইলের বা ব্রাউজারের Back বাটনে চাপ দিলে ধাপে ধাপে পেছনে ফেরত আসা
         window.addEventListener('popstate', () => {
-            if (ignorePopState) {
-                ignorePopState = false;
+            if (isPopping) {
+                isPopping = false;
                 return;
             }
-            if (modalStack.length > 0) {
-                const topModalId = modalStack.pop();
-                if (topModalId === 'quickDirectOrderModal') {
-                    closeQuickOrderPopup(true);
-                } else {
-                    const topEl = document.getElementById(topModalId);
-                    if (topEl) {
-                        ignorePopState = true;
-                        topEl.style.display = 'none';
-                        setTimeout(() => { ignorePopState = false; }, 250);
-                    }
-                }
+
+            if (navStack.length === 0) return;
+
+            isPopping = true;
+            const closedStep = navStack.pop();
+            const prevStep = navStack[navStack.length - 1] || null;
+
+            // ১. অর্ডার পপ-আপ বন্ধ হয়ে ক্যাটালগে ফিরবে
+            if (closedStep === 'quickDirectOrderModal') {
+                closeQuickOrderUI();
+                if (prevStep) showEl(prevStep);
             }
+            // ২. বড় ছবি (Lightbox) বন্ধ হয়ে ক্যাটালগে ফিরবে
+            else if (closedStep === 'imageLightboxModal') {
+                hideEl('imageLightboxModal');
+                if (prevStep) showEl(prevStep);
+            }
+            // ৩. ক্যাটালগ বন্ধ হয়ে "কত পিস নেবেন" (Step 1) পেজে ফিরবে
+            else if (parentStepMap[closedStep]) {
+                hideEl(closedStep);
+                const step1Id = prevStep || parentStepMap[closedStep];
+                showEl(step1Id);
+            }
+            // ৪. Step 1 বা সিঙ্গেল মোডাল বন্ধ হয়ে হোম পেজে ফিরবে
+            else {
+                hideEl(closedStep);
+                if (prevStep) showEl(prevStep);
+            }
+
+            setTimeout(() => {
+                isPopping = false;
+            }, 150);
         });
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', setupUnifiedSystem);
+        document.addEventListener('DOMContentLoaded', setupUnifiedNavigation);
     } else {
-        setupUnifiedSystem();
+        setupUnifiedNavigation();
     }
 })();
 
@@ -2117,3 +2134,146 @@ if (pinInput) {
     const selectedQuote = dailyQuotes[dayOfYear % dailyQuotes.length];
     quoteDisplay.innerText = `“${selectedQuote}”`;
 })();
+/* ---------------- শ্রীগনেশ দিস্তা খাতা (অর্ডার বাটন + আলাদা অর্ডার ও অগ্রিম পেমেন্ট বক্স) ---------------- */
+const distKhataList = [
+    {
+        id: 'DK01',
+        name: 'শ্রীগনেশ দিস্তা খাতা (প্যাকেট ১)',
+        desc: '২০ পিস খাতা / ১ প্যাকেট',
+        price: 250,
+        priceText: '₹২৫০ / প্যাকেট',
+        img: 'https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=600&auto=format&fit=crop&q=80'
+    },
+    {
+        id: 'DK02',
+        name: 'শ্রীগনেশ দিস্তা খাতা (প্যাকেট ২)',
+        desc: '২০ পিস খাতা / ১ প্যাকেট',
+        price: 350,
+        priceText: '₹৩৫০ / প্যাকেট',
+        img: 'https://images.unsplash.com/photo-1517842645767-c639042777db?w=600&auto=format&fit=crop&q=80'
+    },
+    {
+        id: 'DK03',
+        name: 'শ্রীগনেশ দিস্তা খাতা (প্যাকেট ৩)',
+        desc: '২০ পিস খাতা / ১ প্যাকেট',
+        price: 450,
+        priceText: '₹৪৫০ / প্যাকেট',
+        img: 'https://images.unsplash.com/photo-1544816155-12df9643f363?w=600&auto=format&fit=crop&q=80'
+    },
+    {
+        id: 'DK04',
+        name: 'শ্রীগনেশ দিস্তা খাতা (প্যাকেট ৪)',
+        desc: '২০ পিস খাতা / ১ প্যাকেট',
+        price: 550,
+        priceText: '₹৫৫০ / প্যাকেট',
+        img: 'https://images.unsplash.com/photo-1589998059171-988d887df646?w=600&auto=format&fit=crop&q=80'
+    }
+];
+
+let selectedDistKhataIdx = 0;
+
+function openDistKhataModal() {
+    renderDistKhataGrid();
+    document.getElementById('distKhataModal').style.display = 'flex';
+}
+
+function renderDistKhataGrid() {
+    const grid = document.getElementById('distKhataGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    distKhataList.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'ecom-card';
+        card.onclick = () => openDistKhataOrderBox(index);
+
+        card.innerHTML = `
+            <div class="ecom-img-box">
+                <span class="ecom-badge badge-bestseller">২০ পিস প্যাক</span>
+                <img src="${item.img}" alt="${item.name}" title="বড় করে দেখতে ছবির ওপর ক্লিক করুন"
+                     onload="this.classList.add('img-loaded')"
+                     onclick="openImageLightbox(event, '${item.img}', '${item.name} - ${item.priceText} (${item.desc})')">
+            </div>
+            <div class="ecom-body">
+                <div>
+                    <div class="ecom-title">${item.name}</div>
+                    <div class="ecom-meta">${item.desc}</div>
+                    <span class="ecom-price-main">${item.priceText}</span>
+                </div>
+                <button type="button" class="ecom-green-btn" style="margin-top: 6px;">
+                    <i class="fa-brands fa-whatsapp"></i> অর্ডার করুন
+                </button>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+function openDistKhataOrderBox(index) {
+    selectedDistKhataIdx = index;
+    const chosen = distKhataList[index];
+    document.getElementById('selectedDistKhataDisplay').value = `${chosen.name} — ${chosen.priceText}`;
+    document.getElementById('distKhataQty').value = 1;
+    document.getElementById('distKhataArea').value = 'rampurhat';
+    updateDistKhataBill();
+    document.getElementById('distKhataOrderBoxModal').style.display = 'flex';
+}
+
+function updateDistKhataBill() {
+    const chosen = distKhataList[selectedDistKhataIdx];
+    const pkgQty = Math.max(1, parseInt(document.getElementById('distKhataQty').value, 10) || 1);
+    const totalCopies = pkgQty * 20;
+    const subTotal = pkgQty * chosen.price;
+    const area = document.getElementById('distKhataArea').value;
+
+    const delCharge = (area === 'rampurhat') ? 0 : 60;
+    const delText = (area === 'rampurhat') ? 'ফ্রি (₹০ — রামপুরহাট টাউন)' : '₹৬০ (DTDC কুরিয়ার চার্জ)';
+    const grandTotal = subTotal + delCharge;
+
+    document.getElementById('dkTotalCopiesLabel').innerText = totalCopies;
+    document.getElementById('dkSubTotal').innerText = `₹${subTotal}`;
+    document.getElementById('dkDelCharge').innerText = delText;
+    document.getElementById('dkGrandTotal').innerText = `₹${grandTotal}`;
+    document.getElementById('dkUpiBtnText').innerText = `Pay ₹${grandTotal} Now (GPay / PhonePe / Paytm)`;
+
+    const upiNote = encodeURIComponent(`Dista Khata: ${chosen.name} (${pkgQty} Pack)`);
+    document.getElementById('dkUpiPayLink').href = `upi://pay?pa=tech.digitalhouse@ybl&pn=${encodeURIComponent('Sub Prints Deb Digital Shop')}&am=${grandTotal.toFixed(2)}&cu=INR&tn=${upiNote}`;
+}
+
+function submitDistKhataToWA() {
+    const chosen = distKhataList[selectedDistKhataIdx];
+    const pkgQty = Math.max(1, parseInt(document.getElementById('distKhataQty').value, 10) || 1);
+    const totalCopies = pkgQty * 20;
+    const buyerName = document.getElementById('distKhataBuyerName').value.trim();
+    const address = document.getElementById('distKhataAddress').value.trim();
+    const area = document.getElementById('distKhataArea').value;
+    const grandTotalText = document.getElementById('dkGrandTotal').innerText;
+
+    if (!buyerName || !address) {
+        alert('অনুগ্রহ করে আপনার নাম এবং সম্পূর্ণ হোম ডেলিভারি ঠিকানা লিখুন।');
+        return;
+    }
+
+    const areaLabel = (area === 'rampurhat')
+        ? 'রামপুরহাট টাউনের মধ্যে (ফ্রি হোম ডেলিভারি)'
+        : 'রামপুরহাট টাউনের বাইরে (DTDC কুরিয়ার)';
+
+    const message = `*নতুন শ্রীগনেশ দিস্তা খাতা অর্ডার (Sub Prints)*\n` +
+                    `--------------------------------\n` +
+                    `• প্রোডাক্ট: ${chosen.name}\n` +
+                    `• প্যাকেট রেট: ${chosen.priceText} (২০ পিস খাতা)\n` +
+                    `• অর্ডার পরিমাণ: ${pkgQty} প্যাকেট (মোট ${totalCopies} পিস খাতা)\n` +
+                    `• সর্বমোট প্রদেয় বিল: ${grandTotalText}\n` +
+                    `• পেমেন্ট পদ্ধতি: অগ্রিম ১০০% UPI পেমেন্ট (tech.digitalhouse@ybl)\n` +
+                    `• ছবির লিঙ্ক: ${chosen.img}\n` +
+                    `--------------------------------\n` +
+                    `• ডেলিভারি এলাকা: ${areaLabel}\n` +
+                    `• গ্রাহকের নাম: ${buyerName}\n` +
+                    `• ডেলিভারি ঠিকানা ও ফোন: ${address}\n` +
+                    `--------------------------------\n` +
+                    `আমি অগ্রিম পেমেন্ট করে দিস্তা খাতার অর্ডার কনফার্ম করছি (স্ক্রিনশট সাথে দিলাম)।`;
+
+    window.open(`https://wa.me/919732322525?text=${encodeURIComponent(message)}`, '_blank');
+    closeModal('distKhataOrderBoxModal');
+    closeModal('distKhataModal');
+}
