@@ -1,4 +1,3 @@
-/* FL Ashar Alu Unicode কাস্টম ফন্ট (.ttf) */
 @font-face {
     font-family: 'FL Hazrat Khalid Bin Owalid R.';
     src: url('FL Hazrat Khalid Bin Owalid R..ttf') format('truetype');
@@ -97,7 +96,6 @@ body {
     padding: 20px;
 }
 
-/* --- ইউনিভার্সাল স্কেলিটন লোডার ডিজাইন (Skeleton Shimmer Style) --- */
 @keyframes skeletonShimmer {
     0% { background-position: -200% 0; }
     100% { background-position: 200% 0; }
@@ -204,7 +202,6 @@ header {
     gap: 8px;
 }
 
-/* --- প্রফেশনাল পার্মানেন্ট ভিজিটর কাউন্টার স্টাইল --- */
 .visitor-counter-pill {
     background: #0F172A;
     color: #F8FAFC;
@@ -303,7 +300,6 @@ header {
     100% { height: 2px; opacity: 0; }
 }
 
-/* --- Hero Section --- */
 .hero {
     background: linear-gradient(135deg, #FF6A00 0%, #FF8008 100%);
     color: #FFF;
@@ -326,7 +322,6 @@ header {
     opacity: 0.95;
 }
 
-/* --- ক্লিন ই-কমার্স কার্ড ডিজাইন (স্লাইডার ও ক্যাটালগের জন্য) --- */
 .student-slider-container {
     max-width: 1200px;
     margin: 1.5rem auto 0;
@@ -386,7 +381,6 @@ header {
     transform: scale(1.04);
 }
 
-/* উপরের কোণার ব্যাজ (জনপ্রিয় / নতুন কালেকশন) */
 .ecom-badge {
     position: absolute;
     top: 8px;
@@ -405,7 +399,6 @@ header {
 .badge-bestseller { background: #D9381E; }
 .badge-trending { background: #F57C00; }
 
-/* কার্ডের ভেতরের টেক্সট ও দাম */
 .ecom-body {
     padding: 12px;
     display: flex;
@@ -438,7 +431,6 @@ header {
     display: block;
 }
 
-/* সবুজ রঙের অর্ডার করুন বাটন */
 .ecom-green-btn {
     width: 100%;
     background: #25D366;
@@ -466,7 +458,6 @@ header {
     gap: 10px;
 }
 
-/* --- Main Content --- */
 .container {
     max-width: 1200px;
     margin: 2.5rem auto;
@@ -497,7 +488,6 @@ header {
     border-radius: 2px;
 }
 
-/* --- Category Grid --- */
 .category-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -540,7 +530,6 @@ header {
     font-size: 0.9rem;
 }
 
-/* --- Modal Dialogs --- */
 .modal-overlay {
     display: none;
     position: fixed;
@@ -585,7 +574,6 @@ header {
     cursor: pointer;
 }
 
-/* --- Forms & Buttons --- */
 .form-group {
     margin-bottom: 1.5rem;
 }
@@ -681,7 +669,6 @@ header {
     background: #e65c00;
 }
 
-/* --- Product Catalog Grid & E-com Catalog Cards --- */
 .catalog-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
@@ -699,7 +686,6 @@ header {
     background: #F0FDF4;
 }
 
-/* ৪টি কার্ডের পর ১টি গুগল অ্যাড বক্স (In-Feed AdSense Box) */
 .catalog-ad-card {
     grid-column: 1 / -1;
     background: #FFF;
@@ -834,7 +820,6 @@ header {
     border-color: var(--primary-orange);
 }
 
-/* --- Delivery Radio Choices --- */
 .radio-options {
     display: flex;
     flex-direction: column;
@@ -856,7 +841,6 @@ header {
     accent-color: var(--primary-orange);
 }
 
-/* --- Terms Section --- */
 .terms-section {
     background: #FFF;
     border-radius: var(--radius-lg);
@@ -892,7 +876,6 @@ header {
     font-weight: 700;
 }
 
-/* --- Collapsible Option Box (About & Privacy) --- */
 .info-options-wrap {
     margin-top: 1.5rem;
     display: flex;
@@ -944,7 +927,6 @@ header {
     text-align: justify;
 }
 
-/* --- Ad Modal Specific Styles --- */
 .ad-modal-box {
     max-width: 500px;
     text-align: center;
@@ -995,7 +977,6 @@ header {
     background: var(--primary-orange);
 }
 
-/* --- Lightbox --- */
 #imageLightboxModal {
     z-index: 2000;
     background: rgba(0, 0, 0, 0.88);
@@ -1054,7 +1035,6 @@ header {
     background: var(--primary-orange);
 }
 
-/* --- Footer --- */
 footer {
     background: #0F172A;
     color: #CBD5E1;
@@ -1110,7 +1090,6 @@ footer {
     color: #64748B;
 }
 
-/* === ইউনিক অ্যানিমেটেড বাংলা দিনপঞ্জি ও সুভাষিত উইজেট === */
 .subprints-panjika-wrapper {
     max-width: 1150px;
     margin: 1.4rem auto;
@@ -1248,7 +1227,6 @@ footer {
     100% { transform: rotate(360deg); }
 }
 
-/* ১. উপরের আজকের বাংলা দিনপঞ্জি ও তারিখের ফন্ট */
 .panjika-title-group span,
 .panjika-date-pill,
 #autoBanglaDateBadge {
@@ -1264,7 +1242,6 @@ footer {
     font-size: 0.98rem !important;
 }
 
-/* ২. নিচের আজকের বার্তা / সুভাষিত অংশের ফন্ট */
 .panjika-quote-badge,
 #dailyQuoteDisplay {
     font-family: 'Lipishree Unicode', 'Hind Siliguri', sans-serif !important;
@@ -1274,7 +1251,7 @@ footer {
 #dailyQuoteDisplay {
     font-size: 1.12rem !important;
 }
-/* স্টুডেন্ট ও বাইন্ডিং স্লাইডারের সব লেখায় FL Ashar Alu Unicode ফন্ট */
+
 .student-slider .ecom-card,
 .student-slider .ecom-title,
 .student-slider .ecom-meta,
@@ -1293,4 +1270,20 @@ footer {
 
 .student-slider .ecom-meta {
     color: #64748B !important;
+}
+
+#cateringBrandName {
+    font-family: 'Li Liakat Sourav Unicode', 'Hind Siliguri', sans-serif !important;
+    font-weight: normal !important;
+    font-synthesis: none !important;
+    font-size: 1.45rem !important;
+    line-height: 1.3 !important;
+}
+/* মার্চেন্ট UPI না পাওয়া পর্যন্ত সাময়িকভাবে Pay Now বাটন ও পেমেন্ট বক্স লুকানোর কোড */
+#dkUpiPayLink,
+#wedBlankUpiBox,
+#wedBlankPayment,
+label[for="wedBlankPayment"],
+#wedBlankOutsideWarn {
+    display: none !important;
 }

@@ -10,7 +10,7 @@
             margin: 0;
             padding: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            user-select: none; /* লেখা ও ছবি কপি আটকানোর জন্য */
+            user-select: none;
             -webkit-user-select: none;
         }
         body {
@@ -109,7 +109,7 @@
             color: #ffffff;
         }
 
-        /* ছবি বড় করে দেখার Lightbox স্টাইল */
+      
         .lightbox-overlay {
             display: none;
             position: fixed;
@@ -220,7 +220,7 @@
         </div>
     </div>
 
-    <!-- ফুলস্ক্রিন ইমেজ ভিউয়ার (Lightbox) -->
+   
     <div class="lightbox-overlay" id="imageLightbox" onclick="closeLightbox(event)">
         <button type="button" class="lightbox-close" onclick="closeLightbox()">&times;</button>
         <button type="button" class="lightbox-nav lb-prev" onclick="changeSlide(-1, event)">&#10094;</button>
@@ -252,7 +252,7 @@
                     btn.classList.add('liked');
                 }
 
-                // প্রতিটি ছবির জন্য ক্লিক করলে বড় হওয়ার ইভেন্ট যুক্ত করা
+               
                 const imgEl = card.querySelector('img');
                 const titleEl = card.querySelector('.work-title');
                 const clickArea = card.querySelector('.img-box') || imgEl;
