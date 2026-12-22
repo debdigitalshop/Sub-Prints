@@ -10,25 +10,53 @@
 
     gtag('config', 'G-ENJ7LQ7YKG');
   </script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>টিউশন মাস্টার তালিকা | Sub Prints</title>
-  <style>
-    /* F Hazrat Abu Bakar R. Unicode কাস্টম ফন্ট */
-    @font-face {
-      font-family: 'F Hazrat Abu Bakar R. Unicode';
-      src: url('F Hazrat Abu Bakar R. Unicode.ttf') format('truetype');
-      font-weight: normal;
-      font-style: normal;
-      font-display: swap;
-    }
+  <meta name="description" content="রামপুরহাট, মল্লারপুর, নলহাটি ও মুরারই এলাকার টিউশন মাস্টারমশাইদের তালিকা এবং সরাসরি WhatsApp যোগাযোগ। সীমিত সময়ের বিশেষ অফারে মাত্র ₹৩০০ টাকায় ১ বছরের জন্য টিউশন স্লট বুক করুন — Sub Prints।" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://subprints.in/tuition" />
 
+  <!-- Open Graph (WhatsApp / Facebook লিঙ্ক শেয়ার প্রিভিউ) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Sub Prints" />
+  <meta property="og:title" content="টিউশন মাস্টার তালিকা | Sub Prints" />
+  <meta property="og:description" content="রামপুরহাট, মল্লারপুর, নলহাটি ও মুরারই এলাকার টিউশন মাস্টারমশাইদের তালিকা। সীমিত সময়ের অফারে মাত্র ₹৩০০ টাকায় ১ বছরের জন্য স্লট বুক করুন।" />
+  <meta property="og:url" content="https://subprints.in/tuition" />
+  <meta property="og:image" content="https://subprints.in/favicon.png" />
+  <meta property="og:locale" content="bn_IN" />
+
+  <!-- Website Favicon & Logo -->
+  <link rel="icon" type="image/png" sizes="192x192" href="https://subprints.in/favicon.png" />
+  <link rel="shortcut icon" type="image/png" href="https://subprints.in/favicon.png" />
+  <link rel="apple-touch-icon" href="https://subprints.in/favicon.png" />
+
+  <!-- লাইভ সাইটে অ্যাড্রেস বার থেকে অটোমেটিক .html সরানোর স্ক্রিপ্ট -->
+  <script>
+    (function () {
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        var path = window.location.pathname;
+        if (path.endsWith("/tuition.html")) {
+          var cleanPath = path.slice(0, -5);
+          window.history.replaceState(null, "", cleanPath + window.location.search + window.location.hash);
+        }
+      }
+    })();
+  </script>
+
+  <!-- পরিষ্কার বাংলা ও ইংরেজি ফন্ট + আইকন -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'F Hazrat Abu Bakar R. Unicode', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      font-synthesis: none;
+      font-family: 'Hind Siliguri', 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
     body {
       background-color: #f4f6f9;
@@ -37,7 +65,7 @@
       font-weight: 400;
     }
 
-    /* ================= স্ক্যালিটান লোডার (Shimmer Animation) ================= */
+    /* ================= স্কেলিটন লোডার (Shimmer Animation) ================= */
     .skeleton {
       background: #e2e8f0;
       background-image: linear-gradient(
@@ -105,7 +133,7 @@
     /* ================= নেভিগেশন ও পেজ ডিজাইন ================= */
     .top-navbar {
       background: #ffffff;
-      padding: 14px 16px;
+      padding: 12px 16px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
       position: sticky;
       top: 0;
@@ -113,27 +141,63 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .brand-title {
+      font-family: 'Poppins', 'Hind Siliguri', sans-serif;
       font-size: 19px;
-      font-weight: 400;
+      font-weight: 700;
       color: #ff6b00;
       line-height: 1.1;
     }
     .brand-sub {
+      font-family: 'Poppins', sans-serif;
       font-size: 10px;
-      font-weight: 400;
+      font-weight: 600;
       color: #64748b;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .share-nav-btn {
+      background: #fff0e6;
+      color: #ff6b00;
+      border: 1px solid #fdba74;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+    .share-nav-btn:hover {
+      background: #ff6b00;
+      color: #ffffff;
     }
     .back-home-btn {
       background: #1e293b;
       color: #ffffff;
       text-decoration: none;
-      font-size: 13px;
-      font-weight: 400;
-      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
       border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .back-home-btn:hover {
+      background: #0f172a;
     }
     .container {
       max-width: 560px;
@@ -151,19 +215,22 @@
     }
     .badge {
       background: #fff0e6;
-      color: #ff6b00;
+      color: #c2410c;
       font-size: 13px;
-      font-weight: 400;
+      font-weight: 600;
       padding: 4px 12px;
       border-radius: 20px;
-      display: inline-block;
-      margin-bottom: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
     }
     .page-banner h1 {
-      font-size: 22px;
-      font-weight: 400;
+      font-size: 23px;
+      font-weight: 700;
       color: #0f172a;
       margin-bottom: 6px;
+      line-height: 1.25;
     }
     .page-banner p {
       font-size: 14px;
@@ -175,18 +242,22 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 7px;
-      margin: 14px 0 6px 0;
+      margin: 14px 0 4px 0;
     }
     .area-btn {
       background: #ffffff;
       color: #334155;
       border: 1px solid #cbd5e1;
-      padding: 7px 13px;
+      padding: 6px 13px;
       border-radius: 20px;
       font-size: 13.5px;
-      font-weight: 400;
+      font-weight: 600;
       cursor: pointer;
       transition: 0.2s;
+    }
+    .area-btn:hover {
+      border-color: #ff6b00;
+      color: #ff6b00;
     }
     .area-btn.active {
       background: #ff6b00;
@@ -194,6 +265,139 @@
       border-color: #ff6b00;
       box-shadow: 0 3px 8px rgba(255, 107, 0, 0.25);
     }
+
+    /* ================= সীমিত সময়ের ইউনিক অফার কার্ড ================= */
+    .tuition-offer-card {
+      position: relative;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 58%, #3b0f35 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      border: 2px dashed #fbbf24;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+      text-align: center;
+      overflow: hidden;
+    }
+    .tuition-offer-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      animation: offerShine 3.6s infinite;
+      pointer-events: none;
+    }
+    @keyframes offerShine {
+      0% { left: -100%; }
+      55%, 100% { left: 150%; }
+    }
+    .offer-limited-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid #fbbf24;
+      color: #fde047;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 3px 13px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+    .offer-live-dot {
+      width: 7px;
+      height: 7px;
+      background: #fbbf24;
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulseOfferDot 1.1s infinite alternate;
+    }
+    @keyframes pulseOfferDot {
+      from { opacity: 0.35; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1.2); }
+    }
+    .offer-main-heading {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 7px;
+      line-height: 1.35;
+    }
+    .offer-price-highlight {
+      display: inline-block;
+      background: linear-gradient(90deg, #ff6b00, #f59e0b);
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 700;
+      padding: 5px 20px;
+      border-radius: 12px;
+      margin: 2px 0 9px;
+      box-shadow: 0 4px 14px rgba(255, 107, 0, 0.4);
+    }
+    .offer-price-highlight small {
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0.96;
+    }
+    .offer-perks {
+      font-size: 13px;
+      color: #e2e8f0;
+      line-height: 1.65;
+      margin-bottom: 13px;
+    }
+    .offer-perks i {
+      color: #4ade80;
+      margin-right: 4px;
+    }
+    .offer-btn-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .offer-claim-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: #25D366;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .offer-claim-btn:hover {
+      background: #1ebe5d;
+      transform: translateY(-2px);
+    }
+    .offer-share-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fde047;
+      border: 1px solid rgba(253, 224, 71, 0.55);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .offer-share-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* ================= স্লট স্ট্যাটাস ও তালিকা ================= */
     .slot-status {
       background: #ffffff;
       border: 1px solid #e2e8f0;
@@ -201,24 +405,25 @@
       padding: 9px 12px;
       text-align: center;
       font-size: 13.5px;
-      font-weight: 400;
+      font-weight: 500;
       color: #475569;
       margin-bottom: 14px;
       min-height: 36px;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
     }
     .slot-status span {
       color: #ff6b00;
-      font-weight: 400;
-      margin: 0 3px;
+      font-weight: 700;
     }
     .area-group-title {
       background: #1e293b;
       color: #ffffff;
       font-size: 15px;
-      font-weight: 400;
+      font-weight: 600;
       padding: 9px 14px;
       border-radius: 10px;
       margin: 18px 0 10px 0;
@@ -226,11 +431,20 @@
       justify-content: space-between;
       align-items: center;
     }
-    .area-group-title span {
+    .area-group-title .group-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .area-group-title .group-label i {
+      color: #fb923c;
+    }
+    .area-group-title .group-count {
       background: #ff6b00;
       color: #ffffff;
       font-size: 12px;
-      padding: 3px 8px;
+      font-weight: 600;
+      padding: 2px 9px;
       border-radius: 12px;
     }
     .teacher-list {
@@ -259,7 +473,7 @@
       margin-bottom: 10px;
     }
 
-    /* ছবির কন্টেইনার (ছবি লোড হওয়ার আগে শিমার দেখাবে) */
+    /* ছবির কনটেইনার (ছবি লোড হওয়ার আগে শিমার দেখাবে) */
     .avatar-wrap {
       width: 58px;
       height: 58px;
@@ -293,32 +507,37 @@
     }
     .slot-badge-filled {
       background: #fff0e6;
-      color: #ff6b00;
+      color: #c2410c;
       font-size: 11.5px;
-      font-weight: 400;
-      padding: 2px 7px;
+      font-weight: 600;
+      padding: 2px 8px;
       border-radius: 5px;
     }
     .area-tag {
       background: #f1f5f9;
       color: #1e293b;
       font-size: 12px;
-      font-weight: 400;
+      font-weight: 600;
       padding: 2px 8px;
       border-radius: 6px;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
-    /* শুধুমাত্র মাস্টারমশাইদের নাম বোল্ড থাকবে */
+    .area-tag i {
+      color: #ff6b00;
+      font-size: 11px;
+    }
     .teacher-name {
       font-size: 18px;
-      font-weight: 700 !important;
-      font-synthesis: weight !important;
+      font-weight: 700;
       color: #0f172a;
       line-height: 1.25;
     }
     .teacher-degree {
       font-size: 13px;
-      font-weight: 400;
+      font-weight: 600;
       color: #ff6b00;
       margin-top: 2px;
     }
@@ -326,31 +545,40 @@
       font-size: 14px;
       font-weight: 400;
       color: #334155;
-      line-height: 1.6;
+      line-height: 1.7;
       background: #f8fafc;
       padding: 9px 11px;
       border-radius: 8px;
       margin-bottom: 11px;
     }
     .teacher-details strong {
-      font-weight: 700 !important;
-      font-synthesis: weight !important;
+      font-weight: 700;
       color: #0f172a;
+    }
+    .teacher-details i {
+      color: #ff6b00;
+      width: 16px;
+      text-align: center;
+      margin-right: 4px;
     }
     .wa-direct-btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
       width: 100%;
       background: #25D366;
       color: #ffffff;
       text-decoration: none;
       font-size: 14px;
-      font-weight: 400;
+      font-weight: 700;
       padding: 10px;
       border-radius: 9px;
       box-shadow: 0 2px 8px rgba(37, 211, 102, 0.25);
+      transition: background 0.2s ease;
+    }
+    .wa-direct-btn:hover {
+      background: #1ebe5d;
     }
 
     /* খালি স্লট কার্ড */
@@ -370,29 +598,54 @@
     }
     .empty-slot-num {
       font-size: 14px;
-      font-weight: 400;
+      font-weight: 600;
       color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .empty-slot-num i {
+      color: #ff6b00;
+      font-size: 12px;
     }
     .empty-slot-sub {
       font-size: 12.5px;
-      color: #16a34a;
-      font-weight: 400;
+      color: #15803d;
+      font-weight: 600;
       margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
     .book-this-slot-btn {
       background: #fff0e6;
-      color: #ff6b00;
+      color: #c2410c;
       border: 1px solid #ff6b00;
       text-decoration: none;
       font-size: 13px;
-      font-weight: 400;
+      font-weight: 700;
       padding: 7px 12px;
       border-radius: 8px;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.2s;
     }
     .book-this-slot-btn:hover {
       background: #ff6b00;
       color: #ffffff;
+    }
+
+    @media (max-width: 420px) {
+      .empty-slot-card {
+        flex-wrap: wrap;
+      }
+      .book-this-slot-btn {
+        width: 100%;
+        justify-content: center;
+      }
     }
   </style>
 </head>
@@ -404,23 +657,53 @@
       <div class="brand-title">Sub Prints</div>
       <div class="brand-sub">POWERED BY DEB DIGITAL SHOP</div>
     </div>
-    <a href="index.html" class="back-home-btn">← হোম পেজ</a>
+    <div class="nav-actions">
+      <button type="button" class="share-nav-btn" onclick="sharePageLink()">
+        <i class="fa-solid fa-share-nodes"></i> লিঙ্ক শেয়ার
+      </button>
+      <a href="https://subprints.in/" class="back-home-btn">
+        <i class="fa-solid fa-arrow-left"></i> হোম পেজ
+      </a>
+    </div>
   </div>
 
   <div class="container">
     <!-- পেজ শিরোনাম -->
     <div class="page-banner">
-      <span class="badge">🎓 প্রতি এলাকায় ১০টি করে নির্ধারিত স্লট</span>
+      <span class="badge">
+        <i class="fa-solid fa-graduation-cap"></i> প্রতি এলাকায় ১০টি করে নির্ধারিত স্লট
+      </span>
       <h1>টিউশন মাস্টার ডিরেক্টরি</h1>
       <p>নিজের এলাকা বেছে নিন এবং পছন্দের বিষয়ের মাস্টারমশাইয়ের সাথে সরাসরি WhatsApp-এ যোগাযোগ করুন।</p>
 
       <!-- এলাকা ফিল্টার বাটন -->
       <div class="area-filters">
-        <button class="area-btn active" onclick="filterArea('সব', this)">সব এলাকা (৪০)</button>
-        <button class="area-btn" onclick="filterArea('রামপুরহাট', this)">রামপুরহাট (১০)</button>
-        <button class="area-btn" onclick="filterArea('মল্লারপুর', this)">মল্লারপুর (১০)</button>
-        <button class="area-btn" onclick="filterArea('নলহাটি', this)">নলহাটি (১০)</button>
-        <button class="area-btn" onclick="filterArea('মুররাই', this)">মুররাই (১০)</button>
+        <button type="button" class="area-btn active" onclick="filterArea('সব', this)">সব এলাকা (৪০)</button>
+        <button type="button" class="area-btn" onclick="filterArea('রামপুরহাট', this)">রামপুরহাট (১০)</button>
+        <button type="button" class="area-btn" onclick="filterArea('মল্লারপুর', this)">মল্লারপুর (১০)</button>
+        <button type="button" class="area-btn" onclick="filterArea('নলহাটি', this)">নলহাটি (১০)</button>
+        <button type="button" class="area-btn" onclick="filterArea('মুরারই', this)">মুরারই (১০)</button>
+      </div>
+    </div>
+
+    <!-- সীমিত সময়ের বিশেষ অফার কার্ড -->
+    <div class="tuition-offer-card">
+      <div class="offer-limited-pill">
+        <span class="offer-live-dot"></span> সীমিত সময়ের বিশেষ অফার
+      </div>
+      <div class="offer-main-heading">আপনার টিউশন ব্যাচের বিজ্ঞাপন দিন — স্লট বুক করুন</div>
+      <div class="offer-price-highlight">মাত্র ₹৩০০ টাকায় <small>/ ১ বছর</small></div>
+      <div class="offer-perks">
+        <i class="fa-solid fa-circle-check"></i> আপনার ছবি, ডিগ্রি ও পড়ানোর বিষয়ের সম্পূর্ণ বিবরণ<br />
+        <i class="fa-solid fa-circle-check"></i> অভিভাবক ও ছাত্রছাত্রীদের সরাসরি WhatsApp-এ যোগাযোগের সুবিধা
+      </div>
+      <div class="offer-btn-row">
+        <a id="offerClaimBtn" href="https://wa.me/919732322525" target="_blank" class="offer-claim-btn">
+          <i class="fa-brands fa-whatsapp"></i> এখনই স্লট বুক করুন →
+        </a>
+        <button type="button" class="offer-share-btn" onclick="sharePageLink()">
+          <i class="fa-solid fa-share-nodes"></i> অফার শেয়ার করুন
+        </button>
       </div>
     </div>
 
@@ -429,7 +712,7 @@
       <div class="skeleton skeleton-status-bar"></div>
     </div>
 
-    <!-- টিচারদের ১০টি করে স্লট তালিকা (প্রথমে স্ক্যালিটান দেখাবে) -->
+    <!-- টিচারদের ১০টি করে স্লট তালিকা (প্রথমে স্কেলিটন দেখাবে) -->
     <div id="teacherList" class="teacher-list">
       <div class="skeleton-card">
         <div class="skeleton-top">
@@ -472,11 +755,19 @@
 
   <script>
     const ADMIN_WHATSAPP = "919732322525";
+    const CLEAN_PAGE_URL = "https://subprints.in/tuition";
 
-    // ছবি না থাকলে বা লিংক প্রাইভেট থাকলে এই ডিফল্ট প্রোফাইল আইকন দেখাবে
+    // ছবি না থাকলে বা লিঙ্ক প্রাইভেট থাকলে এই ডিফল্ট প্রোফাইল আইকন দেখাবে
     const DEFAULT_AVATAR = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23fff0e6'/><circle cx='50' cy='38' r='18' fill='%23ff6b00'/><path d='M20 88 C20 66, 80 66, 80 88' fill='%23ff6b00'/></svg>";
 
-    // গুগল ড্রাইভের সাধারণ লিংককে অটোমেটিক ডাইরেক্ট ইমেজ লিংকে রূপান্তর করার ফাংশন
+    function handleAvatarError(img) {
+      img.onerror = null;
+      img.src = DEFAULT_AVATAR;
+      img.classList.add("loaded");
+      img.parentElement.classList.remove("skeleton");
+    }
+
+    // গুগল ড্রাইভের সাধারণ লিঙ্ককে অটোমেটিক ডিরেক্ট ইমেজ লিঙ্কে রূপান্তর করার ফাংশন
     function getDirectImageUrl(url) {
       if (!url || url.trim() === "") return DEFAULT_AVATAR;
       const driveMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
@@ -484,6 +775,33 @@
         return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
       }
       return url.trim();
+    }
+
+    // ইংরেজি সংখ্যাকে বাংলা সংখ্যায় রূপান্তর করার ফাংশন
+    function toBanglaDigits(val) {
+      const bn = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+      return String(val).replace(/\d/g, d => bn[d]);
+    }
+
+    // .html ছাড়া ক্লিন লিঙ্ক শেয়ার / কপি করার ফাংশন
+    function sharePageLink() {
+      const shareText = "টিউশন মাস্টার ডিরেক্টরি — রামপুরহাট, মল্লারপুর, নলহাটি ও মুরারই | Sub Prints\nসীমিত সময়ের বিশেষ অফারে মাত্র ₹৩০০ টাকায় ১ বছরের জন্য আপনার টিউশন স্লট বুক করুন:";
+
+      if (navigator.share) {
+        navigator.share({
+          title: "টিউশন মাস্টার তালিকা | Sub Prints",
+          text: shareText,
+          url: CLEAN_PAGE_URL
+        }).catch(() => {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(`${shareText}\n${CLEAN_PAGE_URL}`).then(() => {
+          alert(`পেজের লিঙ্ক কপি হয়েছে! এখন WhatsApp বা Facebook-এ পেস্ট করুন:\n\n${CLEAN_PAGE_URL}`);
+        }).catch(() => {
+          prompt("নিচের লিঙ্কটি কপি করুন:", CLEAN_PAGE_URL);
+        });
+      } else {
+        prompt("নিচের লিঙ্কটি কপি করুন:", CLEAN_PAGE_URL);
+      }
     }
 
     // =========================================================================
@@ -529,7 +847,7 @@
         { slot: 10, name: "", degree: "", classes: "", subjects: "", whatsapp: "", photo: "" }
       ],
 
-      "মুররাই": [
+      "মুরারই": [
         { slot: 1, name: "সুদীপ ভট্টাচার্য", degree: "M.Com, B.Ed", classes: "Class XI – XII (Commerce)", subjects: "Accountancy, Cost & Tax", whatsapp: "9732322525", photo: "" },
         { slot: 2, name: "", degree: "", classes: "", subjects: "", whatsapp: "", photo: "" },
         { slot: 3, name: "", degree: "", classes: "", subjects: "", whatsapp: "", photo: "" },
@@ -548,7 +866,7 @@
       return clean.length === 10 ? "91" + clean : clean;
     }
 
-    // স্ক্যালিটান লোডার দেখানোর ফাংশন
+    // স্কেলিটন লোডার দেখানোর ফাংশন
     function showSkeletonLoader(cardCount = 3) {
       const listContainer = document.getElementById("teacherList");
       const statusBox = document.getElementById("slotStatus");
@@ -575,8 +893,10 @@
     }
 
     function createSlotCard(area, item) {
+      const slotBn = toBanglaDigits(item.slot);
+
       if (item.name && item.name.trim() !== "") {
-        const msg = encodeURIComponent(`নমস্কার ${item.name} স্যার, Sub Prints ওয়েবসাইটে আপনার বিজ্ঞাপন দেখে টিউশনের ব্যাপারে যোগাযোগ করছি।`);
+        const msg = encodeURIComponent(`নমস্কার ${item.name} স্যার, Sub Prints (${CLEAN_PAGE_URL}) ওয়েবসাইটে আপনার বিজ্ঞাপন দেখে টিউশনের ব্যাপারে যোগাযোগ করছি।`);
         const waLink = `https://wa.me/${formatWhatsApp(item.whatsapp)}?text=${msg}`;
         const imgSrc = getDirectImageUrl(item.photo);
 
@@ -584,42 +904,42 @@
           <div class="teacher-card">
             <div class="card-top">
               <div class="avatar-wrap skeleton">
-                <img 
-                  src="${imgSrc}" 
-                  alt="${item.name}" 
-                  class="teacher-avatar" 
+                <img
+                  src="${imgSrc}"
+                  alt="${item.name}"
+                  class="teacher-avatar"
                   onload="this.classList.add('loaded'); this.parentElement.classList.remove('skeleton');"
-                  onerror="this.src='${DEFAULT_AVATAR}'; this.classList.add('loaded'); this.parentElement.classList.remove('skeleton');" 
+                  onerror="handleAvatarError(this)"
                 />
               </div>
               <div class="teacher-header-info">
                 <div class="slot-and-area">
-                  <span class="slot-badge-filled">স্লট #${item.slot}</span>
-                  <span class="area-tag">📍 ${area}</span>
+                  <span class="slot-badge-filled">স্লট #${slotBn}</span>
+                  <span class="area-tag"><i class="fa-solid fa-location-dot"></i> ${area}</span>
                 </div>
                 <div class="teacher-name">${item.name}</div>
                 <div class="teacher-degree">${item.degree}</div>
               </div>
             </div>
             <div class="teacher-details">
-              📚 <strong>ক্লাস:</strong> ${item.classes}<br>
-              📝 <strong>বিষয়:</strong> ${item.subjects}
+              <i class="fa-solid fa-book"></i> <strong>ক্লাস:</strong> ${item.classes}<br />
+              <i class="fa-solid fa-pen-to-square"></i> <strong>বিষয়:</strong> ${item.subjects}
             </div>
             <a href="${waLink}" target="_blank" class="wa-direct-btn">
-              💬 স্যারের সাথে WhatsApp-এ কথা বলুন
+              <i class="fa-brands fa-whatsapp"></i> স্যারের সাথে WhatsApp-এ কথা বলুন
             </a>
           </div>
         `;
       } else {
-        const bookMsg = encodeURIComponent(`নমস্কার Sub Prints, আমি ${area} এলাকার ${item.slot} নম্বর টিউশন স্লটটি বুক করতে চাই। মাসিক চার্জ কত?`);
+        const bookMsg = encodeURIComponent(`নমস্কার Sub Prints, আমি ${area} এলাকার ${slotBn} নম্বর টিউশন স্লটটি ₹৩০০ (১ বছরের বিশেষ অফারে) বুক করতে চাই। (${CLEAN_PAGE_URL})`);
         return `
           <div class="empty-slot-card">
             <div class="empty-slot-info">
-              <div class="empty-slot-num">স্লট #${item.slot} — 📍 ${area}</div>
-              <div class="empty-slot-sub">✅ এই স্লটটি খালি আছে</div>
+              <div class="empty-slot-num">স্লট #${slotBn} — <i class="fa-solid fa-location-dot"></i> ${area}</div>
+              <div class="empty-slot-sub"><i class="fa-solid fa-circle-check"></i> খালি আছে • ₹৩০০ / ১ বছর</div>
             </div>
             <a href="https://wa.me/${ADMIN_WHATSAPP}?text=${bookMsg}" target="_blank" class="book-this-slot-btn">
-              📢 বুক করুন
+              <i class="fa-solid fa-bullhorn"></i> বুক করুন
             </a>
           </div>
         `;
@@ -629,7 +949,7 @@
     function renderTeachers(selectedArea) {
       const listContainer = document.getElementById("teacherList");
       const statusBox = document.getElementById("slotStatus");
-      listContainer.innerHTML = "";
+      let html = "";
 
       if (selectedArea === "সব") {
         let totalFilled = 0;
@@ -638,27 +958,29 @@
           const filledInArea = slots.filter(s => s.name && s.name.trim() !== "").length;
           totalFilled += filledInArea;
 
-          listContainer.innerHTML += `
+          html += `
             <div class="area-group-title">
-              📍 ${area} এলাকা
-              <span>${filledInArea}/১০ পূর্ণ</span>
+              <span class="group-label"><i class="fa-solid fa-location-dot"></i> ${area} এলাকা</span>
+              <span class="group-count">${toBanglaDigits(filledInArea)}/১০ পূর্ণ</span>
             </div>
           `;
           slots.forEach(item => {
-            listContainer.innerHTML += createSlotCard(area, item);
+            html += createSlotCard(area, item);
           });
         }
-        statusBox.innerHTML = `মোট ৪০টি স্লটের মধ্যে <span>${totalFilled}টি পূর্ণ</span> এবং <span>${40 - totalFilled}টি খালি</span> আছে`;
+        statusBox.innerHTML = `মোট ৪০টি স্লটের মধ্যে <span>${toBanglaDigits(totalFilled)}টি পূর্ণ</span> এবং <span>${toBanglaDigits(40 - totalFilled)}টি খালি</span> আছে`;
       } else {
         const slots = areaTeachers[selectedArea] || [];
         const filled = slots.filter(s => s.name && s.name.trim() !== "").length;
         const empty = 10 - filled;
 
-        statusBox.innerHTML = `📍 ${selectedArea}: <span>${filled}/১০টি স্লট পূর্ণ</span> (${empty}টি স্লট খালি আছে)`;
+        statusBox.innerHTML = `<i class="fa-solid fa-location-dot" style="color: #ff6b00;"></i> ${selectedArea}: <span>${toBanglaDigits(filled)}/১০টি স্লট পূর্ণ</span> (${toBanglaDigits(empty)}টি স্লট খালি আছে)`;
         slots.forEach(item => {
-          listContainer.innerHTML += createSlotCard(selectedArea, item);
+          html += createSlotCard(selectedArea, item);
         });
       }
+
+      listContainer.innerHTML = html;
     }
 
     let filterTimer;
@@ -673,8 +995,14 @@
       }, 320);
     }
 
-    // পেজ ওপেন হলে স্ক্যালিটান লোডার দেখিয়ে স্মুথভাবে কার্ড লোড করবে
+    // পেজ ওপেন হলে অফার WhatsApp লিঙ্ক সেট করে ও স্কেলিটন লোডার দেখিয়ে কার্ড লোড করবে
     window.addEventListener("DOMContentLoaded", () => {
+      const offerBtn = document.getElementById("offerClaimBtn");
+      if (offerBtn) {
+        const offerMsg = encodeURIComponent(`নমস্কার Sub Prints, আমি সীমিত সময়ের বিশেষ অফারে মাত্র ₹৩০০ টাকায় ১ বছরের জন্য একটি টিউশন স্লট বুক করতে চাই। (${CLEAN_PAGE_URL})`);
+        offerBtn.href = `https://wa.me/${ADMIN_WHATSAPP}?text=${offerMsg}`;
+      }
+
       setTimeout(() => {
         renderTeachers("সব");
       }, 400);
