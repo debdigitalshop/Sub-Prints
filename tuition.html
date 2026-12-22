@@ -18,7 +18,6 @@
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://subprints.in/tuition" />
 
-  <!-- Open Graph (WhatsApp / Facebook লিঙ্ক শেয়ার প্রিভিউ) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Sub Prints" />
   <meta property="og:title" content="টিউশন মাস্টার তালিকা | Sub Prints" />
@@ -27,12 +26,10 @@
   <meta property="og:image" content="https://subprints.in/favicon.png" />
   <meta property="og:locale" content="bn_IN" />
 
-  <!-- Website Favicon & Logo -->
   <link rel="icon" type="image/png" sizes="192x192" href="https://subprints.in/favicon.png" />
   <link rel="shortcut icon" type="image/png" href="https://subprints.in/favicon.png" />
   <link rel="apple-touch-icon" href="https://subprints.in/favicon.png" />
 
-  <!-- লাইভ সাইটে অ্যাড্রেস বার থেকে অটোমেটিক .html সরানোর স্ক্রিপ্ট -->
   <script>
     (function () {
       if (window.location.protocol === "http:" || window.location.protocol === "https:") {
@@ -45,7 +42,6 @@
     })();
   </script>
 
-  <!-- পরিষ্কার বাংলা ও ইংরেজি ফন্ট + আইকন -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -65,7 +61,6 @@
       font-weight: 400;
     }
 
-    /* ================= স্কেলিটন লোডার (Shimmer Animation) ================= */
     .skeleton {
       background: #e2e8f0;
       background-image: linear-gradient(
@@ -130,7 +125,6 @@
       border-radius: 6px;
     }
 
-    /* ================= নেভিগেশন ও পেজ ডিজাইন ================= */
     .top-navbar {
       background: #ffffff;
       padding: 12px 16px;
@@ -266,7 +260,6 @@
       box-shadow: 0 3px 8px rgba(255, 107, 0, 0.25);
     }
 
-    /* ================= সীমিত সময়ের ইউনিক অফার কার্ড ================= */
     .tuition-offer-card {
       position: relative;
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 58%, #3b0f35 100%);
@@ -397,7 +390,6 @@
       background: rgba(255, 255, 255, 0.22);
     }
 
-    /* ================= স্লট স্ট্যাটাস ও তালিকা ================= */
     .slot-status {
       background: #ffffff;
       border: 1px solid #e2e8f0;
@@ -453,7 +445,6 @@
       gap: 11px;
     }
 
-    /* পূর্ণ হওয়া টিচার কার্ড */
     .teacher-card {
       background: #ffffff;
       border-radius: 14px;
@@ -473,7 +464,7 @@
       margin-bottom: 10px;
     }
 
-    /* ছবির কনটেইনার (ছবি লোড হওয়ার আগে শিমার দেখাবে) */
+
     .avatar-wrap {
       width: 58px;
       height: 58px;
@@ -581,7 +572,6 @@
       background: #1ebe5d;
     }
 
-    /* খালি স্লট কার্ড */
     .empty-slot-card {
       background: #ffffff;
       border: 1.5px dashed #cbd5e1;
@@ -651,7 +641,6 @@
 </head>
 <body>
 
-  <!-- টপ নেভিগেশন বার -->
   <div class="top-navbar">
     <div>
       <div class="brand-title">Sub Prints</div>
@@ -668,7 +657,7 @@
   </div>
 
   <div class="container">
-    <!-- পেজ শিরোনাম -->
+  
     <div class="page-banner">
       <span class="badge">
         <i class="fa-solid fa-graduation-cap"></i> প্রতি এলাকায় ১০টি করে নির্ধারিত স্লট
@@ -676,7 +665,6 @@
       <h1>টিউশন মাস্টার ডিরেক্টরি</h1>
       <p>নিজের এলাকা বেছে নিন এবং পছন্দের বিষয়ের মাস্টারমশাইয়ের সাথে সরাসরি WhatsApp-এ যোগাযোগ করুন।</p>
 
-      <!-- এলাকা ফিল্টার বাটন -->
       <div class="area-filters">
         <button type="button" class="area-btn active" onclick="filterArea('সব', this)">সব এলাকা (৪০)</button>
         <button type="button" class="area-btn" onclick="filterArea('রামপুরহাট', this)">রামপুরহাট (১০)</button>
@@ -686,7 +674,6 @@
       </div>
     </div>
 
-    <!-- সীমিত সময়ের বিশেষ অফার কার্ড -->
     <div class="tuition-offer-card">
       <div class="offer-limited-pill">
         <span class="offer-live-dot"></span> সীমিত সময়ের বিশেষ অফার
@@ -707,12 +694,10 @@
       </div>
     </div>
 
-    <!-- স্লট স্ট্যাটাস -->
     <div id="slotStatus" class="slot-status">
       <div class="skeleton skeleton-status-bar"></div>
     </div>
 
-    <!-- টিচারদের ১০টি করে স্লট তালিকা (প্রথমে স্কেলিটন দেখাবে) -->
     <div id="teacherList" class="teacher-list">
       <div class="skeleton-card">
         <div class="skeleton-top">
@@ -757,7 +742,6 @@
     const ADMIN_WHATSAPP = "919732322525";
     const CLEAN_PAGE_URL = "https://subprints.in/tuition";
 
-    // ছবি না থাকলে বা লিঙ্ক প্রাইভেট থাকলে এই ডিফল্ট প্রোফাইল আইকন দেখাবে
     const DEFAULT_AVATAR = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23fff0e6'/><circle cx='50' cy='38' r='18' fill='%23ff6b00'/><path d='M20 88 C20 66, 80 66, 80 88' fill='%23ff6b00'/></svg>";
 
     function handleAvatarError(img) {
@@ -767,7 +751,6 @@
       img.parentElement.classList.remove("skeleton");
     }
 
-    // গুগল ড্রাইভের সাধারণ লিঙ্ককে অটোমেটিক ডিরেক্ট ইমেজ লিঙ্কে রূপান্তর করার ফাংশন
     function getDirectImageUrl(url) {
       if (!url || url.trim() === "") return DEFAULT_AVATAR;
       const driveMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
@@ -777,13 +760,11 @@
       return url.trim();
     }
 
-    // ইংরেজি সংখ্যাকে বাংলা সংখ্যায় রূপান্তর করার ফাংশন
     function toBanglaDigits(val) {
       const bn = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
       return String(val).replace(/\d/g, d => bn[d]);
     }
 
-    // .html ছাড়া ক্লিন লিঙ্ক শেয়ার / কপি করার ফাংশন
     function sharePageLink() {
       const shareText = "টিউশন মাস্টার ডিরেক্টরি — রামপুরহাট, মল্লারপুর, নলহাটি ও মুরারই | Sub Prints\nসীমিত সময়ের বিশেষ অফারে মাত্র ₹৩০০ টাকায় ১ বছরের জন্য আপনার টিউশন স্লট বুক করুন:";
 
@@ -804,9 +785,6 @@
       }
     }
 
-    // =========================================================================
-    // প্রতিটি স্লটে photo: "" এর ভেতরে সরাসরি Google Drive-এর Copy Link পেস্ট করবেন
-    // =========================================================================
     const areaTeachers = {
       "রামপুরহাট": [
         { slot: 1, name: "অরিন্দম চক্রবর্তী", degree: "M.Sc (Physics), B.Ed", classes: "Class IX – XII", subjects: "ভৌতবিজ্ঞান ও পদার্থবিদ্যা", whatsapp: "9732322525", photo: "" },
@@ -866,7 +844,6 @@
       return clean.length === 10 ? "91" + clean : clean;
     }
 
-    // স্কেলিটন লোডার দেখানোর ফাংশন
     function showSkeletonLoader(cardCount = 3) {
       const listContainer = document.getElementById("teacherList");
       const statusBox = document.getElementById("slotStatus");

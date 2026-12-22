@@ -12,20 +12,20 @@ function initPermanentVisitorCounter() {
     localSaved += 1;
     localStorage.setItem(storageKey, localSaved);
     countEl.innerText = toBanglaDigits(localSaved);
-
-    fetch('https://api.counterapi.dev/v1/debdigitalshop_subprints/total_visits/up')
-        .then(res => res.json())
-        .then(data => {
-            if (data && typeof data.count === 'number') {
-                const globalTotal = 1250 + data.count;
-                const finalCount = Math.max(localSaved, globalTotal);
-                localStorage.setItem(storageKey, finalCount);
-                countEl.innerText = toBanglaDigits(finalCount);
-            }
-        })
-        .catch(() => {
-            countEl.innerText = toBanglaDigits(localSaved);
-        });
+    
+    fetch('https://api.countapi.xyz/hit/subprints.in/total_visits')
+    .then(res => res.json())
+    .then(data => {
+        if (data && typeof data.value === 'number') {
+            const globalTotal = 1250 + data.value;
+            const finalCount = Math.max(localSaved, globalTotal);
+            localStorage.setItem(storageKey, finalCount);
+            countEl.innerText = toBanglaDigits(finalCount);
+        }
+    })
+    .catch(() => {
+        countEl.innerText = toBanglaDigits(localSaved);
+    });
 }
 
 window.addEventListener('DOMContentLoaded', initPermanentVisitorCounter);
@@ -875,14 +875,14 @@ const annaprashanCatalogs = {
         { id: 'AO01', name: 'অফসেট অন্নপ্রাশন ০১', code: 'AP-OF01', price: '₹১০ / পিস', img1: 'https://lh3.googleusercontent.com/d/1R8Y7MN9f2zHDcvdUkKuDsEPVanveNwdN', img2: 'https://lh3.googleusercontent.com/d/1QFWH8DP_5ZKrPyInxx3y-75fF0Auu4qN', img3: 'https://lh3.googleusercontent.com/d/1oTKcmYfO-9vu9zVChSty3rAL7iEiZ6EC' },
         { id: 'AO02', name: 'অফসেট অন্নপ্রাশন ০২', code: 'AP-OF02', price: '₹১০ / পিস', img1: 'https://lh3.googleusercontent.com/d/1kHaV9QAhl_EHA9ZH-NDFHCESJZ1O7EDS', img2: 'https://lh3.googleusercontent.com/d/1kHaV9QAhl_EHA9ZH-NDFHCESJZ1O7EDS', img3: 'https://lh3.googleusercontent.com/d/1kHaV9QAhl_EHA9ZH-NDFHCESJZ1O7EDS' },
     ],
-    'ডিজিট্যাল কার্ড': [
-        { id: 'AD01', name: 'ডিজিট্যাল অন্নপ্রাশন সাইজ 9x6 ০১', code: 'AP-DG01', price: '₹১২ / পিস', img1: 'https://lh3.googleusercontent.com/d/1FzQp4B64ehmlKM8_kIINHNQJ_M8nrmXo', img2: 'https://lh3.googleusercontent.com/d/13CikAaZ8Tgz-y_JnUPlbGAZcPsDxoHQO', img3: 'https://lh3.googleusercontent.com/d/1oTKcmYfO-9vu9zVChSty3rAL7iEiZ6EC' },
-        { id: 'AD02', name: 'ডিজিট্যাল অন্নপ্রাশন সাইজ 9x6 ০২', code: 'AP-DG02', price: '₹১২ / পিস', img1: 'https://lh3.googleusercontent.com/d/1nmvZ79D1OKyzxO4LyJHy0SH2b8ovPc7A', img2: 'https://lh3.googleusercontent.com/d/1NIU25r0jRkED6N7H2kBEn_QwHXf-ICpf', img3: 'https://lh3.googleusercontent.com/d/1oTKcmYfO-9vu9zVChSty3rAL7iEiZ6EC' },
-        { id: 'AD03', name: 'ডিজিট্যাল অন্নপ্রাশন পোস্ট কার্ড সাইজ 4x6 ০৩', code: 'AP-DG03', price: '₹৪ / পিস', img1: 'https://lh3.googleusercontent.com/d/1byuFzUoDAJ4-1VPyHig6_lCf8A7508vJ', img2: 'https://lh3.googleusercontent.com/d/13CikAaZ8Tgz-y_JnUPlbGAZcPsDxoHQO', img3: 'https://lh3.googleusercontent.com/d/1oTKcmYfO-9vu9zVChSty3rAL7iEiZ6EC' },
-        { id: 'AD04', name: 'ডিজিট্যাল অন্নপ্রাশন পোস্ট কার্ড সাইজ 9x6 ০৪', code: 'AP-DG04', price: '₹১২ / পিস', img1: 'https://lh3.googleusercontent.com/d/16t0MxnHrp43uIXzYl84ud2QT6BnVUbB9', img2: 'https://lh3.googleusercontent.com/d/19Sczn_sPRib4HmFXe4ULOMR7YRapOixe', img3: 'https://lh3.googleusercontent.com/d/13CikAaZ8Tgz-y_JnUPlbGAZcPsDxoHQO' },
-        { id: 'AD05', name: 'ডিজিট্যাল অন্নপ্রাশন পোস্ট কার্ড সাইজ 9x6 ০৫', code: 'AP-DG05', price: '₹১২ / পিস', img1: 'https://lh3.googleusercontent.com/d/1a9sS0cA24a9aLwpXH8sRzFXh7vwauq0_', img2: 'https://lh3.googleusercontent.com/d/1oTKcmYfO-9vu9zVChSty3rAL7iEiZ6EC', img3: 'https://lh3.googleusercontent.com/d/13CikAaZ8Tgz-y_JnUPlbGAZcPsDxoHQO' },
-        { id: 'AD06', name: 'ডিজিট্যাল অন্নপ্রাশন পোস্ট কার্ড সাইজ 9x6 ০৬', code: 'AP-DG06', price: '₹১২ / পিস', img1: 'https://lh3.googleusercontent.com/d/1jfXhMCvQ1NoDrY5CXAYrUo34lXhxv5rk', img2: 'https://lh3.googleusercontent.com/d/1oTKcmYfO-9vu9zVChSty3rAL7iEiZ6EC', img3: 'https://lh3.googleusercontent.com/d/13CikAaZ8Tgz-y_JnUPlbGAZcPsDxoHQO' },
-        { id: 'AD07', name: 'ডিজিট্যাল অন্নপ্রাশন পোস্ট কার্ড সাইজ 4x6 ০৭', code: 'AP-DG07', price: '₹১২ / পিস', img1: 'https://lh3.googleusercontent.com/d/1eUjRvCiFrLyLBJI4mNDLtjIf2nYEcXHn', img2: 'https://lh3.googleusercontent.com/d/1oTKcmYfO-9vu9zVChSty3rAL7iEiZ6EC', img3: 'https://lh3.googleusercontent.com/d/13CikAaZ8Tgz-y_JnUPlbGAZcPsDxoHQO' },
+    'ডিজিটাল কার্ড': [
+        { id: 'AD01', name: 'ডিজিটাল অন্নপ্রাশন সাইজ 9x6 ০১', code: 'AP-DG01', price: '₹১২ / পিস', img1: 'https://lh3.googleusercontent.com/d/1FzQp4B64ehmlKM8_kIINHNQJ_M8nrmXo', img2: 'https://lh3.googleusercontent.com/d/13CikAaZ8Tgz-y_JnUPlbGAZcPsDxoHQO', img3: 'https://lh3.googleusercontent.com/d/1oTKcmYfO-9vu9zVChSty3rAL7iEiZ6EC' },
+        { id: 'AD02', name: 'ডিজিটাল অন্নপ্রাশন সাইজ 9x6 ০২', code: 'AP-DG02', price: '₹১২ / পিস', img1: 'https://lh3.googleusercontent.com/d/1nmvZ79D1OKyzxO4LyJHy0SH2b8ovPc7A', img2: 'https://lh3.googleusercontent.com/d/1NIU25r0jRkED6N7H2kBEn_QwHXf-ICpf', img3: 'https://lh3.googleusercontent.com/d/1oTKcmYfO-9vu9zVChSty3rAL7iEiZ6EC' },
+        { id: 'AD03', name: 'ডিজিটাল অন্নপ্রাশন পোস্ট কার্ড সাইজ 4x6 ০৩', code: 'AP-DG03', price: '₹৪ / পিস', img1: 'https://lh3.googleusercontent.com/d/1byuFzUoDAJ4-1VPyHig6_lCf8A7508vJ', img2: 'https://lh3.googleusercontent.com/d/13CikAaZ8Tgz-y_JnUPlbGAZcPsDxoHQO', img3: 'https://lh3.googleusercontent.com/d/1oTKcmYfO-9vu9zVChSty3rAL7iEiZ6EC' },
+        { id: 'AD04', name: 'ডিজিটাল অন্নপ্রাশন পোস্ট কার্ড সাইজ 9x6 ০৪', code: 'AP-DG04', price: '₹১২ / পিস', img1: 'https://lh3.googleusercontent.com/d/16t0MxnHrp43uIXzYl84ud2QT6BnVUbB9', img2: 'https://lh3.googleusercontent.com/d/19Sczn_sPRib4HmFXe4ULOMR7YRapOixe', img3: 'https://lh3.googleusercontent.com/d/13CikAaZ8Tgz-y_JnUPlbGAZcPsDxoHQO' },
+        { id: 'AD05', name: 'ডিজিটাল অন্নপ্রাশন পোস্ট কার্ড সাইজ 9x6 ০৫', code: 'AP-DG05', price: '₹১২ / পিস', img1: 'https://lh3.googleusercontent.com/d/1a9sS0cA24a9aLwpXH8sRzFXh7vwauq0_', img2: 'https://lh3.googleusercontent.com/d/1oTKcmYfO-9vu9zVChSty3rAL7iEiZ6EC', img3: 'https://lh3.googleusercontent.com/d/13CikAaZ8Tgz-y_JnUPlbGAZcPsDxoHQO' },
+        { id: 'AD06', name: 'ডিজিটাল অন্নপ্রাশন পোস্ট কার্ড সাইজ 9x6 ০৬', code: 'AP-DG06', price: '₹১২ / পিস', img1: 'https://lh3.googleusercontent.com/d/1jfXhMCvQ1NoDrY5CXAYrUo34lXhxv5rk', img2: 'https://lh3.googleusercontent.com/d/1oTKcmYfO-9vu9zVChSty3rAL7iEiZ6EC', img3: 'https://lh3.googleusercontent.com/d/13CikAaZ8Tgz-y_JnUPlbGAZcPsDxoHQO' },
+        { id: 'AD07', name: 'ডিজিটাল অন্নপ্রাশন পোস্ট কার্ড সাইজ 4x6 ০৭', code: 'AP-DG07', price: '₹১২ / পিস', img1: 'https://lh3.googleusercontent.com/d/1eUjRvCiFrLyLBJI4mNDLtjIf2nYEcXHn', img2: 'https://lh3.googleusercontent.com/d/1oTKcmYfO-9vu9zVChSty3rAL7iEiZ6EC', img3: 'https://lh3.googleusercontent.com/d/13CikAaZ8Tgz-y_JnUPlbGAZcPsDxoHQO' },
     ]
 };
 
@@ -919,7 +919,7 @@ function proceedToAnnaCatalog() {
     const printGroup = document.getElementById('annaPrintOptionGroup');
     const printRadios = document.getElementsByName('annaPrintOption');
     if (printGroup) {
-        if (selectedAnnaType === 'ডিজিট্যাল কার্ড') {
+        if (selectedAnnaType === 'ডিজিটাল কার্ড') {
             printGroup.style.display = 'none';
             if (printRadios.length > 0) printRadios[0].checked = true;
         } else {
@@ -1091,7 +1091,7 @@ function selectAnnaCardByIndex(index) {
 
 function submitAnnaToWhatsApp() {
     const printOptionEl = document.querySelector('input[name="annaPrintOption"]:checked');
-    const printOption = (selectedAnnaType === 'ডিজিট্যাল কার্ড')
+    const printOption = (selectedAnnaType === 'ডিজিটাল কার্ড')
         ? 'প্রিন্ট করতে চাই'
         : (printOptionEl ? printOptionEl.value : 'প্রিন্ট করতে চাই');
     const delivery = document.querySelector('input[name="annaDeliveryMethod"]:checked').value;
@@ -1147,8 +1147,8 @@ const menuCatalogsByOccasion = {
         { id: 'WMN26', name: 'বিয়ের টেবিল মেনু নতুন ডিজাইন ২৬', code: 'W-MN26', img: 'https://lh3.googleusercontent.com/d/1BXyDzmWmDbS8IjPXx7gfjoIJHxwNDeAy' },
     ],
     'অন্নপ্রাশন মেনুকার্ড': [
-        { id: 'AMN01', name: 'অন্নপ্রাশন ডিজিট্যাল মেনু ডিজাইন ০১', code: 'A-MN01', img: 'https://lh3.googleusercontent.com/d/19WGzQhbp2NxnAfggxv3PvTDV0_NDhoUt' },
-        { id: 'AMN02', name: 'অন্নপ্রাশন ডিজিট্যাল মেনু ডিজাইন ০২', code: 'A-MN02', img: 'https://lh3.googleusercontent.com/d/1JFDnhSAoxT040RY1ZcKkrSX-TQLocWWg' },
+        { id: 'AMN01', name: 'অন্নপ্রাশন ডিজিটাল মেনু ডিজাইন ০১', code: 'A-MN01', img: 'https://lh3.googleusercontent.com/d/19WGzQhbp2NxnAfggxv3PvTDV0_NDhoUt' },
+        { id: 'AMN02', name: 'অন্নপ্রাশন ডিজিটাল মেনু ডিজাইন ০২', code: 'A-MN02', img: 'https://lh3.googleusercontent.com/d/1JFDnhSAoxT040RY1ZcKkrSX-TQLocWWg' },
         { id: 'AMN03', name: 'অন্নপ্রাশন থিম ডেকোরেশন ০৩', code: 'A-MN03', img: 'https://lh3.googleusercontent.com/d/1IeKnC7vUA-JmmQCB7jD9sCaxkhAclryb' },
         { id: 'AMN04', name: 'অন্নপ্রাশন কার্টুন প্রিন্ট ০৪', code: 'A-MN04', img: 'https://lh3.googleusercontent.com/d/1GRfO9CVxlHUIm5Gk3ufIrkdSIW-BQEmM' },
         { id: 'AMN05', name: 'অন্নপ্রাশন স্পেশাল হ্যাণ্ড মেনু ০৫', code: 'A-MN05', img: 'https://lh3.googleusercontent.com/d/1NJe7JFPWkQ8ce1P_OTbRyeg4JD-bnrrv' },
@@ -1174,7 +1174,7 @@ const menuCatalogsByOccasion = {
         { id: 'SMN03', name: 'শ্রাদ্ধ ও শান্তি ভোজ ০৩', code: 'S-MN03', img: 'https://lh3.googleusercontent.com/d/1AHuX9p9GqA8CizN2IPCMye2sgqs0SW9f' },
         { id: 'SMN04', name: 'শ্রাদ্ধ ও স্মরণ ভোজ মেনু কার্ড ০৪', code: 'S-MN04', img: 'https://lh3.googleusercontent.com/d/1m53bGOabuQV6WOtoDonoiXSWAnbBTujw' }
     ],
-    'রেস্টুরেণ্ট মেনুকার্ড': [
+    'রেস্টুরেন্ট মেনুকার্ড': [
         { id: 'RMN01', name: 'রেস্টুরেন্ট প্রিমিয়াম A4 সাইজ মেনু ০১', code: 'R-MN01', img: 'https://lh3.googleusercontent.com/d/1270R426oKrks4GSgDGpB8ZVIv5HPhRhH' },
         { id: 'RMN02', name: 'রেস্টুরেন্ট প্রিমিয়াম A4 সাইজ মেনু ০২', code: 'R-MN02', img: 'https://lh3.googleusercontent.com/d/1k55LLQrESqL6j3m_4F_Hrlo5x4zJXeH6' },
         { id: 'RMN03', name: 'রেস্টুরেন্ট প্রিমিয়াম A4 সাইজ মেনু ০৩', code: 'R-MN03', img: 'https://lh3.googleusercontent.com/d/1cjtVyNDibEpSdfdFmv9LN8y4cJN7JI_C' },
@@ -1411,13 +1411,13 @@ function submitMenuToWhatsApp() {
 }
 
 
-let currentVCType = 'PVC card';
+let currentVCType = 'PVC Card';
 function openVisitingCardFlow() {
     document.getElementById('visitingModal').style.display = 'flex';
 }
 function selectVCType(type) {
     currentVCType = type;
-    const ids = {'PVC card':'vcPVC', 'Plastic Card':'vcPlastic', 'GSM 300':'vc300', 'GSM 250':'vc250'};
+    const ids = {'PVC Card':'vcPVC', 'Plastic Card':'vcPlastic', 'GSM 300':'vc300', 'GSM 250':'vc250'};
     Object.values(ids).forEach(id => document.getElementById(id).classList.remove('active'));
     document.getElementById(ids[type]).classList.add('active');
 }
@@ -1491,9 +1491,9 @@ function submitStampToWhatsApp() {
 const billBookProducts = [
     { id: 'CM01', name: 'ক্যাশমেমো ডিজাইন ০১', code: 'CM-01', size: '১/১০', img: 'https://lh3.googleusercontent.com/d/1ushSVVubh989roTc88cKSQwCVd-eue3y' },
     { id: 'CM02', name: 'ক্যাশমেমো ডিজাইন ০২', code: 'CM-02', size: '১/৮ ', img: 'https://lh3.googleusercontent.com/d/1X_Qr8NqouYaVtyK7889-Tvyqelmh_Z8v' },
-    { id: 'CM03', name: 'ডিজিট্যাল প্যাড ০৩', code: 'CM-03', size: 'A4 সাইজ', img: 'https://lh3.googleusercontent.com/d/1fbiGAVBJqZCZ0rOqZIA5wfJNd9MIeBVw' },
-    { id: 'CM04', name: 'ডিজিট্যাল প্যাড  ০৪', code: 'CM-04', size: 'A4 সাইজ', img: 'https://lh3.googleusercontent.com/d/1fHM9Hl6lZS3hTXgzyUgH1WjE9c5Wh8Eu' },
-    { id: 'CM05', name: 'ডিজিট্যাল প্যাড  ০৫', code: 'CM-05', size: 'A4 সাইজ', img: 'https://lh3.googleusercontent.com/d/1jqx_G7_iWD7dFZfHibuU3u5c5_r94hc-' },
+    { id: 'CM03', name: 'ডিজিটাল প্যাড ০৩', code: 'CM-03', size: 'A4 সাইজ', img: 'https://lh3.googleusercontent.com/d/1fbiGAVBJqZCZ0rOqZIA5wfJNd9MIeBVw' },
+    { id: 'CM04', name: 'ডিজিটাল প্যাড  ০৪', code: 'CM-04', size: 'A4 সাইজ', img: 'https://lh3.googleusercontent.com/d/1fHM9Hl6lZS3hTXgzyUgH1WjE9c5Wh8Eu' },
+    { id: 'CM05', name: 'ডিজিটাল প্যাড  ০৫', code: 'CM-05', size: 'A4 সাইজ', img: 'https://lh3.googleusercontent.com/d/1jqx_G7_iWD7dFZfHibuU3u5c5_r94hc-' },
     { id: 'CM06', name: 'জি.এস.টি. বিল ০৬', code: 'CM-06', size: '১/৪ ', img: 'https://lh3.googleusercontent.com/d/1am9BRhHTeKPPQdhxDqn4850_Zeth9zNr' },
     { id: 'CM07', name: 'মাল্টিকালার প্যাড ০৭', code: 'CM-07', size: 'A4 সাইজ', img: 'https://lh3.googleusercontent.com/d/1AYp54nx9zKhOkUHTpSwAsWPMQAEJ-BHd' },
     { id: 'CM08', name: 'অফসেট ১ কালার প্যাড ০৮', code: 'CM-08', size: 'A4 সাইজ', img: 'https://lh3.googleusercontent.com/d/1NNk3rXZrVkdLHD4FaFJctlvaSEWt6SVr' },
@@ -1517,7 +1517,7 @@ function toggleBillBookPrintFields() {
     const nameGroup = document.getElementById('billBookPrintNameGroup');
     if (!nameGroup) return;
 
-    if (selectedOption && selectedOption.value === 'রেডিমেট চাই') {
+    if (selectedOption && selectedOption.value === 'রেডিমেড চাই') {
         nameGroup.style.display = 'none';
     } else {
         nameGroup.style.display = 'block';
@@ -1755,13 +1755,13 @@ function submitBillBookToWhatsApp() {
 }
 
 
-let currentHB = 'হ্যাণ্ড বিল';
+let currentHB = 'হ্যান্ডবিল';
 function openHandbillFlow() {
     document.getElementById('handbillModal').style.display = 'flex';
 }
 function selectHB(val) {
     currentHB = val;
-    if(val === 'হ্যাণ্ড বিল') {
+    if(val === 'হ্যান্ডবিল') {
         document.getElementById('hbOpt').classList.add('active');
         document.getElementById('postOpt').classList.remove('active');
     } else {
@@ -2170,7 +2170,7 @@ function shareSpecificProduct(e, name, detail) {
 const distKhataList = [
     {
         id: 'DK01',
-        name: 'শ্রীগনেশ দিস্তা খাতা (সাইজ ছোটো প্যাকেট ১)',
+        name: 'শ্রীগণেশ দিস্তা খাতা (সাইজ ছোটো প্যাকেট ১)',
         desc: '২০ পিস খাতা / ১ প্যাকেট',
         price: 250,
         priceText: '₹২৫০ / প্যাকেট',
@@ -2178,7 +2178,7 @@ const distKhataList = [
     },
     {
         id: 'DK02',
-        name: 'শ্রীগনেশ দিস্তা খাতা (বড়ো প্যাকেট ২)',
+        name: 'শ্রীগণেশ দিস্তা খাতা (বড়ো প্যাকেট ২)',
         desc: '২০ পিস খাতা / ১ প্যাকেট',
         price: 350,
         priceText: '₹৩৫০ / প্যাকেট',
@@ -2186,7 +2186,7 @@ const distKhataList = [
     },
     {
         id: 'DK03',
-        name: 'শ্রীগনেশ দিস্তা কাগজ কলেটি ভালো (বড়ো প্যাকেট ৩)',
+        name: 'শ্রীগণেশ দিস্তা কাগজ কলেটি ভালো (বড়ো প্যাকেট ৩)',
         desc: '২০ পিস খাতা / ১ প্যাকেট',
         price: 450,
         priceText: '₹৪৫০ / প্যাকেট',
@@ -2304,7 +2304,7 @@ function submitDistKhataToWA() {
         ? 'রামপুরহাট টাউনের মধ্যে (ফ্রি হোম ডেলিভারি)'
         : 'রামপুরহাট টাউনের বাইরে (DTDC কুরিয়ার)';
 
-    const message = `*নতুন শ্রীগনেশ দিস্তা খাতা অর্ডার (Sub Prints)*\n` +
+    const message = `*নতুন শ্রীগণেশ দিস্তা খাতা অর্ডার (Sub Prints)*\n` +
                     `--------------------------------\n` +
                     `• প্রোডাক্ট: ${chosen.name}\n` +
                     `• প্যাকেট রেট: ${chosen.priceText} (২০ পিস খাতা)\n` +
