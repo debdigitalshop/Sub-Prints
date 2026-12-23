@@ -14,7 +14,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>টিউশন মাস্টার তালিকা | Sub Prints</title>
-  <meta name="description" content="রামপুরহাট, মল্লারপুর, নলহাটি ও মুরারই এলাকার টিউশন মাস্টারমশাইদের তালিকা এবং সরাসরি WhatsApp যোগাযোগ। সীমিত সময়ের বিশেষ অফারে মাত্র ₹৩০০ টাকায় ১ বছরের জন্য টিউশন স্লট বুক করুন — Sub Prints।" />
+  <meta name="description" content="রামপুরহাট, মল্লারপুর, নলহাটি, মুরারই ও বর্ধমান এলাকার টিউশন মাস্টারমশাইদের তালিকা এবং সরাসরি WhatsApp যোগাযোগ। সীমিত সময়ের বিশেষ অফারে মাত্র ₹৩০০ টাকায় ১ বছরের জন্য টিউশন স্লট বুক করুন — Sub Prints।" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://subprints.in/tuition" />
 
@@ -666,11 +666,12 @@
       <p>নিজের এলাকা বেছে নিন এবং পছন্দের বিষয়ের মাস্টারমশাইয়ের সাথে সরাসরি WhatsApp-এ যোগাযোগ করুন।</p>
 
       <div class="area-filters">
-        <button type="button" class="area-btn active" onclick="filterArea('সব', this)">সব এলাকা (৪০)</button>
+        <button type="button" class="area-btn active" onclick="filterArea('সব', this)">সব এলাকা (৫০)</button>
         <button type="button" class="area-btn" onclick="filterArea('রামপুরহাট', this)">রামপুরহাট (১০)</button>
         <button type="button" class="area-btn" onclick="filterArea('মল্লারপুর', this)">মল্লারপুর (১০)</button>
         <button type="button" class="area-btn" onclick="filterArea('নলহাটি', this)">নলহাটি (১০)</button>
         <button type="button" class="area-btn" onclick="filterArea('মুরারই', this)">মুরারই (১০)</button>
+        <button type="button" class="area-btn" onclick="filterArea('বর্ধমান', this)">বর্ধমান (১০)</button>
       </div>
     </div>
 
@@ -766,7 +767,7 @@
     }
 
     function sharePageLink() {
-      const shareText = "টিউশন মাস্টার ডিরেক্টরি — রামপুরহাট, মল্লারপুর, নলহাটি ও মুরারই | Sub Prints\nসীমিত সময়ের বিশেষ অফারে মাত্র ₹৩০০ টাকায় ১ বছরের জন্য আপনার টিউশন স্লট বুক করুন:";
+      const shareText = "টিউশন মাস্টার ডিরেক্টরি — রামপুরহাট, মল্লারপুর, নলহাটি, মুরারই ও বর্ধমান | Sub Prints\nসীমিত সময়ের বিশেষ অফারে মাত্র ₹৩০০ টাকায় ১ বছরের জন্য আপনার টিউশন স্লট বুক করুন:";
 
       if (navigator.share) {
         navigator.share({
@@ -827,6 +828,27 @@
 
       "মুরারই": [
         { slot: 1, name: "সুদীপ ভট্টাচার্য", degree: "M.Com, B.Ed", classes: "Class XI – XII (Commerce)", subjects: "Accountancy, Cost & Tax", whatsapp: "9732322525", photo: "" },
+        { slot: 2, name: "", degree: "", classes: "", subjects: "", whatsapp: "", photo: "" },
+        { slot: 3, name: "", degree: "", classes: "", subjects: "", whatsapp: "", photo: "" },
+        { slot: 4, name: "", degree: "", classes: "", subjects: "", whatsapp: "", photo: "" },
+        { slot: 5, name: "", degree: "", classes: "", subjects: "", whatsapp: "", photo: "" },
+        { slot: 6, name: "", degree: "", classes: "", subjects: "", whatsapp: "", photo: "" },
+        { slot: 7, name: "", degree: "", classes: "", subjects: "", whatsapp: "", photo: "" },
+        { slot: 8, name: "", degree: "", classes: "", subjects: "", whatsapp: "", photo: "" },
+        { slot: 9, name: "", degree: "", classes: "", subjects: "", whatsapp: "", photo: "" },
+        { slot: 10, name: "", degree: "", classes: "", subjects: "", whatsapp: "", photo: "" }
+      ],
+
+      "বর্ধমান": [
+      {
+          slot: 1,
+          name: "Sankha Subhra",
+          degree: "M.Sc in Physics, B.Ed (৫ বছরের অভিজ্ঞতা)",
+          classes: "Class VIII – X ও XI – XII",
+          subjects: "Science (VIII–X), Physics (XI–XII) | অফলাইন ব্যাচ: Burdwan, near Golapbag More",
+          whatsapp: "6294016563",
+          photo: "https://drive.google.com/file/d/1kE1QEgxcuVOVhmFHwOj7OoMmkzTa5W2j/view?usp=drive_link"
+        },
         { slot: 2, name: "", degree: "", classes: "", subjects: "", whatsapp: "", photo: "" },
         { slot: 3, name: "", degree: "", classes: "", subjects: "", whatsapp: "", photo: "" },
         { slot: 4, name: "", degree: "", classes: "", subjects: "", whatsapp: "", photo: "" },
@@ -945,7 +967,7 @@
             html += createSlotCard(area, item);
           });
         }
-        statusBox.innerHTML = `মোট ৪০টি স্লটের মধ্যে <span>${toBanglaDigits(totalFilled)}টি পূর্ণ</span> এবং <span>${toBanglaDigits(40 - totalFilled)}টি খালি</span> আছে`;
+        statusBox.innerHTML = `মোট ৫০টি স্লটের মধ্যে <span>${toBanglaDigits(totalFilled)}টি পূর্ণ</span> এবং <span>${toBanglaDigits(50 - totalFilled)}টি খালি</span> আছে`;
       } else {
         const slots = areaTeachers[selectedArea] || [];
         const filled = slots.filter(s => s.name && s.name.trim() !== "").length;

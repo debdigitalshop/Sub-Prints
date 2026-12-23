@@ -1031,7 +1031,6 @@
         }
     </style>
 
-    <!-- লাইভ সাইটে অ্যাড্রেস বার থেকে অটোমেটিক .html সরানোর স্ক্রিপ্ট -->
     <script>
         (function () {
             if (window.location.protocol === "http:" || window.location.protocol === "https:") {
@@ -1077,6 +1076,306 @@
         <div class="hero-en-sub">Online Book Store in Rampurhat, Suri, Bolpur, Sainthia, Nalhati, Murarai, Mallarpur, Dubrajpur & across Birbhum — Medical, Academic, Competitive & Religious Books Delivered to Your Doorstep.</div>
     </section>
     <main class="container">
+        
+<div class="modern-offer-card" id="featured-offer-book">
+    <div class="modern-offer-img-col">
+        <span class="modern-discount-tag">-62% ছাড়</span>
+        
+        <div class="offer-img-skeleton" id="offerImgSkeleton">
+            <img src="https://drive.google.com/thumbnail?id=1flax5hDrJKtR6BllkSlkUddBUDcaVrnH&sz=w1000"
+                 alt="Featured Book Offer"
+                 loading="lazy"
+                 onload="this.classList.add('offer-img-loaded'); this.parentElement.classList.add('skeleton-done');"
+                 onerror="this.parentElement.classList.add('skeleton-done');">
+        </div>
+    </div>
+
+    <div class="modern-offer-details">
+        <div class="modern-top-badge">
+            <i class="fa-solid fa-bolt"></i> বিশেষ অফার • সীমিত স্টক
+        </div>
+
+        <h3 id="featuredBookTitle">বেণীমাধব শীলের ফুল পঞ্জিকা ১৪৩৩</h3>
+
+        <div class="modern-delivery-pill">
+            <i class="fa-solid fa-circle-check"></i> রামপুরহাটের মধ্যে ফ্রি হোম ডেলিভারি
+        </div>
+
+        <div class="modern-price-row">
+            <div class="modern-price-item">
+                <span class="mp-title">১ পিস দাম</span>
+                <div class="mp-val">
+                    <span class="mp-now">₹৬০</span>
+                    <span class="mp-mrp">₹১৬০</span>
+                </div>
+            </div>
+            <div class="modern-price-divider"></div>
+            <div class="modern-price-item bulk-highlight">
+                <span class="mp-title">১০ পিস বাল্ক</span>
+                <div class="mp-val">
+                    <span class="mp-now">₹৩০<small>/পিস</small></span>
+                    <span class="mp-total">(মোট ₹৩০০)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="modern-actions">
+            <a id="singleOrderBtn" href="#" target="_blank" class="m-btn m-btn-primary">
+                <i class="fa-brands fa-whatsapp"></i> ১ পিস অর্ডার (₹৬০)
+            </a>
+            <a id="bulkOrderBtn" href="#" target="_blank" class="m-btn m-btn-dark">
+                <i class="fa-solid fa-boxes-stacked"></i> ১০ পিস অর্ডার (₹৩০০)
+            </a>
+            <button type="button" onclick="shareBookLinkOnly()" class="m-btn m-btn-icon" title="লিংক শেয়ার করুন">
+                <i class="fa-solid fa-share-nodes"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+.modern-offer-card {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #ff6600;
+    border-radius: 16px;
+    padding: 18px 22px;
+    margin: 18px auto 28px;
+    max-width: 980px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+    transition: box-shadow 0.25s ease;
+}
+.modern-offer-card:hover {
+    box-shadow: 0 12px 30px rgba(255, 102, 0, 0.12);
+}
+.modern-offer-img-col {
+    position: relative;
+    flex: 0 0 155px;
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 8px;
+    text-align: center;
+    border: 1px solid #f1f5f9;
+}
+
+.offer-img-skeleton {
+    width: 140px;
+    min-height: 195px;
+    margin: 0 auto;
+    border-radius: 8px;
+    overflow: hidden;
+    background: linear-gradient(90deg, #e2e8f0 25%, #f8fafc 50%, #e2e8f0 75%);
+    background-size: 200% 100%;
+    animation: offerSkeletonShimmer 1.4s infinite linear;
+}
+.offer-img-skeleton.skeleton-done {
+    animation: none;
+    background: #f8fafc;
+    min-height: auto;
+}
+@keyframes offerSkeletonShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+.offer-img-skeleton img {
+    width: 100%;
+    max-width: 140px;
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+.offer-img-skeleton img.offer-img-loaded {
+    opacity: 1;
+}
+
+.modern-discount-tag {
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    z-index: 2;
+    background: #dc2626;
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.35);
+}
+.modern-offer-details {
+    flex: 1;
+    min-width: 240px;
+}
+.modern-top-badge {
+    display: inline-block;
+    color: #ea580c;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 4px;
+}
+.modern-offer-details h3 {
+    margin: 0 0 6px;
+    font-size: 1.4rem;
+    color: #0f172a;
+    line-height: 1.3;
+    font-weight: 700;
+}
+.modern-delivery-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #15803d;
+    font-size: 0.86rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+.modern-price-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px 16px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+.modern-price-divider {
+    width: 1px;
+    height: 36px;
+    background: #cbd5e1;
+}
+.modern-price-item .mp-title {
+    display: block;
+    font-size: 0.78rem;
+    color: #64748b;
+    font-weight: 600;
+}
+.mp-val {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+.mp-now {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #ff6600;
+}
+.mp-now small {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #475569;
+}
+.bulk-highlight .mp-now {
+    color: #0f172a;
+}
+.mp-mrp {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    text-decoration: line-through;
+}
+.mp-total {
+    font-size: 0.8rem;
+    color: #16a34a;
+    font-weight: 700;
+}
+.modern-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.m-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 18px;
+    border-radius: 9px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.m-btn:hover {
+    transform: translateY(-1px);
+    opacity: 0.93;
+}
+.m-btn-primary {
+    background: #25D366;
+    color: #ffffff;
+}
+.m-btn-dark {
+    background: #0f172a;
+    color: #ffffff;
+}
+.m-btn-icon {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    padding: 9px 13px;
+}
+.m-btn-icon:hover {
+    background: #e2e8f0;
+}
+@media (max-width: 640px) {
+    .modern-offer-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 16px;
+    }
+    .modern-price-row {
+        justify-content: center;
+        gap: 12px;
+    }
+    .modern-price-divider {
+        display: none;
+    }
+    .modern-actions {
+        justify-content: center;
+        width: 100%;
+    }
+    .m-btn-primary, .m-btn-dark {
+        flex: 1;
+        min-width: 140px;
+    }
+}
+</style>
+
+<script>
+(function () {
+    const bookTitle = document.getElementById('featuredBookTitle').innerText.trim();
+    const bookLink = 'https://subprints.in/books#featured-offer-book';
+    const whatsappNo = '919732322525';
+
+    const singleMsg = `নমস্কার! আমি এই বইটি ১ পিস (₹৬০) অর্ডার করতে চাই।\nবই: ${bookTitle}\nলিংক: ${bookLink}`;
+    document.getElementById('singleOrderBtn').href = `https://wa.me/${whatsappNo}?text=${encodeURIComponent(singleMsg)}`;
+
+    const bulkMsg = `নমস্কার! আমি এই বইটি ১০ পিস বাল্ক অর্ডার (₹৩০/পিস = ₹৩০০) করতে চাই।\nবই: ${bookTitle}\nলিংক: ${bookLink}`;
+    document.getElementById('bulkOrderBtn').href = `https://wa.me/${whatsappNo}?text=${encodeURIComponent(bulkMsg)}`;
+
+    window.shareBookLinkOnly = function () {
+        if (navigator.share) {
+            navigator.share({ url: bookLink }).catch(() => {});
+        } else {
+            navigator.clipboard.writeText(bookLink).then(() => {
+                alert('লিংক কপি হয়েছে!');
+            });
+        }
+    };
+})();
+</script>
         <div class="books-page-grid">
 
             <div class="ecom-card" id="book-prashnabichitra" onclick="openPrashnaBichitraFlow()">
