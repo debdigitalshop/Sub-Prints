@@ -1070,10 +1070,17 @@
         </div>
     </header>
 
-    <section class="hero">
-        <h2><i class="fa-solid fa-book-open"></i> রামপুরহাট ও বীরভূম অনলাইন বুক শপ (Book Shop)</h2>
-        <p>ডাক্তারির সমস্ত বই (MBBS, BHMS, BAMS, BUMS, Nursing, Pharmacy) সহ স্কুল-কলেজ, প্রশ্নবিচিত্রা (ক্লাস ৫ - ১০), ABTA টেস্ট পেপার, ICDS গাইড, চাকরির বই, গল্প-উপন্যাস ও ধর্মগ্রন্থ সহ সমস্ত কিছু বই বিশেষ ছাড়ে হোম ডেলিভারি পাওয়া যায়।</p>
-        <div class="hero-en-sub">Online Book Store in Rampurhat, Suri, Bolpur, Sainthia, Nalhati, Murarai, Mallarpur, Dubrajpur & across Birbhum — Medical, Academic, Competitive & Religious Books Delivered to Your Doorstep.</div>
+    <section class="hero" style="padding: 1.1rem 1rem;">
+        <h2 style="font-size: 1.45rem; margin-bottom: 0.35rem;">
+            <i class="fa-solid fa-book-open"></i> রামপুরহাট ও বীরভূম অনলাইন বুক শপ
+        </h2>
+        <details class="hero-seo-toggle">
+            <summary>বিস্তারিত দেখুন (ডাক্তারি সহ সমস্ত বই ও ডেলিভারি এলাকা) ▾</summary>
+            <div class="hero-seo-content">
+                <p>ডাক্তারির সমস্ত বই (MBBS, BHMS, BAMS, BUMS, Nursing, Pharmacy) সহ স্কুল-কলেজ, প্রশ্নবিচিত্রা (ক্লাস ৫ - ১০), ABTA টেস্ট পেপার, ICDS গাইড, চাকরির বই, গল্প-উপন্যাস ও ধর্মগ্রন্থ সহ সমস্ত কিছু বই বিশেষ ছাড়ে হোম ডেলিভারি পাওয়া যায়।</p>
+                <div class="hero-en-sub">Online Book Store in Rampurhat, Suri, Bolpur, Sainthia, Nalhati, Murarai, Mallarpur, Dubrajpur &amp; across Birbhum — Medical, Academic, Competitive &amp; Religious Books Delivered to Your Doorstep.</div>
+            </div>
+        </details>
     </section>
     <main class="container">
         
@@ -1351,6 +1358,35 @@
         min-width: 140px;
     }
 }
+.hero-seo-toggle {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+        .hero-seo-toggle summary {
+            list-style: none;
+            display: inline-block;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            padding: 4px 14px;
+            border-radius: 50px;
+            transition: background 0.2s ease;
+        }
+        .hero-seo-toggle summary:hover {
+            background: rgba(255, 255, 255, 0.32);
+        }
+        .hero-seo-toggle summary::-webkit-details-marker {
+            display: none;
+        }
+        .hero-seo-content {
+            margin-top: 10px;
+            background: rgba(0, 0, 0, 0.14);
+            padding: 10px 14px;
+            border-radius: 10px;
+        }
 </style>
 
 <script>
@@ -1395,6 +1431,27 @@
                     <div>
                         <button type="button" class="ecom-green-btn"><i class="fa-brands fa-whatsapp"></i> ক্লাস বাছুন ও অর্ডার করুন</button>
                         <button type="button" class="share-link-btn" onclick="copyBookLink(event, 'book-prashnabichitra', 'প্রশ্নবিচিত্রা ও প্রশ্ন সাথী')"><i class="fa-solid fa-share-nodes"></i> বইয়ের ডিটেলস ও লিঙ্ক কপি</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ecom-card" id="book-question-bank" onclick="openQuestionBankFlow()">
+                <div class="ecom-img-box">
+                    <span class="ecom-badge badge-trending">নতুন সেকশন</span>
+                    <img src="https://lh3.googleusercontent.com/d/1mAuBJfWpiNI1qfrljqhmzXcK3qLIDuR0" alt="কোশ্চেন ব্যাঙ্ক ও কোশ্চেন বাঞ্চ - Question Bank & Question Bunch Books Rampurhat Birbhum" loading="lazy" onload="this.classList.add('img-loaded')" onerror="this.classList.add('img-loaded')">
+                </div>
+                <div class="ecom-body">
+                    <div>
+                        <div class="ecom-title">কোশ্চেন ব্যাঙ্ক ও কোশ্চেন বাঞ্চ</div>
+                        <div class="ecom-meta">ক্লাস ৫ থেকে ১০ • সব প্রকাশনী</div>
+                        <div class="ecom-price-box">
+                            <span class="ecom-offer-price">বিশেষ ছাড়</span>
+                            <span class="ecom-offer-tag">অর্ডার করুন</span>
+                        </div>
+                    </div>
+                    <div>
+                        <button type="button" class="ecom-green-btn"><i class="fa-brands fa-whatsapp"></i> বই বাছুন ও অর্ডার করুন</button>
+                        <button type="button" class="share-link-btn" onclick="copyBookLink(event, 'book-question-bank', 'কোশ্চেন ব্যাঙ্ক ও কোশ্চেন বাঞ্চ')"><i class="fa-solid fa-share-nodes"></i> বইয়ের ডিটেলস ও লিঙ্ক কপি</button>
                     </div>
                 </div>
             </div>
@@ -1689,6 +1746,137 @@
                     </div>
                 </div>
             </div>
+            <div class="ecom-card" id="book-new-item" onclick="openPredefinedBookModal('All In One', 'Bani Sansad', 'Publishing House Pvt Ltd', '₹৪৪৫', '₹৩৫০')">
+                <div class="ecom-img-box">
+                    <span class="ecom-badge badge-trending">নতুন কালেকশন</span>
+                    <img src="https://lh3.googleusercontent.com/d/1JnCmEYnzF3T_gpW8edUG6RFXxEIZ09pQ" alt="All In One" onload="this.classList.add('img-loaded')" onclick="openImageLightbox(event, this.src, 'All In One | অফার দাম: ₹৩৫০')">
+                </div>
+                <div class="ecom-body">
+                    <div>
+                        <div class="ecom-title">All In One</div>
+                        <div class="ecom-meta">প্রকাশনী: Bani Sansad</div>
+                        <div class="ecom-meta">Publishing House Pvt Ltd</div>
+                        <div class="ecom-price-box">
+                            <span class="ecom-print-price">প্রিন্ট: ₹৪৪৫</span>
+                            <span class="ecom-offer-price">অফার: ₹৩৫০</span>
+                        </div>
+                    </div>
+                    <div>
+                        <button type="button" class="ecom-green-btn"><i class="fa-brands fa-whatsapp"></i> অর্ডার করুন</button>
+                        <button type="button" class="share-link-btn" onclick="copyBookLink(event, 'book-new-item', 'All In One')"><i class="fa-solid fa-share-nodes"></i> বইয়ের ডিটেলস ও লিঙ্ক কপি</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ecom-card" id="book-samrat-geo-2027" onclick="openPredefinedBookModal('সম্রাট EXCLUSIVE Suggestions - ভূগোল (মাধ্যমিক ২০২৭)', 'মৌলিক লাইব্রেরী (কলকাতা)', 'সম্পাদনা: Jeet Moulik | Champion Series (MCQ, SAQ ও বড় প্রশ্নের উত্তরসহ)', '₹১৫০', '₹১২০')">
+                <div class="ecom-img-box">
+                    <span class="ecom-badge badge-trending">মাধ্যমিক ২০২৭</span>
+                    <img src="https://lh3.googleusercontent.com/d/1zyUCLHv0n13yt8iuQFq9W3cf863Qly1H" alt="সম্রাট EXCLUSIVE Suggestions ভূগোল মাধ্যমিক ২০২৭ মৌলিক লাইব্রেরী - Samrat Exclusive Geography Suggestion Rampurhat Birbhum" onload="this.classList.add('img-loaded')" onclick="openImageLightbox(event, this.src, 'সম্রাট EXCLUSIVE Suggestions - ভূগোল (মাধ্যমিক ২০২৭) | প্রিন্ট: ₹১৫০ | অফার: ₹১২০')">
+                </div>
+                <div class="ecom-body">
+                    <div>
+                        <div class="ecom-title">সম্রাট EXCLUSIVE Suggestions - ভূগোল (২০২৭)</div>
+                        <div class="ecom-meta">প্রকাশনী: মৌলিক লাইব্রেরী (Champion Series)</div>
+                        <div class="ecom-meta">সম্পাদনা: Jeet Moulik | MCQ, SAQ ও উত্তরসহ</div>
+                        <div class="ecom-price-box">
+                            <span class="ecom-print-price">প্রিন্ট: ₹১৫০</span>
+                            <span class="ecom-offer-price">অফার: ₹১২০</span>
+                        </div>
+                    </div>
+                    <div>
+                        <button type="button" class="ecom-green-btn"><i class="fa-brands fa-whatsapp"></i> অর্ডার করুন</button>
+                        <button type="button" class="share-link-btn" onclick="copyBookLink(event, 'book-samrat-geo-2027', 'সম্রাট EXCLUSIVE Suggestions - ভূগোল (২০২৭)')"><i class="fa-solid fa-share-nodes"></i> বইয়ের ডিটেলস ও লিঙ্ক কপি</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ecom-card" id="book-gk-9500" onclick="openPredefinedBookModal('Objective General Knowledge 9500+ (Revised 9th Edition)', 'Authentic Success Publication (Kolkata)', 'লেখক: Nitish Ghosh | SLST PT, WBCS, Police, Rail ও SSC-র জন্য (নবম প্রকাশ: আগস্ট, ২০২৬)', '₹৬৩৫', '₹৫৫০')">
+                <div class="ecom-img-box">
+                    <span class="ecom-badge badge-bestseller">9th Edition</span>
+                    <img src="https://lh3.googleusercontent.com/d/1cXNheX0XtjfzC3he0Q0CD07fx5QPF2Kn" alt="Objective General Knowledge 9500+ Nitish Ghosh Authentic Success Publication Rampurhat Birbhum" onload="this.classList.add('img-loaded')" onclick="openImageLightbox(event, this.src, 'Objective General Knowledge 9500+ (9th Edition) | প্রিন্ট: ₹৬৩৫ | অফার: ₹৫৫০')">
+                </div>
+                <div class="ecom-body">
+                    <div>
+                        <div class="ecom-title">Objective General Knowledge 9500+</div>
+                        <div class="ecom-meta">প্রকাশনী: Authentic Success Publication</div>
+                        <div class="ecom-meta">সম্পাদনা: Nitish Ghosh (বাংলা ভাষায় • নবম প্রকাশ)</div>
+                        <div class="ecom-price-box">
+                            <span class="ecom-print-price">প্রিন্ট: ₹৬৩৫</span>
+                            <span class="ecom-offer-price">অফার: ₹৫৫০</span>
+                        </div>
+                    </div>
+                    <div>
+                        <button type="button" class="ecom-green-btn"><i class="fa-brands fa-whatsapp"></i> অর্ডার করুন</button>
+                        <button type="button" class="share-link-btn" onclick="copyBookLink(event, 'book-gk-9500', 'Objective General Knowledge 9500+')"><i class="fa-solid fa-share-nodes"></i> বইয়ের ডিটেলস ও লিঙ্ক কপি</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ecom-card" id="book-chhaya-railway-challenger" onclick="openPredefinedBookModal('Chhaya Railway Complete Challenger (Part 1) — 2026–27 Edition', 'ছায়া প্রকাশনী লিমিটেড (কলকাতা)', 'NTPC, ALP, Technician, RPF, TTE, JE ও Group D পরীক্ষার জন্য (CBT 1, CBT 2 ও CBAT)', '₹৬৭০', '₹৫৫০')">
+                <div class="ecom-img-box">
+                    <span class="ecom-badge badge-bestseller">2026–27 Ed.</span>
+                    <img src="https://lh3.googleusercontent.com/d/1ivWsHNsDWYYM9CU4SWngZK2nleKeCNDm" alt="Chhaya Railway Complete Challenger Part 1 2026-27 RRB NTPC ALP Group D Rampurhat Birbhum" onload="this.classList.add('img-loaded')" onclick="openImageLightbox(event, this.src, 'Chhaya Railway Complete Challenger (Part 1) | প্রিন্ট: ₹৬৭০ | অফার: ₹৫৫০')">
+                </div>
+                <div class="ecom-body">
+                    <div>
+                        <div class="ecom-title">Chhaya Railway Complete Challenger (Part 1)</div>
+                        <div class="ecom-meta">প্রকাশনী: ছায়া প্রকাশনী লিমিটেড (২০২৬–২৭)</div>
+                        <div class="ecom-meta">NTPC, ALP, Technician, RPF, JE ও Group D</div>
+                        <div class="ecom-price-box">
+                            <span class="ecom-print-price">প্রিন্ট: ₹৬৭০</span>
+                            <span class="ecom-offer-price">অফার: ₹৫৫০</span>
+                        </div>
+                    </div>
+                    <div>
+                        <button type="button" class="ecom-green-btn"><i class="fa-brands fa-whatsapp"></i> অর্ডার করুন</button>
+                        <button type="button" class="share-link-btn" onclick="copyBookLink(event, 'book-chhaya-railway-challenger', 'Chhaya Railway Complete Challenger (Part 1)')"><i class="fa-solid fa-share-nodes"></i> বইয়ের ডিটেলস ও লিঙ্ক কপি</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ecom-card" id="book-porar-sathi-class-4" onclick="openPredefinedBookModal('পড়ার সাথি (Wings সহ) - চতুর্থ শ্রেণি (Class 4)', 'নন্দী ও সামন্ত', 'নতুন সিলেবাস অনুযায়ী | বাংলা সাহিত্য, ভাষা পাঠ, ইংরেজি (Wings সহ), গণিত, আমাদের পরিবেশ ও স্বাস্থ্য-শরীরশিক্ষা', '₹৪২০', '₹২২০')">
+                <div class="ecom-img-box">
+                    <span class="ecom-badge badge-trending">Class 4</span>
+                    <img src="https://lh3.googleusercontent.com/d/1_iWnRToU_2u34RNhpektOcp2yU2P5wtm" alt="পড়ার সাথি Wings সহ চতুর্থ শ্রেণি নন্দী ও সামন্ত - Porar Sathi Class 4 Rampurhat Birbhum" onload="this.classList.add('img-loaded')" onclick="openImageLightbox(event, this.src, 'পড়ার সাথি (Wings সহ) - চতুর্থ শ্রেণি | প্রিন্ট: ₹৪২০ | অফার: ₹২২০')">
+                </div>
+                <div class="ecom-body">
+                    <div>
+                        <div class="ecom-title">পড়ার সাথি (Wings সহ) - চতুর্থ শ্রেণি</div>
+                        <div class="ecom-meta">প্রকাশনী: নন্দী ও সামন্ত</div>
+                        <div class="ecom-meta">নতুন সিলেবাস অনুযায়ী (সব বিষয় সহ)</div>
+                        <div class="ecom-price-box">
+                            <span class="ecom-print-price">প্রিন্ট: ₹৪২০</span>
+                            <span class="ecom-offer-price">অফার: ₹২২০</span>
+                        </div>
+                    </div>
+                    <div>
+                        <button type="button" class="ecom-green-btn"><i class="fa-brands fa-whatsapp"></i> অর্ডার করুন</button>
+                        <button type="button" class="share-link-btn" onclick="copyBookLink(event, 'book-porar-sathi-class-4', 'পড়ার সাথি (Wings সহ) - চতুর্থ শ্রেণি')"><i class="fa-solid fa-share-nodes"></i> বইয়ের ডিটেলস ও লিঙ্ক কপি</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="ecom-card" id="book-porar-sathi-class-5" onclick="openPredefinedBookModal('পড়ার সাথি (Wings সহ) - পঞ্চম শ্রেণি (Class 5)', 'নন্দী ও সামন্ত', '২০২৭ সালের পরিমার্জিত সংস্করণ | বাংলা, Butterfly ও Wings, গণিত, আমাদের পরিবেশ ও স্বাস্থ্য-শারীরশিক্ষা', '₹৫৬০', '₹৩৬৪')">
+                <div class="ecom-img-box">
+                    <span class="ecom-badge badge-trending">Class 5 (2027)</span>
+                    <img src="https://lh3.googleusercontent.com/d/1bwlqxFAp_-5B2zsUfpvDKDwCorlUX1La" alt="পড়ার সাথি Wings সহ পঞ্চম শ্রেণি নন্দী ও সামন্ত - Porar Sathi Class 5 Rampurhat Birbhum" onload="this.classList.add('img-loaded')" onclick="openImageLightbox(event, this.src, 'পড়ার সাথি (Wings সহ) - পঞ্চম শ্রেণি | প্রিন্ট: ₹৫৬০ | অফার: ₹৩৬৪')">
+                </div>
+                <div class="ecom-body">
+                    <div>
+                        <div class="ecom-title">পড়ার সাথি (Wings সহ) - পঞ্চম শ্রেণি</div>
+                        <div class="ecom-meta">প্রকাশনী: নন্দী ও সামন্ত</div>
+                        <div class="ecom-meta">২০২৭ পরিমার্জিত সংস্করণ (সব বিষয় সহ)</div>
+                        <div class="ecom-price-box">
+                            <span class="ecom-print-price">প্রিন্ট: ₹৫৬০</span>
+                            <span class="ecom-offer-price">অফার: ₹৩৬৪</span>
+                        </div>
+                    </div>
+                    <div>
+                        <button type="button" class="ecom-green-btn"><i class="fa-brands fa-whatsapp"></i> অর্ডার করুন</button>
+                        <button type="button" class="share-link-btn" onclick="copyBookLink(event, 'book-porar-sathi-class-5', 'পড়ার সাথি (Wings সহ) - পঞ্চম শ্রেণি')"><i class="fa-solid fa-share-nodes"></i> বইয়ের ডিটেলস ও লিঙ্ক কপি</button>
+                    </div>
+                </div>
+            </div>
 
         </div>
 
@@ -1842,6 +2030,25 @@
 
             <div id="activePubHeading" style="font-weight: 700; margin-bottom: 8px; font-size: 1.05rem; color: #0F172A;"></div>
             <div class="catalog-grid" id="prashnaBichitraGrid"></div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="questionBankModal">
+        <div class="modal-box">
+            <button class="close-btn" onclick="closeModal('questionBankModal')">&times;</button>
+            <h3 style="color: var(--primary-orange); margin-bottom: 0.3rem;"><i class="fa-solid fa-book-bookmark"></i> কোশ্চেন ব্যাঙ্ক ও কোশ্চেন বাঞ্চ</h3>
+            <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1rem;">নিচের বোতামে ক্লিক করে ক্যাটাগরি বাছুন, তারপর বইয়ে ক্লিক করে সরাসরি অর্ডার করুন:</p>
+
+            <div class="type-selector">
+                <div class="type-option active" id="qbBtn-qb1" onclick="selectQuestionBankCat('qb1')">
+                    <i class="fa-solid fa-book"></i> কোশ্চেন ব্যাঙ্ক<br><small>(Question Bank)</small>
+                </div>
+                <div class="type-option" id="qbBtn-qb2" onclick="selectQuestionBankCat('qb2')">
+                    <i class="fa-solid fa-book-open"></i> কোশ্চেন বাঞ্চ<br><small>(Question Bunch)</small>
+                </div>
+            </div>
+
+            <div id="activeQbHeading" style="font-weight: 700; margin-bottom: 8px; font-size: 1.05rem; color: #0F172A;"></div>
+            <div class="catalog-grid" id="questionBankGrid"></div>
         </div>
     </div>
 
@@ -2246,15 +2453,30 @@
             if (targetBook) {
                 if (targetBook.startsWith('prashna-')) {
                     const rawId = targetBook.replace('prashna-', '');
+                    let found = false;
                     for (const [pubKey, pubData] of Object.entries(prashnaPublishersData)) {
                         const foundBook = pubData.books.find(b => b.id === rawId);
                         if (foundBook) {
+                            found = true;
                             document.getElementById('prashnaBichitraModal').style.display = 'flex';
                             selectPrashnaPublisher(pubKey);
                             setTimeout(() => {
                                 openPredefinedBookModal(foundBook.name, pubData.pubName, foundBook.author, foundBook.printPrice, foundBook.offerPrice);
                             }, 350);
                             break;
+                        }
+                    }
+                    if (!found) {
+                        for (const [catKey, catData] of Object.entries(questionBankData)) {
+                            const foundBook = catData.books.find(b => b.id === rawId);
+                            if (foundBook) {
+                                document.getElementById('questionBankModal').style.display = 'flex';
+                                selectQuestionBankCat(catKey);
+                                setTimeout(() => {
+                                    openPredefinedBookModal(foundBook.name, catData.pubName, foundBook.author, foundBook.printPrice, foundBook.offerPrice);
+                                }, 350);
+                                break;
+                            }
                         }
                     }
                 } else {
@@ -2268,7 +2490,7 @@
         });
 
         (function () {
-            const modalIds = ['predefinedBookModal', 'prashnaBichitraModal', 'imageLightboxModal'];
+            const modalIds = ['predefinedBookModal', 'prashnaBichitraModal', 'questionBankModal', 'imageLightboxModal'];
             let modalStack = [];
             let ignorePopState = false;
 
@@ -2317,6 +2539,99 @@
                 }
             });
         })();
+        const questionBankData = {
+            'qb1': {
+                title: 'কোশ্চেন ব্যাঙ্ক (Question Bank) : ক্লাস ৫ থেকে ১০',
+                pubName: 'কোশ্চেন ব্যাঙ্ক',
+                books: [
+                    { id: 'qb-5', name: 'কোশ্চেন ব্যাঙ্ক - ক্লাস ৫ (Class 5)', author: 'নতুন সংস্করণ (সব বিষয়)', printPrice: '₹৩০০', offerPrice: '₹২৫০', badge: 'ক্লাস ৫', img1: defaultBookImg },
+                    { id: 'qb-6', name: 'কোশ্চেন ব্যাঙ্ক - ক্লাস ৬ (Class 6)', author: 'নতুন সংস্করণ (সব বিষয়)', printPrice: '₹৩২০', offerPrice: '₹২৭০', badge: 'ক্লাস ৬', img1: defaultBookImg },
+                    { id: 'qb-7', name: 'কোশ্চেন ব্যাঙ্ক - ক্লাস ৭ (Class 7)', author: 'নতুন সংস্করণ (সব বিষয়)', printPrice: '₹৩৪০', offerPrice: '₹২৯০', badge: 'ক্লাস ৭', img1: defaultBookImg },
+                    { id: 'qb-8', name: 'কোশ্চেন ব্যাঙ্ক - ক্লাস ৮ (Class 8)', author: 'নতুন সংস্করণ (সব বিষয়)', printPrice: '₹৩৮০', offerPrice: '₹৩২০', badge: 'ক্লাস ৮', img1: defaultBookImg },
+                    { id: 'qb-9', name: 'কোশ্চেন ব্যাঙ্ক - ক্লাস ৯ (Class 9)', author: 'নতুন সংস্করণ (সব বিষয়)', printPrice: '₹৪১০', offerPrice: '₹৩৫০', badge: 'ক্লাস ৯', img1: defaultBookImg },
+                    { id: 'qb-10', name: 'কোশ্চেন ব্যাঙ্ক - ক্লাস ১০ (Class 10)', author: 'নতুন সংস্করণ (সব বিষয়)', printPrice: '₹৪৫০', offerPrice: '₹৩৮০', badge: 'ক্লাস ১০', img1: defaultBookImg }
+                ]
+            },
+            'qb2': {
+                title: 'কোশ্চেন বাঞ্চ (Question Bunch) : ক্লাস ৫ থেকে ১০',
+                pubName: 'কোশ্চেন বাঞ্চ',
+                books: [
+                    { id: 'qbr-5', name: 'কোশ্চেন বাঞ্চ - ক্লাস ৫ (Class 5)', author: 'নতুন সংস্করণ (সব বিষয়)', printPrice: '₹২৮০', offerPrice: '₹২৩০', badge: 'ক্লাস ৫', img1: defaultBookImg },
+                    { id: 'qbr-6', name: 'Tulshir Grammar Question Bunch - Class 6 (ক্লাস ৬)', author: 'Duff & Dutt | Grammar, Vocabulary, Writing, Seen & Unseen', printPrice: '₹৩৩০', offerPrice: '₹২৬৪', badge: 'ক্লাস ৬', img1: 'https://lh3.googleusercontent.com/d/1GgHg1kxSXRLRknX2hMEh-aW5jGuLjslv' },
+                    { id: 'qbr-7', name: 'Tulshir Grammar Question Bunch - Class 7 (ক্লাস ৭)', author: 'Duff & Dutt | Grammar, Vocabulary, Writing, Seen & Unseen', printPrice: '₹৩৫০', offerPrice: '₹২৮০', badge: 'ক্লাস ৭', img1: 'https://lh3.googleusercontent.com/d/1vVhqAMO1eTPbG92XBBTB2g4umbqxNlPP' },
+                    { id: 'qbr-8', name: 'Tulshir Grammar Question Bunch - Class 8 (ক্লাস ৮)', author: 'Duff & Dutt | Grammar, Vocabulary, Writing, Seen & Unseen', printPrice: '₹৩৫০', offerPrice: '₹২৮০', badge: 'ক্লাস ৮', img1: 'https://lh3.googleusercontent.com/d/12DVIYJhpgwvhQ06amS1tQgs0T0vkbBdC' },
+                    { id: 'qbr-9', name: 'Tulshir Madhyamik Grammar Question Bunch - Class 9 (ক্লাস ৯)', author: 'Duff & Dutt | Grammar, Vocabulary, Writing, Seen, Unseen & Sample Question', printPrice: '₹৪১৫', offerPrice: '₹৩৩২', badge: 'ক্লাস ৯', img1: 'https://lh3.googleusercontent.com/d/1WflAMyw5jGdPWw9gcJwW0fmWSJ3M88_l' },
+                    { id: 'qbr-10', name: 'Tulshir Madhyamik Grammar Question Bunch - Class 10 (ক্লাস ১০)', author: 'Duff & Dutt | Grammar, Vocabulary, Writing, Seen, Unseen & Sample Question', printPrice: '₹৪১৫', offerPrice: '₹৩৩২', badge: 'ক্লাস ১০', img1: 'https://lh3.googleusercontent.com/d/10MTQJY1RXN5JCs1Cnv-rJdLTlNbZxhqZ' }
+                ]
+            }
+        };
+
+        let currentQbCatKey = 'qb1';
+
+        function openQuestionBankFlow() {
+            document.getElementById('questionBankModal').style.display = 'flex';
+            selectQuestionBankCat('qb1');
+        }
+
+        function selectQuestionBankCat(catKey) {
+            currentQbCatKey = catKey;
+            ['qb1', 'qb2'].forEach(key => {
+                document.getElementById('qbBtn-' + key).classList.remove('active');
+            });
+            document.getElementById('qbBtn-' + catKey).classList.add('active');
+
+            const catData = questionBankData[catKey];
+            document.getElementById('activeQbHeading').innerText = catData.title;
+            renderQuestionBankGrid();
+        }
+
+        function renderQuestionBankGrid() {
+            const grid = document.getElementById('questionBankGrid');
+            grid.innerHTML = '';
+            const catData = questionBankData[currentQbCatKey];
+
+            catData.books.forEach((item) => {
+                const cardDiv = document.createElement('div');
+                cardDiv.className = 'ecom-card';
+                cardDiv.id = `qb-${item.id}`;
+
+                cardDiv.onclick = () => {
+                    openPredefinedBookModal(item.name, catData.pubName, item.author, item.printPrice, item.offerPrice);
+                };
+
+                const badgeClass = (item.badge === 'ক্লাস ৫' || item.badge === 'ক্লাস ৭' || item.badge === 'ক্লাস ৯') ? 'badge-bestseller' : 'badge-trending';
+                cardDiv.innerHTML = `
+                    <div class="ecom-img-box skeleton-loader" style="height:145px;">
+                        <span class="ecom-badge ${badgeClass}">${item.badge}</span>
+                        <img src="${item.img1}" alt="${item.name}" loading="lazy" style="opacity:0; transition:opacity 0.3s ease;" onload="this.style.opacity='1'; this.classList.add('img-loaded'); this.parentElement.classList.remove('skeleton-loader');" onerror="this.style.opacity='1'; this.classList.add('img-loaded'); this.parentElement.classList.remove('skeleton-loader');" onclick="openImageLightbox(event, this.src, '${item.name} - ${catData.pubName} | প্রিন্ট: ${item.printPrice} | অফার: ${item.offerPrice}')">
+                    </div>
+                    <div class="ecom-body">
+                        <div>
+                            <div class="ecom-title" style="font-size:0.92rem;">${item.name}</div>
+                            <div class="ecom-meta">প্রকাশনী: ${catData.pubName}</div>
+                            <div class="ecom-meta" style="color:#0F172A; font-weight:500;">${item.author}</div>
+                            <div class="ecom-price-box">
+                                <span class="ecom-print-price">প্রিন্ট: ${item.printPrice}</span>
+                                <span class="ecom-offer-price" style="font-size:1.08rem;">অফার: ${item.offerPrice}</span>
+                            </div>
+                        </div>
+                        <div>
+                            <button type="button" class="ecom-green-btn" style="padding:8px; font-size:0.84rem;">
+                                <i class="fa-brands fa-whatsapp"></i> অর্ডার করুন
+                            </button>
+                            <button type="button" class="share-link-btn js-qb-share">
+                                <i class="fa-solid fa-share-nodes"></i> বইয়ের ডিটেলস ও লিঙ্ক কপি
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                const shareBtn = cardDiv.querySelector('.js-qb-share');
+                shareBtn.onclick = (e) => sharePrashnaBookLink(e, item, catData.pubName);
+
+                grid.appendChild(cardDiv);
+            });
+        }
     </script>
 </body>
 </html>
