@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>আমাদের কাজের নমুনা</title>
+    <title>আমাদের কাজের নমুনা | Our Work Gallery - Wedding Card, Menu Card & Hand Bill Printing in Rampurhat, Birbhum | Sub Prints</title>
+    <meta name="description" content="রামপুরহাট ও বীরভূমে বিয়ের কার্ড, শ্রাদ্ধের মেনু কার্ড, হ্যান্ড বিল ও প্রিন্টিং কাজের আসল নমুনা। View real samples of Wedding Card, Sraddha Menu Card, and Hand Bill printing services in Rampurhat, Birbhum by Deb Digital Shop / Sub Prints.">
     <style>
         * {
             box-sizing: border-box;
@@ -14,112 +15,268 @@
             -webkit-user-select: none;
         }
         body {
-            background-color: #fff8f2;
+            background: radial-gradient(circle at top right, #ffe8d6 0%, #fff8f2 45%, #fff3e6 100%);
+            min-height: 100vh;
             color: #333;
             padding: 20px;
         }
-        header {
-            text-align: center;
-            padding: 22px 10px;
-            background: #ff6600;
-            color: white;
-            border-radius: 10px;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 12px rgba(255, 102, 0, 0.2);
-        }
-        header h1 {
-            font-size: 26px;
-            margin-bottom: 5px;
-        }
-        .back-btn {
-            display: inline-block;
-            margin-bottom: 20px;
-            color: #ff6600;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 16px;
-        }
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
+        .container {
             max-width: 1200px;
             margin: 0 auto;
         }
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #ff5500;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 8px 16px;
+            background: #fff;
+            border: 1px solid #ffd4b8;
+            border-radius: 25px;
+            box-shadow: 0 3px 10px rgba(255, 102, 0, 0.1);
+            transition: all 0.25s ease;
+        }
+        .back-btn:hover {
+            background: #ff5500;
+            color: #fff;
+            transform: translateX(-3px);
+        }
+        .mini-brand {
+            font-size: 13px;
+            font-weight: 700;
+            color: #d9480f;
+            letter-spacing: 0.4px;
+        }
+
+        header {
+            text-align: center;
+            padding: 32px 18px;
+            background: linear-gradient(120deg, #ff7a18, #ff4500, #ff8c00);
+            background-size: 200% 200%;
+            animation: gradientFlow 7s ease infinite;
+            color: white;
+            border-radius: 18px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 26px rgba(255, 85, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .brand-pill {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        header h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+        }
+        header p {
+            font-size: 14px;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 24px;
+        }
+
         .work-card {
             background: #ffffff;
-            border-radius: 12px;
+            border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+            border: 1px solid #f4e3d5;
             border-top: 4px solid #ff6600;
             display: flex;
             flex-direction: column;
-            transition: transform 0.2s ease;
+            opacity: 0;
+            transform: translateY(22px);
+            animation: cardFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .work-card:nth-child(1) { animation-delay: 0.06s; }
+        .work-card:nth-child(2) { animation-delay: 0.14s; }
+        .work-card:nth-child(3) { animation-delay: 0.22s; }
+        .work-card:nth-child(4) { animation-delay: 0.30s; }
+        .work-card:nth-child(n+5) { animation-delay: 0.35s; }
+
+        @keyframes cardFadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
         .work-card:hover {
-            transform: translateY(-4px);
+            transform: translateY(-6px);
+            box-shadow: 0 14px 28px rgba(255, 102, 0, 0.18);
+            border-color: #ffcaa5;
         }
+
         .img-box {
             width: 100%;
             height: 250px;
+            padding: 10px;
             overflow: hidden;
             cursor: zoom-in;
             position: relative;
-            background: #f5f5f5;
+            background: #fdf6f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #f5e6da;
+        }
+        .img-box::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            transform: skewX(-20deg);
+            pointer-events: none;
+            transition: none;
+        }
+        .work-card:hover .img-box::after {
+            left: 140%;
+            transition: left 0.7s ease;
+        }
+        .img-box.loading {
+            background: linear-gradient(90deg, #f3e5d8 25%, #fff7f0 50%, #f3e5d8 75%);
+            background-size: 200% 100%;
+            animation: skeleton-shimmer 1.3s infinite linear;
+        }
+        @keyframes skeleton-shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
         }
         .img-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            pointer-events: none; /* ছবি ড্র্যাগ বা সেভ আটকানোর জন্য */
-            transition: transform 0.3s ease;
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 8px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.35s ease, transform 0.35s ease;
         }
-        .work-card:hover .img-box img {
-            transform: scale(1.03);
+        .img-box img.loaded {
+            opacity: 1;
         }
+        .work-card:hover .img-box img.loaded {
+            transform: scale(1.05);
+        }
+
         .card-body {
-            padding: 15px;
+            padding: 15px 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
+            flex: 1;
         }
         .work-title {
-            font-size: 17px;
-            font-weight: bold;
+            font-size: 14px;
+            font-weight: 600;
             color: #222;
+            line-height: 1.45;
         }
+        .work-title span {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: #666;
+            margin-top: 3px;
+        }
+
         .like-btn {
             background: #fff0e6;
-            color: #ff6600;
+            color: #ff5500;
             border: 1.5px solid #ff6600;
-            padding: 7px 15px;
+            padding: 6px 13px;
             border-radius: 25px;
             cursor: pointer;
             font-weight: bold;
-            font-size: 14px;
+            font-size: 13px;
             white-space: nowrap;
             transition: all 0.2s ease;
         }
         .like-btn:hover {
             background: #ffe0cc;
+            transform: scale(1.05);
         }
         .like-btn.liked {
-            background: #ff6600;
+            background: linear-gradient(135deg, #ff7a18, #ff5500);
             color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 3px 10px rgba(255, 85, 0, 0.3);
+        }
+        .like-btn.pop {
+            animation: likePop 0.32s ease;
+        }
+        @keyframes likePop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.22); }
+            100% { transform: scale(1); }
         }
 
-      
+        footer {
+            text-align: center;
+            margin-top: 38px;
+            padding: 16px;
+            font-size: 13px;
+            color: #777;
+        }
+        footer strong {
+            color: #ff5500;
+        }
+
         .lightbox-overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.9);
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
             z-index: 9999;
             align-items: center;
             justify-content: center;
             flex-direction: column;
             padding: 15px;
+            animation: lbFade 0.22s ease;
+        }
+        @keyframes lbFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
         .lightbox-close {
             position: absolute;
@@ -135,6 +292,10 @@
             line-height: 1;
             cursor: pointer;
             z-index: 10001;
+            transition: transform 0.2s ease;
+        }
+        .lightbox-close:hover {
+            transform: rotate(90deg);
         }
         .lightbox-nav {
             position: absolute;
@@ -143,12 +304,13 @@
             background: rgba(255, 255, 255, 0.2);
             color: #fff;
             border: none;
-            width: 40px;
-            height: 40px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
             font-size: 20px;
             cursor: pointer;
             z-index: 10001;
+            transition: background 0.2s ease;
         }
         .lightbox-nav:hover {
             background: #ff6600;
@@ -159,14 +321,14 @@
             max-width: 94%;
             max-height: 78vh;
             object-fit: contain;
-            border-radius: 8px;
+            border-radius: 10px;
             pointer-events: none;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.55);
         }
         .lightbox-caption {
             color: #ffffff;
-            margin-top: 12px;
-            font-size: 16px;
+            margin-top: 14px;
+            font-size: 15px;
             font-weight: 600;
             text-align: center;
         }
@@ -179,52 +341,136 @@
 </head>
 <body oncontextmenu="return false;">
 
-    <div style="max-width: 1200px; margin: 0 auto;">
-        <a href="index.html" class="back-btn">← মূল পাতায় ফিরে যান</a>
+    <div class="container">
+        <div class="top-bar">
+            <a href="index.html" class="back-btn">← মূল পাতায় ফিরে যান / Back to Home</a>
+            <div class="mini-brand">Sub Prints • Rampurhat</div>
+        </div>
+
+        <header>
+            <div class="brand-pill">✨ Sub Prints • Deb Digital Shop</div>
+            <h1>আমাদের কাজের নমুনা | Our Work Gallery</h1>
+            <p>রামপুরহাট, বীরভূমে আমাদের তৈরি সেরা ডিজাইন ও প্রিন্টিংয়ের কাজ<br>Best Design & Printing Work Samples in Rampurhat, Birbhum</p>
+        </header>
+
+        <div class="gallery-grid">
+         
+            <div class="work-card" data-id="work_1">
+                <div class="img-box">
+                    <img src="https://lh3.googleusercontent.com/d/14eHQBOmAZdhkIVNoUW8LDaPNHENDN1TK" alt="বিয়ের কার্ড প্রিন্ট সিলভার কালি রামপুরহাট বীরভূম | Silver Ink Wedding Card Printing Service Rampurhat Birbhum" loading="lazy">
+                </div>
+                <div class="card-body">
+                    <div class="work-title">
+                        বিয়ের কার্ড প্রিন্ট সিলভার কালি - রামপুরহাট, বীরভূম
+                        <span>Silver Ink Wedding Card Printing, Rampurhat</span>
+                    </div>
+                    <button class="like-btn" onclick="toggleLike('work_1', this)">❤️ <span class="like-count">12</span></button>
+                </div>
+            </div>
+
+            <div class="work-card" data-id="work_2">
+                <div class="img-box">
+                    <img src="https://lh3.googleusercontent.com/d/1cRZtUHlR7GWOCxQIAcQHvAHh1iwL_UXT" alt="বিয়ের কার্ড প্রিন্ট লাল কালি রামপুরহাট বীরভূম | Red Ink Wedding Card Printing Service Rampurhat Birbhum" loading="lazy">
+                </div>
+                <div class="card-body">
+                    <div class="work-title">
+                        বিয়ের কার্ড প্রিন্ট লাল কালি - রামপুরহাট, বীরভূম
+                        <span>Red Ink Wedding Card Printing, Rampurhat</span>
+                    </div>
+                    <button class="like-btn" onclick="toggleLike('work_2', this)">❤️ <span class="like-count">19</span></button>
+                </div>
+            </div>
+
+            <div class="work-card" data-id="work_3">
+                <div class="img-box">
+                    <img src="https://lh3.googleusercontent.com/d/1NbY46HkrNxzLv-7fg8T_H7tBEh7w-p0h" alt="১/৮ সাইজ হ্যান্ড বিল প্রিন্ট রামপুরহাট বীরভূম | 1/8 Size Hand Bill Printing Service Rampurhat Birbhum" loading="lazy">
+                </div>
+                <div class="card-body">
+                    <div class="work-title">
+                        ১/৮ সাইজ হ্যান্ড বিল প্রিন্ট - রামপুরহাট, বীরভূম
+                        <span>1/8 Size Hand Bill Printing, Rampurhat</span>
+                    </div>
+                    <button class="like-btn" onclick="toggleLike('work_3', this)">❤️ <span class="like-count">24</span></button>
+                </div>
+            </div>
+
+            <div class="work-card" data-id="work_4">
+                <div class="img-box">
+                    <img src="https://lh3.googleusercontent.com/d/1n06UujH9gfe-nQ69kcDx8_yVgjlk7ZWb" alt="শ্রাদ্ধের মেনু কার্ড প্রিন্টিং সার্ভিস রামপুরহাট বীরভূম | Sraddha Menu Card Printing Service Rampurhat Birbhum" loading="lazy">
+                </div>
+                <div class="card-body">
+                    <div class="work-title">
+                        শ্রাদ্ধের মেনু কার্ড প্রিন্টিং সার্ভিস রামপুরহাট বীরভূম
+                        <span>Sraddha Menu Card Printing Service, Rampurhat</span>
+                    </div>
+                    <button class="like-btn" onclick="toggleLike('work_4', this)">❤️ <span class="like-count">15</span></button>
+                </div>
+            </div>
+
+            <div class="work-card" data-id="work_5">
+                <div class="img-box">
+                    <img src="https://lh3.googleusercontent.com/d/1rTWSLjD2WDx7i-sCyXMLV8SsR66MpTU7" alt="বাংলা বিয়ের কার্ড প্রিন্টিং সার্ভিস রামপুরহাট বীরভূম | Bengali Wedding Card Printing Service Rampurhat Birbhum" loading="lazy">
+                </div>
+                <div class="card-body">
+                    <div class="work-title">
+                        বাংলা বিয়ের কার্ড প্রিন্টিং সার্ভিস - রামপুরহাট, বীরভূম
+                        <span>Bengali Wedding Card Printing Service, Rampurhat</span>
+                    </div>
+                    <button class="like-btn" onclick="toggleLike('work_5', this)">❤️ <span class="like-count">18</span></button>
+                </div>
+            </div>
+
+            <div class="work-card" data-id="work_6">
+                <div class="img-box">
+                    <img src="https://lh3.googleusercontent.com/d/1kXTzyO9iljC8m1Hlc_3s_j1kt7KCDFSv" alt="বাংলা বিয়ের মেনু কার্ড ডিজাইন ও প্রিন্টিং সার্ভিস রামপুরহাট বীরভূম | Bengali Wedding Menu Card Design & Printing Service Rampurhat Birbhum" loading="lazy">
+                </div>
+                <div class="card-body">
+                    <div class="work-title">
+                        বাংলা বিয়ের মেনু কার্ড ডিজাইন ও প্রিন্টিং সার্ভিস - রামপুরহাট, বীরভূম
+                        <span>Bengali Wedding Menu Card Design & Printing, Rampurhat</span>
+                    </div>
+                    <button class="like-btn" onclick="toggleLike('work_6', this)">❤️ <span class="like-count">21</span></button>
+                </div>
+            </div>
+
+            <div class="work-card" data-id="work_7">
+                <div class="img-box">
+                    <img src="https://lh3.googleusercontent.com/d/1Xi0THdnazK1X-HqJMXsftYxjMVrfHhmh" alt="মুসলিম বিয়ের কার্ড প্রিন্টিং সার্ভিস রামপুরহাট বীরভূম | Muslim Wedding Card Printing Service Rampurhat Birbhum" loading="lazy">
+                </div>
+                <div class="card-body">
+                    <div class="work-title">
+                        মুসলিম বিয়ের কার্ড প্রিন্টিং সার্ভিস - রামপুরহাট, বীরভূম
+                        <span>Muslim Wedding Card Printing Service, Rampurhat</span>
+                    </div>
+                    <button class="like-btn" onclick="toggleLike('work_7', this)">❤️ <span class="like-count">16</span></button>
+                </div>
+            </div>
+
+            <div class="work-card" data-id="work_8">
+                <div class="img-box">
+                    <img src="https://lh3.googleusercontent.com/d/1TMxYlQHn9kTRJCPrk2uu0pSwejYxsV0c" alt="অ্যাডমিশন ফর্ম প্রিন্টিং সার্ভিস রামপুরহাট বীরভূম | Admission Form Printing Service Rampurhat Birbhum" loading="lazy">
+                </div>
+                <div class="card-body">
+                    <div class="work-title">
+                        অ্যাডমিশন ফর্ম প্রিন্টিং সার্ভিস - রামপুরহাট, বীরভূম
+                        <span>Admission Form Printing Service, Rampurhat</span>
+                    </div>
+                    <button class="like-btn" onclick="toggleLike('work_8', this)">❤️ <span class="like-count">14</span></button>
+                </div>
+            </div>
+
+
+        </div>
+
+        <footer>
+            © 2026 <strong>Sub Prints</strong> (Deb Digital Shop) • Rampurhat, Birbhum
+        </footer>
     </div>
 
-    <header>
-        <h1>আমাদের কাজের নমুনা</h1>
-        <p>আমাদের তৈরি কিছু সেরা ডিজাইন ও প্রিন্টিংয়ের কাজ</p>
-    </header>
-
-    <div class="gallery-grid">
-        <div class="work-card" data-id="work_1">
-            <div class="img-box">
-                <img src="https://lh3.googleusercontent.com/d/14eHQBOmAZdhkIVNoUW8LDaPNHENDN1TK" alt="বিয়ের কার্ড প্রিণ্ট সিলভার কালি">
-            </div>
-            <div class="card-body">
-                <div class="work-title">বিয়ের কার্ড প্রিণ্ট সিলভার কালি</div>
-                <button class="like-btn" onclick="toggleLike('work_1', this)">❤️ <span class="like-count">12</span></button>
-            </div>
-        </div>
-
-        <div class="work-card" data-id="work_2">
-            <div class="img-box">
-                <img src="https://lh3.googleusercontent.com/d/1cRZtUHlR7GWOCxQIAcQHvAHh1iwL_UXT" alt="বিয়ের কার্ড প্রিণ্ট লাল কালি">
-            </div>
-            <div class="card-body">
-                <div class="work-title">বিয়ের কার্ড প্রিণ্ট লাল কালি</div>
-                <button class="like-btn" onclick="toggleLike('work_2', this)">❤️ <span class="like-count">19</span></button>
-            </div>
-        </div>
-
-        <div class="work-card" data-id="work_3">
-            <div class="img-box">
-                <img src="https://lh3.googleusercontent.com/d/1NbY46HkrNxzLv-7fg8T_H7tBEh7w-p0h" alt="১/৮ সাইজ হ্যাণ্ড বিল প্রিণ্ট">
-            </div>
-            <div class="card-body">
-                <div class="work-title">১/৮ সাইজ হ্যাণ্ড বিল প্রিণ্ট</div>
-                <button class="like-btn" onclick="toggleLike('work_3', this)">❤️ <span class="like-count">24</span></button>
-            </div>
-        </div>
-    </div>
-
-   
     <div class="lightbox-overlay" id="imageLightbox" onclick="closeLightbox(event)">
         <button type="button" class="lightbox-close" onclick="closeLightbox()">&times;</button>
         <button type="button" class="lightbox-nav lb-prev" onclick="changeSlide(-1, event)">&#10094;</button>
-        <img id="lightboxImg" src="" alt="বড় নমুনা">
+        <img id="lightboxImg" src="" alt="বড় নমুনা / Large Preview">
         <button type="button" class="lightbox-nav lb-next" onclick="changeSlide(1, event)">&#10095;</button>
         <div class="lightbox-caption" id="lightboxCaption"></div>
         <div class="lightbox-counter" id="lightboxCounter"></div>
@@ -234,6 +480,31 @@
         let galleryItems = [];
         let currentSlideIndex = 0;
         let touchStartX = 0;
+
+        function initSkeletonLoader() {
+            const imgBoxes = document.querySelectorAll('.work-card .img-box');
+            imgBoxes.forEach(box => {
+                const img = box.querySelector('img');
+                if (!img) return;
+
+                if (img.complete && img.naturalWidth > 0) {
+                    img.classList.add('loaded');
+                    box.classList.remove('loading');
+                } else {
+                    box.classList.add('loading');
+                    img.addEventListener('load', () => {
+                        img.classList.add('loaded');
+                        box.classList.remove('loading');
+                    });
+                    img.addEventListener('error', () => {
+                        img.classList.add('loaded');
+                        box.classList.remove('loading');
+                    });
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', initSkeletonLoader);
 
         window.onload = function() {
             const cards = document.querySelectorAll('.work-card');
@@ -252,13 +523,12 @@
                     btn.classList.add('liked');
                 }
 
-               
                 const imgEl = card.querySelector('img');
                 const titleEl = card.querySelector('.work-title');
                 const clickArea = card.querySelector('.img-box') || imgEl;
 
                 if (imgEl && clickArea) {
-                    const titleText = titleEl ? titleEl.innerText : (imgEl.alt || '');
+                    const titleText = titleEl ? titleEl.innerText.replace(/\n/g, ' | ') : (imgEl.alt || '');
                     galleryItems.push({ src: imgEl.src, title: titleText });
 
                     clickArea.addEventListener('click', function() {
@@ -282,6 +552,10 @@
                 isLiked = true;
                 btn.classList.add('liked');
             }
+
+            btn.classList.remove('pop');
+            void btn.offsetWidth;
+            btn.classList.add('pop');
 
             localStorage.setItem('liked_' + id, isLiked);
             localStorage.setItem('count_' + id, count);
@@ -314,7 +588,6 @@
             }
         }
 
-        // মোবাইলে আঙুল দিয়ে পাশে সরালে ছবি বদলানোর সুবিধা
         const lbBox = document.getElementById('imageLightbox');
         lbBox.addEventListener('touchstart', e => {
             touchStartX = e.changedTouches[0].screenX;
