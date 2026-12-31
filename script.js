@@ -51,6 +51,7 @@ function showSkeletonInGrid(containerId, count, callback) {
 }
 
 function createCatalogAdBox() {
+    return document.createComment('');
     const adDiv = document.createElement('div');
     adDiv.className = 'catalog-ad-card';
     adDiv.innerHTML = `
